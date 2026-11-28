@@ -1,5 +1,5 @@
-import { BotOptions, Bot } from "minetoring";
-import { BasePlugin } from "minetoring/BasePlugin";
+import { Bot } from "minetoring";
+import { BasePlugin } from "minetoring";
 
 class MyPlugin extends BasePlugin {
     getNearEntity() {
@@ -33,9 +33,11 @@ class MyPlugin extends BasePlugin {
 
 }
 
-const options = new BotOptions()
 const bot = new Bot()
-await bot.init(options, [MyPlugin])
+await bot.init({
+    host: '127.0.0.1',
+    port: 19132,
+}, [MyPlugin])
 
 await bot.connect()
 await bot.waitUntilSpawn()

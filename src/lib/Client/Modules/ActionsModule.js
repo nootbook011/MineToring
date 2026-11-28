@@ -1,9 +1,10 @@
-import { V3 } from '#extra/extraWorldFunctions'
-import { BaseModule } from '#Storage/moduleBase'
+import { BaseModule } from '#lib/Client/Modules/BaseModule'
 import { statusList } from '../BaseBedrockBot.js'
+import { PhysicsModule } from './PhysicsModule/PhysicsModule.js'
 
 export class ActionsModule extends BaseModule {
     static name = 'actions'
+    get protocol() { return this.bot.protocol }
 
     injector(bot) {
         bot.actions = this
@@ -14,121 +15,38 @@ export class ActionsModule extends BaseModule {
     }
 
     actionsEmitter() {
-        const packets = this.bot.packets
-        const emitAction = (name, data) => this.bot.events.emit(name, data)
-        const actions = {
-            'text': (p) => emitAction('chat', {
-                type: p.type,
-                from: {
-                    name: p?.source_name,
-                    xuid: p?.xuid,
-                },
-                text: p.message,
-            }),
-            'command_output': (p) => emitAction('command_result', {
-                command: p.origin,
-                output: p.output
-            })
-        }
-
-        for (const action in actions) {
-            packets.on(action, actions[action])
-        }
-    }
-
-    sendMessage(messageText, autoCommandExecute = true) {
         const bot = this.bot
-        if (messageText.startsWith('/') && autoCommandExecute) return this.sendCommand(messageText)
-        
-        bot.packets.queue('text', {
-            type: 'chat',
-            needs_translation: false,
-            source_name: bot.username,
-            message: messageText,
-            xuid: bot.player.xuid ?? '',
-            platform_chat_id: bot.player.platformChatId ?? '',
-            filtered_message: '',
-        })
+        const bindAction = (name, callback) => bot.packets.on(name, callback)
+        const emitAction = (name, data) => bot.events.emit(name, data)
 
-        bot.log('actions', `Message send with data "${messageText}"`, 0)
-    }
-    sendCommand(commandText) {
-        const packets = this.bot.packets
+        bindAction('text', (p) =>
+            emitAction('chat', {
+                type: p.type,
+                from: bot.playerList.getByUsername(p?.source_name),
+                text: p.message,
+            })
+        )
 
-        packets.queue('command_request', {
-            command: commandText,
-            origin: {
-                type: 'player',
-                uuid: this.bot.player.uuid,
-                request_id: ""
-            },
-            internal: false,
-            version: 84
-        })
-
-        this.bot.log('actions', `Command sent with data "${commandText}"`, 0)
+        bindAction('command_output', (p) =>
+            emitAction('command_result', {
+                command: p.origin,
+                output: p.output,
+            })
+        )
     }
 
-    /**
-     * @param {import("#Core/Storage/BedrockSkin").BedrockSkin} bedrockSkin 
-     */
-    async changeSkin(bedrockSkin) {
-        const packets = this.bot.packets
-        if (!bedrockSkin.hasSkinData) {
-            this.bot.log('actions', `Couldn't change skin, path doesn't exist.`, 3)
-            return
-        }
-
-        const skinData = bedrockSkin.readSkin(this.bot.session.pfid)
-        packets.queue('player_skin', {
-            uuid: this.bot.player.uuid,
-            skin: skinData,
-            skin_name: '',
-            old_skin_name: '',
-            is_verified: true
-        })
-
-        this.bot.log('actions', `Bot changed skin`, 0)
-    }
-
-    async animate(id) {
-        const packets = this.bot.packets
-
-        packets.queue('animate', {
-            action_id: id,
-            runtime_entity_id: this.bot.player.runtimeId
-        })
-
-        this.bot.log('actions', `Bot animate "${id}"`, 0)
+    chat(text) {
+        if (text.startsWith('/')) this.protocol.send("command_request", { text })
+        else this.protocol.send("text", { text })
     }
 
     respawn() {
-        const packets = this.bot.packets
-        const player = this.bot.player
-        const position = V3(0, 0, 0)
-
-        const respawn = {
-            position,
-            state: 2,
-            runtime_entity_id: player.runtimeId
-        }
-        const action = {
-            runtime_entity_id: player.runtimeId,
-            action: "respawn",
-            position,
-            result_position: position,
-            face: -1
-        }
-
-        packets.once('respawn', () => {
-            packets.queue('player_action', action)
-        })
-        packets.queue('respawn', respawn)
-
-        this.bot.log('actions', `Bot respawned`, 0)
+        this.protocol.send("respawn")
+        this.protocol.send("player_action", { action: "respawn" })
     }
 
     async look(yaw, pitch, speed = 10) {
+        if (!this.bot.hasPlugin(PhysicsModule)) return this.bot.log('warn', `PhysicsModule is turned off, the methods associated with it do not work!`)
         return new Promise((res) => {
             const bot = this.bot
             const step = Math.abs(speed) || 1
@@ -178,9 +96,9 @@ export class ActionsModule extends BaseModule {
      * 
      * @param {number} ticks 
      * @param {array} controllerKeys 
-     * @returns 
      */
     async move(ticks, controllerKeys) {
+        if (!this.bot.hasPlugin(PhysicsModule)) return this.bot.log('warn', `PhysicsModule is turned off, the methods associated with it do not work!`)
         return new Promise((res) => {
             const bot = this.bot
             let ticksPass = 0
@@ -190,7 +108,7 @@ export class ActionsModule extends BaseModule {
             }
 
             const handler = () => {
-                if (ticksPass <= ticks) {
+                if (ticksPass < ticks) {
                     switchKeys(true)
                     ticksPass++
                 }

@@ -1,16 +1,11 @@
-import { Bot, BotOptions } from "minetoring"
-
-const opt = new BotOptions()
-opt.configServer({
-    host: '127.0.0.1',
-    port: 19132,
-})
-opt.configClient({
-    username: 'WalkingBot',
-})
+import { Bot } from "minetoring"
 
 const bot = new Bot()
-await bot.init(opt)
+await bot.init({
+    host: '127.0.0.1',
+    port: 19132,
+    username: 'WalkingBot',
+})
 await bot.connect()
 await bot.waitUntilSpawn()
 

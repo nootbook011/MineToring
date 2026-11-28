@@ -1,8 +1,6 @@
 import fs from 'fs'
 import path from 'path'
 
-import { generateTimestamp } from '#extra/extraFunctions'
-
 export const LEVELS = Object.freeze({
     debug: 0,
     info: 1,
@@ -17,7 +15,7 @@ export class Logger {
     level = -1
     #log = null
 
-    #timestamp = generateTimestamp()
+    #timestamp = new Date().toISOString().replace(/[:.]/g, '.')
     #logName = 'logFile'
     #logPath = undefined
     #logFile = undefined

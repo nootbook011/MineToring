@@ -1,17 +1,16 @@
 import { PluginError } from '#extra/errors'
-import { BaseModule } from '#Core/Storage/moduleBase'
 
 export class BedrockPlugins {
     plugins = {}
 
     /**
      * Unloads a plugin from the BedrockPlugins instance.
-     * @param {BaseModule} plugin 
-     * @returns {void}
+     * @param {*} plugin 
      */
     unloadPlugin(plugin, name) {
         name ??= plugin?.name ?? plugin?.constructor?.name
-        if (!name || !plugin) return
+        if (!name || !plugin) return false
+        if (!this.plugins[name]) return true
 
         if (plugin?.unload && typeof plugin.unload === 'function') {
             try {
@@ -20,22 +19,48 @@ export class BedrockPlugins {
                 throw new PluginError(`Failed to run plugin unload function ${name}: ${e.message}`)
             }
         }
+
         delete this.plugins[name]
+        return true
+    }
+
+    /**
+     * 
+     * @template {new (...args: any[]) => any} T
+     * @param {T} plugin
+     * @param {string} [name]
+     * @returns {InstanceType<T>|undefined}
+     */
+    getPlugin(plugin, name = undefined) { return this.plugins[name ?? plugin?.name ?? plugin?.constructor?.name] }
+
+    hasPlugin(plugin, name = undefined) { return !!this.plugins[name ?? plugin?.name ?? plugin?.constructor?.name] }
+
+    /**
+     * Returns the plugin if it is loaded, otherwise it loads it.
+     * @template {new (...args: any[]) => any} T
+     * @param {T} plugin
+     * @param {string} [name]
+     * @returns {InstanceType<T>}
+     */
+    getOrLoadPlugin(plugin, name = undefined) {
+        return this.getPlugin(plugin, name) ?? this.loadPlugin(plugin, name)
     }
 
     /**
      * Loads a single plugin into the BedrockPlugins instance.
-     * @param {BaseModule} plugin 
+     * @template {new (...args: any[]) => any} T
+     * @param {T} plugin 
      * @param {string} name 
      * @param {boolean} [safeLoad=false] If a plugin with that name has already been loaded, returns false and does not overwrite it.
-     * @returns {BaseModule} Returns the same plugin that was added.
+     * @returns {InstanceType<T>}
      */
     loadPlugin(plugin, name, safeLoad = false) {
         name ??= plugin?.name ?? plugin?.constructor?.name
-        if (!name || !plugin) return
-        if (safeLoad && this.plugins[name] !== undefined) return false
+        if (
+            (!name || !plugin) || (safeLoad && this.plugins[name] !== undefined)
+        ) return false
 
-        if (BaseModule.isPrototypeOf(plugin) || typeof plugin === 'function') {
+        if (typeof plugin === 'function') {
             try {
                 plugin = new plugin(this)
             } catch (e) {
@@ -57,7 +82,6 @@ export class BedrockPlugins {
     /**
      * Loads multiple plugins into the BedrockPlugins instance.
      * @param {object|Array} plugins - An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
-     * @returns {void}
      */
     loadPlugins(plugins) {
         if (plugins.constructor === Object) {
@@ -70,6 +94,7 @@ export class BedrockPlugins {
                 this.loadPlugin(plugin)
             }
         }
+        else if (typeof plugins == "object" || typeof plugins == "function") this.loadPlugin(plugins)
         else throw new TypeError(`Expected Object or Array, received: ${typeof plugins}`)
     }
 }

@@ -1,150 +1,147 @@
-import { hasData } from "./extraFunctions.js";
+export function equalNbt(a, b) {
+    if (isNode(a) && isNode(b)) {
+        if (a.type !== b.type) return false
 
-export function createBedrockDBKey(x, z, tag, subChunkY = null) {
-    const key = Buffer.alloc(subChunkY !== null ? 10 : 9);
-    key.writeInt32LE(x, 0);
-    key.writeInt32LE(z, 4);
-    key.writeUInt8(tag, 8);
-    if (subChunkY !== null) {
-        const yByte = (subChunkY < 0) ? (256 + subChunkY) : subChunkY;
-        key.writeUInt8(yByte, 9);
+        switch (a.type) {
+            case 'compound': {
+                const ak = Object.keys(a.value)
+                const bk = Object.keys(b.value)
+                if (ak.length !== bk.length) return false
+                for (const k of ak) {
+                    if (!(k in b.value)) return false
+                    if (!equalNbt(a.value[k], b.value[k])) return false
+                }
+                return true
+            }
+
+            case 'list': {
+                const at = a.value.type
+                const bt = b.value.type
+                if (at !== bt) return false
+                const av = a.value.value
+                const bv = b.value.value
+                if (av.length !== bv.length) return false
+                for (let i = 0; i < av.length; i++) {
+                    if (!equalNbt({ type: at, value: av[i] }, { type: bt, value: bv[i] })) return false
+                }
+                return true
+            }
+
+            case 'byteArray':
+                return Buffer.isBuffer(a.value) && Buffer.isBuffer(b.value)
+                    ? a.value.equals(b.value)
+                    : arrayEquals(a.value, b.value)
+
+            case 'intArray':
+            case 'shortArray':
+                return arrayEquals(a.value, b.value)
+
+            case 'longArray': {
+                if (a.value.length !== b.value.length) return false
+                for (let i = 0; i < a.value.length; i++) {
+                    if (!longEquals(a.value[i], b.value[i])) return false
+                }
+                return true
+            }
+
+            case 'long':
+                return longEquals(a.value, b.value)
+
+            case 'float':
+            case 'double':
+                return a.value == b.value
+
+            default:
+                return primitiveEquals(a.value, b.value)
+        }
     }
-    return key;
+
+    if (isNode(a) || isNode(b)) {
+        return equalNbt(toValue(a), toValue(b))
+    }
+
+    if (Array.isArray(a) && Array.isArray(b)) return arrayEquals(a, b)
+    if (typeof a === 'bigint' || typeof b === 'bigint') return longEquals(a, b)
+    if (typeof a === 'number' && typeof b === 'number') return a == b
+    return a === b
 }
 
-const toZigZag = (v) => {
-    const val = BigInt(v)
-    return (val << 1n) ^ (val >> 63n)
+export function nbtToObject(node) {
+    if (!node || typeof node !== 'object') return node
+
+    const { type, value } = node
+
+    switch (type) {
+        case 'compound': {
+            const out = {}
+            for (const key of Object.keys(value)) out[key] = nbtToObject(value[key])
+            return out
+        }
+
+        case 'list': {
+            const { type: elemType, value: arr } = value
+            return arr.map(v => convert({ type: elemType, value: v }))
+        }
+
+        case 'byteArray':
+        case 'intArray':
+        case 'shortArray':
+        case 'longArray':
+        case 'string':
+        case 'byte':
+        case 'short':
+        case 'int':
+        case 'long':
+        case 'float':
+        case 'double':
+        case 'bool':
+            return value
+
+        default:
+            throw new Error(`nbtToObject: unknown type "${type}"`)
+    }
 }
 
-const fromZigZag = (v) => {
-    const val = BigInt(v)
-    return (val >> 1n) ^ (-(val & 1n))
+function isNode(v) {
+    return v && typeof v === 'object' && !Array.isArray(v) && typeof v.type === 'string' && 'value' in v
 }
 
-export function packChunkV3(x, y, z) {
-    return ((x & 0xF) << 8) | ((z & 0xF) << 4) | (y & 0xF)
+function toValue(v) {
+    if (isNode(v)) {
+        if (v.type === 'long') return v.value
+        if (v.type === 'list') return v.value.value
+        return v.value
+    }
+    return v
 }
 
-export function unpackChunkV3(packed) {
-    return [(packed >> 8) & 0xF, packed & 0xF, (packed >> 4) & 0xF]
-}
-
-
-export function packV3(x, y, z) {
-    return (toZigZag(x) << 44n) | (toZigZag(y) << 22n) | toZigZag(z)
-}
-
-export function unpackV3(packed) {
-    const mask = (1n << 22n) - 1n
-
-    return V3(
-        Number(fromZigZag(packed >> 44n)),
-        Number(fromZigZag((packed >> 22n) & mask)),
-        Number(fromZigZag(packed & mask))
-    )
-}
-
-export function packV2(x, y) {
-    return (toZigZag(x) << 22n) | toZigZag(y)
-}
-
-export function unpackV2(packed) {
-    const mask = (1n << 22n) - 1n
-
-    return V2(
-        Number(fromZigZag(packed >> 22n)),
-        Number(fromZigZag(packed & mask))
-    )
-}
-
-export function getNearV3Points(target, points) {
-    if (!points || points.length === 0) return []
-
-    return [...points].sort((a, b) => {
-        const distA = Math.pow(target.x - a.x, 2) +
-            Math.pow(target.y - a.y, 2) +
-            Math.pow(target.z - a.z, 2)
-
-        const distB = Math.pow(target.x - b.x, 2) +
-            Math.pow(target.y - b.y, 2) +
-            Math.pow(target.z - b.z, 2)
-
-        return distA - distB
-    })
-}
-
-export function froundV3(v3) {
-    const { x, y, z } = v3
-    return { x: Math.fround(x), y: Math.fround(y), z: Math.fround(z) }
-}
-
-export function roundV3(x, y, z) {
-    return { x: Math.floor(x), y: Math.floor(y), z: Math.floor(z) }
-}
-
-export function roundV2(x, z) {
-    return { x: Math.floor(x), z: Math.floor(z) }
-}
-
-export function getBlocksLength(from, to) {
-    return (Math.abs(to.x - from.x) + 1) *
-        (Math.abs(to.y - from.y) + 1) *
-        (Math.abs(to.z - from.z) + 1)
-}
-
-export function V3WorldToLocal(x, y, z) {
-    return { x: x & 15, y: y & 15, z: z & 15 }
-}
-
-export function V3ToChunk(x, y, z) {
-    return { x: x >> 4, y: y >> 4, z: z >> 4 }
-}
-
-export function ChunkToV3(x, y, z) {
-    return { x: x << 4, y: y << 4, z: z << 4 }
-}
-
-export function calculateTotalChunks(radius) {
-    const side = (radius * 2) + 1;
-    return Math.pow(side, 2);
-}
-
-export function isV3(checkValue) {
-    if (typeof checkValue !== 'object' || !hasData(checkValue)) return false
-    if (!Number.isFinite(checkValue.x) || !Number.isFinite(checkValue.y) || !Number.isFinite(checkValue.z)) return false
-    for (const key in checkValue) { if (key !== 'x' && key !== 'y' && key !== 'z') return false }
+function arrayEquals(a, b) {
+    if (!a || !b || a.length !== b.length) return false
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false
     return true
 }
-export function V3(x, y, z) {
-    return { x, y, z }
+
+function longEquals(a, b) {
+    if (typeof a === 'bigint' && typeof b === 'bigint') return a === b
+
+    const A = asBigInt(a)
+    const B = asBigInt(b)
+    if (A === null || B === null) return a === b
+    return A === B
 }
 
-export function isV2(checkValue) {
-    if (typeof checkValue !== 'object' || !hasData(checkValue)) return false
-    if (!Number.isFinite(checkValue.x) || !Number.isFinite(checkValue.z)) return false
-    for (const key in checkValue) { if (key !== 'x' && key !== 'z') return false }
-    return true
-}
-export function V2(x, z) {
-    return { x, z }
-}
-
-export function updateV3(v3, x, y, z) {
-    let changed = false
-    if (Number.isFinite(x) && x !== v3.x) { v3.x = x; changed = true }
-    if (Number.isFinite(y) && y !== v3.y) { v3.y = y; changed = true }
-    if (Number.isFinite(z) && z !== v3.z) { v3.z = z; changed = true }
-    return changed
-}
-
-export function convertBedrockId(id) {
-    const OFFSET = 1n << 63n
-    if (id < 0n) {
-        const k = id + OFFSET
-        return -(2n * k + 1n)
-    } else {
-        const k = OFFSET - id
-        return -(2n * k)
+function asBigInt(v) {
+    if (typeof v === 'bigint') return v
+    if (typeof v === 'number' && Number.isFinite(v)) return BigInt(v)
+    if (Array.isArray(v) && v.length === 2) {
+        const hi = BigInt.asIntN(32, BigInt(v[0]))
+        const lo = BigInt.asUintN(32, BigInt(v[1]))
+        return (hi << 32n) | lo
     }
+    return null
+}
+
+function primitiveEquals(a, b) {
+    if (typeof a === 'bigint' || typeof b === 'bigint') return longEquals(a, b)
+    return a === b
 }

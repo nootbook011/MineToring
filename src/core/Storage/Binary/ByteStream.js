@@ -6,10 +6,32 @@ const MAX_ALLOC_SIZE = 1024 * 1024 * 2 // 2MB
 const DEFAULT_ALLOC_SIZE = 10000
 
 export class ByteStream {
+  buffer = Buffer.from([])
+  size = 0
+  readOffset = 0
+  writeOffset = 0
+
+  /**
+   * 
+   * @param {Array|Buffer|ByteStream} payload 
+   * @returns {ByteStream|false}
+   */
+  static from(payload) {
+    if (
+      !payload || payload?.length <= 1 || payload?.size <= 1
+    ) return false
+
+    let stream = payload
+    if (!(payload instanceof ByteStream)) {
+      if (Array.isArray(payload)) stream = Buffer.from(payload)
+      stream = new ByteStream(stream)
+    }
+
+    return stream
+  }
+
   constructor(buffer) {
     this.buffer = buffer || Buffer.allocUnsafe(DEFAULT_ALLOC_SIZE)
-    this.readOffset = 0
-    this.writeOffset = 0
     this.size = this.buffer.length
   }
 

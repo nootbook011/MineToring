@@ -2,15 +2,16 @@ import { BedrockWorld } from '#World/BedrockWorld'
 import { PlayerList } from '#lib/Storage/PlayerList'
 import { BaseBedrockBot } from '#Client/BaseBedrockBot'
 import { ActionsModule } from './Modules/ActionsModule.js'
-import { PhysicsModule } from "./Modules/PhysicsModule.js"
-import { ClientPacketSession } from "./Modules/ClientPacketSession.js"
+import { PhysicsModule } from "./Modules/PhysicsModule/PhysicsModule.js"
+import { ClientPacketSession } from "./Modules/ClientPacketSession/ClientPacketSession.js"
 import { Logger } from '#extra/Logger'
 import path from 'path'
-import { BedrockSkin } from '#Core/Storage/BedrockSkin'
-import { BedrockProtocolIo } from '#protocol/BedrockProtocolIO'
+import { BedrockProtocolIO } from '#lib/BedrockProtocolIO'
+import { LoginPacketManager } from './Modules/LoginPacketManager.js'
+import { SkinManager } from './Modules/SkinManager/SkinManager.js'
 
 export class BedrockBot extends BaseBedrockBot {
-    /** @type {BedrockProtocolIo} */
+    /** @type {BedrockProtocolIO} */
     protocol
 
     /** @type {PlayerList} */
@@ -19,61 +20,63 @@ export class BedrockBot extends BaseBedrockBot {
     /** @type {BedrockWorld} */
     world
 
-    /** @type {import("#World/BedrockPlayer").BedrockPlayer} */
+    /** @type {import("#World/Entities/BedrockPlayer").BedrockPlayer} */
     player
-    
-    /** @type {BedrockSkin} */
+
+    /** @type {SkinManager} */
     skin
-    
+
     /** @type {ActionsModule} */
     actions
 
     workDir
 
+    /** @type {BaseBedrockBot['init']} */
     async init(options, plugins = []) {
-        const { botDir, logging, ignoreProtocolErrors } = options.config
-        const logger = this.plugins.logger ?? this.loadPlugin(Logger)
-        logger.level = logging?.level ?? 0
-        logger.logPath = botDir ? path.join(botDir, 'logs') : undefined
-        this.workDir = botDir
-        
-        await this.initClientSkin(options)
-        await super.init(options, plugins)
-
-        if (ignoreProtocolErrors) {
-            this.client.on('error', (e) => {
-                this.log('error', `Bedrock-Protocol code error: ${e}, skipped.`)
-            })
+        if (this.isInit) return super.init()
+        if (options) {
+            const { botDir, logging } = options
+            
+            if (logging) {
+                const logger = this.loadPlugin(Logger)
+                logger.level = logging.level ?? 0
+                logger.logPath = logging.logToFile && botDir ? path.join(botDir, 'logs') : undefined
+            }
+            if (botDir) this.workDir = botDir
         }
 
+        await super.init(options)
+
         this.#initStorage()
-        this.#initModules()
-    }
+        this.#initBasePlugins()
+        this.#initPlugins(plugins)
 
-    async initClientSkin(options = this.options) {
-        const skinPathes = options.client.customSkin
-        this.skin = new BedrockSkin()
-        await this.skin.create(
-            !skinPathes.skinPath && !options.config.loginWithDifferentSkins ? 'base/steve.png' : skinPathes.skinPath,
-            skinPathes.capePath,
-            skinPathes.geometryPath,
-            skinPathes.armSize,
-        )
-
-        Object.assign(this.customLoginPacket, this.skin.readSkinLoginFormat())
     }
 
     #initStorage() {
+        this.protocol = new BedrockProtocolIO(this.packets)
         this.world = new BedrockWorld(this.registry)
         this.playerList = new PlayerList()
-        this.protocol = new BedrockProtocolIo(this)
-        this.protocol.init()
     }
 
-    #initModules() {
-        const plugins = [ActionsModule, ClientPacketSession]
+    #initBasePlugins() {
+        const plugins = [
+            ClientPacketSession,
+            LoginPacketManager,
+            SkinManager,
+            ActionsModule,
+        ]
 
         this.loadPlugins(plugins)
-        if (this.options.config.physics) this.loadPlugin(PhysicsModule)
+        if (this.options.physics) this.loadPlugin(PhysicsModule)
+    }
+
+    #initPlugins(plugins) {
+        try {
+            this.loadPlugins(plugins)
+        } catch (e) {
+            this.log('error', `Unexpected error during plugins initialization: ${e}.`)
+            throw e
+        }
     }
 }

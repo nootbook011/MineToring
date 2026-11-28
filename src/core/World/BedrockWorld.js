@@ -1,18 +1,17 @@
 import { BedrockDimension } from "#World/BedrockDimension"
-import { BedrockPlayer } from "./BedrockPlayer.js";
-import { BedrockEntity } from "./BedrockEntity.js";
-import { BedrockItemEntity } from "./BedrockItemEntity.js";
-import { BedrockRegistry } from "#Core/Storage/BedrockRegistry";
+import { BedrockPlayer } from "#World/Entities/BedrockPlayer"
+import { BedrockItemEntity } from "#World/Entities/BedrockItemEntity"
+import { BedrockRegistry } from "#World/BedrockRegistry"
 
-import { BedrockPlugins } from "#Core/Storage/BedrockPlugins";
-import { BedrockEntities } from "../Storage/Maps/BedrockEntities.js"
+import { BedrockPlugins } from "#Core/Storage/BedrockPlugins"
+import { BedrockEntities } from "#World/Entities/BedrockEntities"
 import { EventEmitter } from 'node:events'
-import { recurseUpdate } from "#extra/extraFunctions";
-import { V3 } from "#extra/extraWorldFunctions";
-import { GAMEMODES } from "#Storage/constants";
+import { recurseUpdate } from "#extra/extraFunctions"
+import { GAMEMODES } from "#Core/Storage/constants"
+import { V3 } from "#Core/Storage/BedrockVectors"
 
 export class BedrockWorld extends BedrockPlugins {
-    /** @type {import("minecraft-data").IndexedData} */
+    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
     registry
     events = new EventEmitter()
 
@@ -22,16 +21,13 @@ export class BedrockWorld extends BedrockPlugins {
     /** @type {Array<BedrockDimension>} */
     dimensions = []
     entities = new BedrockEntities()
-    #created = false
 
     get version() { return this.registry.version.minecraftVersion }
-    get isCreated() { return this.#created }
     get players() { return this.entities.players }
-    get itemsEntities() { return this.entities.items }
 
+    #time = 0
     #rain = false
     #thunder = false
-    #time = 0
 
     get time() { return this.#time }
     set time(value) {
@@ -68,74 +64,54 @@ export class BedrockWorld extends BedrockPlugins {
             name: "My World",
             difficulty: 0,
             hardcore: false,
-            seed: 0n,
+            seed: "0",
             generator: 1,
             defaultGamemode: GAMEMODES.survival,
             spawnpoint: V3(0, 0, 0),
         }
-        recurseUpdate(this.settings, settings, true)
-
-        this.#created = true
+        this.updateSettings(settings)
         return this
     }
 
-    setExperiments(experimentsInput) {
-        const old = { ...this.experiments }
-        const changed = recurseUpdate(this.experiments, experimentsInput)
-        if (changed) this.events.emit('updateExperiments', this.experiments, old)
-        return changed
+    updateExperiments(experimentsInput) {
+        recurseUpdate(this.experiments, experimentsInput)
+        this.events.emit('experiments', this.experiments)
     }
-    setGamerules(gamerulesInput) {
-        const old = { ...this.gamerules }
-        const changed = recurseUpdate(this.gamerules, gamerulesInput)
-        if (changed) this.events.emit('updateGamerules', this.gamerules, old)
-        return changed
+    updateGamerules(gamerulesInput) {
+        recurseUpdate(this.gamerules, gamerulesInput)
+        this.events.emit('gamerules', this.gamerules)
     }
-    setSettings(settingsInput) {
-        const old = { ...this.settings }
-        const changed = recurseUpdate(this.settings, settingsInput)
-        if (changed) this.events.emit('updateSettings', this.settings, old)
-        return changed
+    updateSettings(settingsInput) {
+        recurseUpdate(this.settings, settingsInput)
+        this.events.emit('settings', this.settings)
     }
 
     addEntity(entity) {
-        this.entities.setEntity(entity)
+        this.entities.add(entity)
 
         if (entity instanceof BedrockPlayer) this.events.emit('newPlayer', entity)
         else if (entity instanceof BedrockItemEntity) this.events.emit('newItem', entity)
-        else this.events.emit('newMob', entity)
         this.events.emit('newEntity', entity)
 
         return entity
     }
     despawnEntity(entity) {
-        this.entities.delEntity(entity)
+        this.entities.delete(entity)
         entity.despawn()
         this.events.emit('entityDespawn', entity)
     }
 
-    getEntityByRuntimeId(runtimeId) {
-        return this.entities.getEntityByRuntimeId(runtimeId)
-    }
-    getEntityByUniqueId(uniqueId) {
-        return this.entities.getEntityByUniqueId(uniqueId)
-    }
-
-    getEntity(id) {
-        return this.getEntityByRuntimeId(id) ?? this.getEntityByUniqueId(id)
-    }
-
-    getPlayer(username) {
-        return this.players.get(username)
-    }
+    getEntityByRuntimeId(runtimeId) { return this.entities.getByRuntimeId(runtimeId) }
+    getEntityByUniqueId(uniqueId) { return this.entities.getByUniqueId(uniqueId) }
+    getPlayer(username) { return this.entities.getByUsername(username) }
 
     /**
      * gets the dimension by its id, if the dimension does not exist, it will create a new one and return it.
      * @param {number} id 0 - overworld, 1 - nether, 2 - the end
      * @returns {BedrockDimension}
      */
-    getDimension(id) {
-        return this.dimensions[id] ?? this.createDimension(id)
+    getOrCreateDimension(id) {
+        return this.getDimension(id) ?? this.createDimension(id)
     }
 
     createDimension(id) {
@@ -143,7 +119,20 @@ export class BedrockWorld extends BedrockPlugins {
         dim.create(id)
         this.dimensions[id] = dim
         this.events.emit('dimensionCreate', dim)
-
         return dim
+    }
+
+    /**
+     * 
+     * @param {number} id 0 - overworld, 1 - nether, 2 - the end
+     * @returns {BedrockDimension|undefined}
+     */
+    getDimension(id) {
+        return this.dimensions[id]
+    }
+
+    setDimension(id, dimension) {
+        if (!(dimension instanceof BedrockDimension)) throw new TypeError(`Expected BedrockDimension class, received: ${typeof dimension}`)
+        return this.dimensions[id] = dimension
     }
 }

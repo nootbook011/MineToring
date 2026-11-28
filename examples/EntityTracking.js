@@ -1,22 +1,15 @@
-import { BedrockItemEntity } from 'minetoring/core/World/BedrockItemEntity'
-import { BedrockPlayer } from 'minetoring/core/World/BedrockPlayer'
-import { Bot, BotOptions } from 'minetoring'
+import { Player, ItemEntity } from 'minetoring'
+import { Bot } from 'minetoring'
 
-const options = new BotOptions()
-options.configServer({
+const bot = new Bot()
+await bot.init({
     host: '127.0.0.1',
-    port: 19132
-})
-options.configClient({
+    port: 19132,
     username: 'entityTracker',
     settings: {
         viewDistance: 15,
-        cache: true
     }
 })
-
-const bot = new Bot()
-await bot.init(options)
 await bot.connect()
 await bot.waitUntilSpawn()
 console.log('Spawned')
@@ -38,8 +31,8 @@ function findNewEntity() {
 
 function entityEvents(entity) {
     let basetext = `Entity ${entity?.type}, id: ${entity?.runtimeId}`
-    if (entity instanceof BedrockPlayer) basetext = `Player ${entity.username}`
-    if (entity instanceof BedrockItemEntity) basetext = `Item Dropped: ${entity.itemStack.metadata?.name}, count: ${entity.itemStack.count}`
+    if (entity instanceof Player) basetext = `Player ${entity.username}`
+    if (entity instanceof ItemEntity) basetext = `Item Dropped: ${entity.itemStack.metadata?.name}, count: ${entity.itemStack.count}`
     console.log(`${basetext}, founded.`)
 
     const healthHandler = (newValue, oldValue) => { if (newValue !== oldValue) console.log(`${basetext} health: ${newValue}`) }
