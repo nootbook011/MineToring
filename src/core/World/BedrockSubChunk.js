@@ -1,11 +1,11 @@
-import { ChunkToV3, isV3, packChunkV3, V3 } from "#extra/extraWorldFunctions";
-import { PalettedStorage, ProxyPalettedStorage } from "#Storage/Binary/PalettedStorage";
+import { PalettedStorage, ProxyPalettedStorage } from "#Core/Storage/Binary/PalettedStorage";
 import { BedrockBlock } from "./BedrockBlock.js";
-import { BedrockRegistry } from "#Storage/BedrockRegistry"
+import { BedrockRegistry } from "#Core/World/BedrockRegistry"
 import { hasData } from "#extra/extraFunctions";
+import { Vector3, V3 } from "#Core/Storage/BedrockVectors";
 
 export class BedrockSubChunk {
-    /** @type {import("minecraft-data").IndexedData} */
+    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
     registry
 
     #position = V3(0, 0, 0)
@@ -18,7 +18,7 @@ export class BedrockSubChunk {
 
     get position() { return this.#position }
     set position(v3) {
-        if (isV3(v3)) {
+        if (Vector3.isValid(v3)) {
             this.#position.x = v3.x
             this.#position.y = v3.y
             this.#position.z = v3.z
@@ -26,7 +26,7 @@ export class BedrockSubChunk {
         else throw new TypeError(`Expected V3 Object, received: ${typeof v3}`)
     }
 
-    get from() { return ChunkToV3(this.#position.x, this.#position.y, this.#position.z) }
+    get from() { return Vector3.fromChunk(this.#position.x, this.#position.y, this.#position.z) }
     get to() {
         const to = this.from
         return V3(
@@ -118,10 +118,10 @@ export class BedrockSubChunk {
         else this.deleteBlockEntity(x, y, z)
     }
 
-    hasBlockEntity(x, y, z) { return this.blockEntities.has(packChunkV3(x, y, z)) }
-    getBlockEntity(x, y, z) { return this.blockEntities.get(packChunkV3(x, y, z)) }
-    setBlockEntity(x, y, z, rawNBT) { this.blockEntities.set(packChunkV3(x, y, z), rawNBT) }
-    deleteBlockEntity(x, y, z) { return this.blockEntities.delete(packChunkV3(x, y, z)) }
+    hasBlockEntity(x, y, z) { return this.blockEntities.has(Vector3.packChunk(x, y, z)) }
+    getBlockEntity(x, y, z) { return this.blockEntities.get(Vector3.packChunk(x, y, z)) }
+    setBlockEntity(x, y, z, rawNBT) { this.blockEntities.set(Vector3.packChunk(x, y, z), rawNBT) }
+    deleteBlockEntity(x, y, z) { return this.blockEntities.delete(Vector3.packChunk(x, y, z)) }
 
     getBlockId(x, y, z, l) { return this.getLayer(l, true)?.get(x, y, z) ?? 0 }
     setBlockId(x, y, z, l, id) { this.getOrCreateLayer(l).set(x, y, z, id) }

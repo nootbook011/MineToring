@@ -2,16 +2,20 @@ import { BedrockWorld } from '#World/BedrockWorld'
 import { BedrockDimension } from '#World/BedrockDimension'
 import { BedrockChunk } from '#World/BedrockChunk'
 import { BedrockSubChunk } from '#World/BedrockSubChunk'
+
 import { BedrockBlock } from '#World/BedrockBlock'
-import { BedrockEntity } from '#World/BedrockEntity'
-import { BedrockPlayer } from '#World/BedrockPlayer'
+import { BedrockItemStack } from '#World/BedrockItemStack'
+
+import { BedrockEntity } from '#World/Entities/BedrockEntity'
+import { BedrockPlayer } from '#World/Entities/BedrockPlayer'
+import { BedrockItemEntity } from '#World/Entities/BedrockItemEntity'
+
+import { BedrockRegistry } from '#World/BedrockRegistry'
 
 import { BaseBedrockBot } from '#Client/BaseBedrockBot'
 import { BedrockBot } from '#Client/BedrockBot'
-import { BotOptionsManager } from '#Client/Options/BotOptionsManager'
-import { BasePlugin } from '#Core/Storage/moduleBase'
-import { BedrockRegistry } from '#Storage/BedrockRegistry'
 import { sleep } from '#extra/extraFunctions'
+import { BasePlugin } from '#Client/Modules/BaseModule'
 
 export {
     BedrockWorld as World,
@@ -19,12 +23,13 @@ export {
     BedrockChunk as Chunk,
     BedrockSubChunk as SubChunk,
     BedrockBlock as Block,
+    BedrockItemStack as ItemStack,
     BedrockRegistry,
     BedrockEntity as Entity,
     BedrockPlayer as Player,
+    BedrockItemEntity as ItemEntity,
     BedrockBot as Bot,
     BaseBedrockBot as BaseBot,
-    BotOptionsManager as BotOptions,
-    sleep,
     BasePlugin,
+    sleep,
 }

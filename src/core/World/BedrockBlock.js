@@ -1,10 +1,10 @@
-import { BedrockPlugins } from '#Storage/BedrockPlugins';
-import { isV3, V3 } from '#extra/extraWorldFunctions';
-import { BedrockRegistry } from "#Storage/BedrockRegistry"
+import { BedrockPlugins } from '#Core/Storage/BedrockPlugins';
+import { BedrockRegistry } from "#Core/World/BedrockRegistry"
+import { V3, Vector3 } from '#Core/Storage/BedrockVectors';
 import { hasData } from "#extra/extraFunctions";
 
 export class BedrockBlock extends BedrockPlugins {
-    /** @type {import("minecraft-data").IndexedData} */
+    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
     registry
     
     id = 0
@@ -24,7 +24,7 @@ export class BedrockBlock extends BedrockPlugins {
 
     get position() { return this.#position }
     set position(v3) {
-        if (isV3(v3)) {
+        if (Vector3.isValid(v3)) {
             this.#position.x = v3.x
             this.#position.y = v3.y
             this.#position.z = v3.z
@@ -37,8 +37,10 @@ export class BedrockBlock extends BedrockPlugins {
         newBlock.id = Block.id
         newBlock.secondLayerId = Block.secondLayerId
         newBlock.stateId = Block.stateId
-        newBlock.nbt = structuredClone(Block.nbt)
         newBlock.position = Block.position
+        newBlock.nbt = structuredClone(Block.nbt)
+
+        return newBlock
     }
 
     constructor(registryOrVersion) {
@@ -54,17 +56,19 @@ export class BedrockBlock extends BedrockPlugins {
 
     create(id, secondLayerId, nbt, isRuntime = false) {
         if (!this.registry) throw new TypeError(`Initialize dependencies using .init() method first.`)
-        
+
         if (isRuntime) {
-            const metadata = this.registry.blocksByRuntimeId[id]
-            this.id = metadata?.id ?? 0
-            this.stateId = metadata?.stateId
+            const stateId = this.registry.blockStateIdsByRuntimeId[id]
+            const { id: mid } = this.registry.blocksByStateId[stateId]
+            
+            if (mid) this.id = mid
+            if (stateId) this.stateId = stateId
 
             this.secondLayerId = this.registry.blocksByRuntimeId[secondLayerId]?.id ?? 0
         }
         else {
-            this.id = id ?? 0
-            this.secondLayerId = secondLayerId ?? 0
+            if (id) this.id = id
+            if (secondLayerId) this.secondLayerId = secondLayerId
             this.stateId = this.metadata.defaultState
         }
 

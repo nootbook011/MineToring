@@ -1,19 +1,11 @@
-import { Bot, BotOptions, sleep } from "minetoring"
-
-const options = new BotOptions()
-options.configClient({
-    username: 'Player'
-})
-options.configServer({
-    host: '127.0.0.1',
-    port: 19132,
-})
-options.configBotConfig({
-    logging: { level: 1 }
-})
+import { Bot, sleep } from "minetoring"
 
 const bot = new Bot()
-await bot.init(options)
+await bot.init({
+    host: '127.0.0.1',
+    port: 19132,
+    username: 'Player'
+})
 
 bot.events.on('chat', async (packet) => {
     if (packet.from.name === bot.username || !packet.from.name) return

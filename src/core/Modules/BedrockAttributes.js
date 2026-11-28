@@ -9,10 +9,13 @@ export class BedrockAttributes {
     static name = 'attributes'
     /** @type {{string: {min: number, max: number, value: number, modifiers: Array }}} */
     attributes = {}
+    /** @type {import("#World/BedrockEntity").BedrockEntity} */
     #entity
 
     injector(entity) {
+        this.#entity = entity
         entity.attributes = this
+        entity.updateAttributes = this.update.bind(this)
         Object.defineProperties(entity, {
             health: {
                 get: () => this.getValue('health'),
@@ -36,23 +39,18 @@ export class BedrockAttributes {
         })
     }
 
-    constructor(entity) {
-        this.#entity = entity
-    }
-
     /**
      * 
      * @param {[{name: string}]} attributes 
      */
     update(attributes) {
         const entity = this.#entity
-        const old = this.object
 
         for (const attribute of attributes ?? []) {
             this.setAttribute(attribute)
         }
 
-        entity.events.emit(`updateAttributes`, this.object, old)
+        entity.events.emit(`attributes`, this.object)
     }
 
     /**
@@ -78,12 +76,12 @@ export class BedrockAttributes {
         return this.attributes[parseAttributeName(name)]
     }
     setAttribute(attribute) {
-        const entity = this.#entity
-        const { name, min = -Infinity, max = Infinity, current, value, default: def, modifiers = [] } = attribute || {}
+        const { name, min = -Infinity, max = Infinity, current, value, default: def, modifiers = [] } = attribute
+        const attributes = this.attributes
         const parseName = parseAttributeName(name)
-        const old = this.getValue(parseName)
+        const old = attributes[parseName]?.value
 
-        this.attributes[parseName] = {
+        attributes[parseName] = {
             name,
             min,
             max,
@@ -91,7 +89,7 @@ export class BedrockAttributes {
             default: def,
             modifiers
         }
-        entity.events.emit(`${parseName}Change`, value ?? current, old)
+        this.#entity.events.emit(`${parseName}Change`, value ?? current, old)
     }
 
     getValue(name) {

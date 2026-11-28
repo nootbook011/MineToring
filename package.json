@@ -18,15 +18,13 @@
   "imports": {
     "#Core/*": "./src/core/*.js",
     "#lib/*": "./src/lib/*.js",
-    "#protocol/*": "./src/protocol/*.js",
+    "#codecs/*": "./src/codecs/*.js",
     "#extra/*": "./src/extra/*.js",
     "#Client/*": "./src/lib/Client/*.js",
-    "#Storage/*": "./src/core/Storage/*.js",
     "#World/*": "./src/core/World/*.js"
   },
   "exports": {
     ".": "./src/lib/index.js",
-    "./BasePlugin": "./src/core/Storage/moduleBase.js",
     "./*": "./src/*.js"
   },
   "author": "nootbook011",
@@ -44,9 +42,7 @@
     "minecraft-data": "^3.110.2",
     "pngjs": "^7.0.0",
     "prismarine-block": "^1.23.0",
-    "prismarine-nbt": "^2.8.0",
     "random": "^5.4.1",
-    "uuid": "^13.0.0",
-    "xxhash-wasm": "^1.1.0"
+    "uuid": "^13.0.0"
   }
 }

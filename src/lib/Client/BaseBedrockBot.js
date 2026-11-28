@@ -4,19 +4,20 @@ import { Versions as pVersions } from 'bedrock-protocol/src/options.js';
 
 import { EventEmitter } from 'node:events'
 import { BedrockPlugins } from "#Core/Storage/BedrockPlugins";
+import { BedrockRegistry } from '#World/BedrockRegistry';
 import { Logger } from '#extra/Logger'
-import { BotOptionsManager } from './Options/BotOptionsManager.js';
+import baseOptions from "./Options.js";
 import { ClosedError, PluginError } from '#extra/errors';
-import { BedrockRegistry } from '#Core/Storage/BedrockRegistry';
+import { recurseUpdate } from '#extra/extraFunctions';
 import { PacketController } from './Modules/PacketController.js';
 
 export const statusList = Object.freeze({
-    reverse: {
+    reverse: Object.freeze({
         0: 'Disconnected',
         1: 'Connecting',
         2: 'Connect',
         3: 'Spawned',
-    },
+    }),
     Disconnected: 0,
     Connecting: 1,
     Connect: 2,
@@ -25,10 +26,12 @@ export const statusList = Object.freeze({
 
 export class BaseBedrockBot extends BedrockPlugins {
     static statusList = statusList
+    #inited = false
+    get isInit() { return this.#inited }
 
     /** @type {CustomPClient} */
     client
-    /** @type {import("minecraft-data").IndexedData} */
+    /** @type {import("#Core/Storage/BedrockRegistry").BedrockRegistryInstance} */
     registry
 
     /** @type {BedrockSession} */
@@ -39,29 +42,25 @@ export class BaseBedrockBot extends BedrockPlugins {
     #rejects = [[], [], [], []]
 
     version
-    #options = new BotOptionsManager()
-
-    packets = new PacketController(this)
+    options = structuredClone(baseOptions)
+    updateOptions(optionsInput) { recurseUpdate(this.options, optionsInput) }
     events = new EventEmitter()
+    packets = new PacketController(this)
 
     customLoginPacket = {}
 
-    get username() { return this.options.client.username }
-    get options() { return this.#options }
-    set options(v) {
-        if (v instanceof BotOptionsManager) this.#options = v
-        else this.#options = new BotOptionsManager(v)
-    }
+    get username() { return this.options.username }
 
     // ----- Init Bot -----
     /**
      * Initializes the bot with the provided options and plugins. This method sets up the bot's version, initializes plugins, and prepares the client for connection.
-     * @param {BotOptionsManager | Object} options - Configuration options for the bot, either as a BotOptionsManager instance or a plain object.
-     * @param {[]} plugins - Array with custom plugins
-     * @returns {Promise<void>}
+     * @param {baseOptions} options - Configuration options for the bot.
+     * @param {Array} plugins - Array with custom plugins
      */
     async init(options = {}, plugins = []) {
-        this.options = options
+        if (this.#inited) return this.log("warn", `Method .init can be called once, Calling this method again may lead to errors.`)
+
+        this.updateOptions(options)
         await this.#syncVersion()
 
         try {
@@ -72,18 +71,19 @@ export class BaseBedrockBot extends BedrockPlugins {
         }
 
         try {
-            this.#initPlugins(plugins)
+            this.loadPlugins(plugins)
         } catch (e) {
             this.log('error', `Unexpected error during plugins initialization: ${e}.`)
             throw e
         }
 
-        this.session = new BedrockSession(options.client?.session)
-        this.createAndInitNewClient()
+        this.session = new BedrockSession(options?.session)
+        this.#createNewClient()
+        this.#inited = true
     }
 
     async #syncVersion() {
-        let serverVersion = this.options?.server?.version
+        let serverVersion = this.options?.version
         if (!serverVersion || typeof serverVersion !== 'string' || !pVersions[serverVersion]) {
             if (serverVersion) this.log('protocol', `Unsuported version by bedrock-protocol: ${serverVersion}, automatically replaced`, 2)
 
@@ -98,27 +98,12 @@ export class BaseBedrockBot extends BedrockPlugins {
                 throw new Error('Server version is not defined.')
             }
 
-            this.options.server.version = this.version
+            this.options.version = this.version
             this.log('client', `Version detected: ${this.version}`, 1)
             return
         }
 
         this.version = serverVersion
-    }
-    #initPlugins(plugins) {
-        if (plugins?.plugins) plugins = plugins.plugins
-        if (!Array.isArray(plugins)) plugins = [plugins]
-
-        for (const plugin of plugins) {
-            try {
-                this.loadPlugin(plugin)
-            } catch (e) {
-                if (e instanceof PluginError) {
-                    this.log('plugins', `${e.message}`, 3)
-                }
-                else throw e
-            }
-        }
     }
 
     // ----- Client -----
@@ -132,11 +117,19 @@ export class BaseBedrockBot extends BedrockPlugins {
             return
         }
 
-        this.client = new CustomPClient(
-            this.#options.parseOptionsToClient(this.customLoginPacket),
+        const { host, port, version, offline, username, clientConnectTimeout: connectTimeout } = this.options
+        this.client = new CustomPClient({
+                host, port, version, offline, username, connectTimeout,
+                skinData: this.customLoginPacket,
+                followPort: true,
+                delayedInit: true,
+                conLog: false,
+                autoInitPlayer: false
+            },
             this.session
         )
         this.log('client', `Create new client on session pfid: ${this.session?.pfid || this.client.session?.pfid}`, 0)
+        this.events.emit('newClient', this.client)
     }
     #initClient() {
         if (this.client.isInit) {
@@ -182,15 +175,20 @@ export class BaseBedrockBot extends BedrockPlugins {
     #statusWorker() {
         const Client = this.client
 
-        Client.on("join", () => { this.#changeStatus(statusList.Connect) })
-        Client.on("spawn", () => { this.#changeStatus(statusList.Spawned) })
+        Client.on("join", () => {
+            if (this.status == statusList.Spawned) return
+            this.#changeStatus(statusList.Connect)
+        })
+        Client.on("spawn", () => {
+            if (this.status < statusList.Connect) Client.emit('join')
+            this.#changeStatus(statusList.Spawned)
+        })
         Client.on("close", () => {
             if (this.status !== statusList.Disconnected) this.disconnect()
-            const rejs = this.#rejects
-            const { Connect: c, Spawned: s } = statusList
 
-            if (rejs[c].length) this.#statusPromiseAction(c, false, new ClosedError())
-            if (rejs[s].length) this.#statusPromiseAction(s, false, new ClosedError())
+            for (let i = statusList.Connecting; i <= statusList.Spawned; i++) {
+                this.#statusPromiseAction(i, false, new ClosedError())
+            }
         })
     }
 
@@ -205,7 +203,7 @@ export class BaseBedrockBot extends BedrockPlugins {
      * - 3 - error.
      */
     log(type, message, logLevel = -1) {
-        const logger = this.plugins.logger ?? this.loadPlugin(Logger)
+        const logger = this.getOrLoadPlugin(Logger)
 
         logger.createLog(type, message, logLevel)
         logger.print()
@@ -245,7 +243,7 @@ export class BaseBedrockBot extends BedrockPlugins {
         if (!client.isInit) this.#initClient()
         this.log('client', `Bot connecting to target server..`, 1)
 
-        if (this.options.network.pingBeforeConnect) {
+        if (this.options.pingBeforeConnect) {
             try {
                 await this.ping()
             } catch (e) {
@@ -262,11 +260,15 @@ export class BaseBedrockBot extends BedrockPlugins {
      * Disconnect client from target server
      */
     disconnect() {
-        this.log('client', `Bot disconnecting from target server..`, 1)
+        if (this.status == statusList.Disconnected) {
+            this.log('client', `Bot is already disconnected.`, 2)
+            return
+        }
 
+        this.log('client', `Bot disconnecting from target server..`, 1)
         this.#changeStatus(statusList.Disconnected)
 
-        this.client.disconnect()
+        this.client.close()
         this.client.removeAllListeners()
         this.#createNewClient()
     }
@@ -276,7 +278,7 @@ export class BaseBedrockBot extends BedrockPlugins {
      * @returns {Promise<import("bedrock-protocol").ServerAdvertisement>}
      */
     async ping() {
-        const { host, port } = this.options.server
+        const { host, port } = this.options
 
         if (this.status == statusList.Disconnected) return ping({ host, port })
         else return this.client.ping()

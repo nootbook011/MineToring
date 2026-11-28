@@ -2,8 +2,6 @@
  * thanks prismarine-chunk library for code reference 
 */
 
-import { packChunkV3 } from "#extra/extraWorldFunctions"
-
 const wordByteSize = 4
 const wordBitSize = 32
 const storageSize = 4096
@@ -140,11 +138,7 @@ export class PalettedStorage {
             const index = Math.floor(i / this.blocksPerWord)
             const offset = (i % this.blocksPerWord) * this.bitsPerBlock
             const pindex = this.readBits(index, offset)
-            const y = i & 0xf
-            const z = (i >> 4) & 0xf
-            const x = (i >> 8) & 0xf
-
-            if (localTargetIndices[pindex]) result.push(packChunkV3(x, y, z))
+            if (localTargetIndices[pindex]) result.push(i)
         }
 
         return result

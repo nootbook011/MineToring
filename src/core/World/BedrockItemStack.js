@@ -1,9 +1,9 @@
 import { BedrockPlugins } from "#Core/Storage/BedrockPlugins"
 import { hasData } from "#extra/extraFunctions"
-import { BedrockRegistry } from "#Storage/BedrockRegistry"
+import { BedrockRegistry } from "#Core/World/BedrockRegistry"
 
 export class BedrockItemStack extends BedrockPlugins {
-    /** @type {import("minecraft-data").IndexedData} */
+    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
     registry
 
     id = undefined
@@ -20,6 +20,7 @@ export class BedrockItemStack extends BedrockPlugins {
         newItemStack.runtimeId = itemStack.runtimeId
         newItemStack.count = itemStack.count
         newItemStack.nbt = structuredClone(itemStack.nbt)
+        
         return newItemStack
     }
 

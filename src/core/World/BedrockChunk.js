@@ -1,25 +1,24 @@
-import { PalettedStorage, ProxyPalettedStorage } from "#Storage/Binary/PalettedStorage";
-import { ChunkToV3, isV2, packV3, unpackChunkV3, unpackV3, V2, V3 } from "#extra/extraWorldFunctions";
-import { hasData } from "#extra/extraFunctions";
+import { BedrockRegistry } from "#Core/World/BedrockRegistry"
+import { PalettedStorage, ProxyPalettedStorage } from "#Core/Storage/Binary/PalettedStorage";
 import { BedrockSubChunk } from "./BedrockSubChunk.js";
-import { DIMENSIONS_DATA as dimData } from "#Storage/constants";
-import { BedrockRegistry } from "#Storage/BedrockRegistry"
 import { BedrockBlock } from "./BedrockBlock.js";
+import { DIMENSIONS_DATA as dimData } from "#Core/Storage/constants";
+import { hasData } from "#extra/extraFunctions";
+import { Vector2, Vector3, V2, V3 } from "#Core/Storage/BedrockVectors";
 
 export class BedrockChunk {
-    /** @type {import("minecraft-data").IndexedData} */
+    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
     registry
 
     #position = V2(0, 0)
     dimension = 0
 
-    border = Array(16).fill().map(() => Array(16).fill(false))
     biomes = {}
     subChunks = {}
 
     get position() { return this.#position }
     set position(v2) {
-        if (isV2(v2)) {
+        if (Vector2.isValid(v2)) {
             this.#position.x = v2.x
             this.#position.z = v2.z
         }
@@ -28,11 +27,11 @@ export class BedrockChunk {
 
     get from() {
         const { minCY } = dimData[this.dimension]
-        return ChunkToV3(this.position.x, minCY, this.position.z)
+        return Vector3.fromChunk(this.position.x, minCY, this.position.z)
     }
     get to() {
         const { maxCY } = dimData[this.dimension]
-        const to = ChunkToV3(this.position.x, maxCY, this.position.z)
+        const to = Vector3.toChunk(this.position.x, maxCY, this.position.z)
         return V3(
             to.x + 15,
             to.y + 15,
@@ -62,43 +61,35 @@ export class BedrockChunk {
 
     /**
      * Efficient method for searching data inside the chunk.
-     * @param {(targetBlockMetadata: import("minecraft-data").Block) => Boolean} callBack
+     * @param {Set<Number>} targetsIds
      */
-    findBlocks(callBack) {
+    findBlocks(targetsIds) {
+        if (Array.isArray(targetsIds)) targetsIds = new Set(targetsIds)
         const result = new Set()
-        const targetIds = new Set()
-        const getBlock = (x, y, z) => this.getBlock(x, y, z)
-
-        for (const id in this.registry.blocksByRuntimeId) {
-            const value = this.registry.blocksByRuntimeId[id]
-            if (!(value?.id)) continue
-            if (callBack(value)) targetIds.add(Number(id))
-        }
-
         for (const y in this.subChunks) {
             const subChunk = this.getSubChunk(y)
             if (!subChunk?.hasBlocks) continue
-            const subChunkCoords = subChunk.from
+            const { x: dx, y: dy, z: dz } = subChunk.from
 
             for (const storage of subChunk.blocks) {
-                const localResult = storage.search(targetIds)
+                const localResult = storage.search(targetsIds)
                 if (!localResult) continue
 
                 for (let i = 0; i < localResult.length; i++) {
-                    const [ x, y, z ] = unpackChunkV3(localResult[i])
-                    result.add(packV3(x, subChunkCoords.y + y, z))
+                    result.add(Vector3.repackChunkToWorld(
+                        localResult[i], dx, dy, dz,
+                    ))
                 }
             }
         }
 
-        const iterator = (function* () {
+        function* iterator() {
             for (const packedV3 of result) {
-                const { x, y, z } = unpackV3(packedV3)
-                yield getBlock(x, y, z)
+                yield Vector3.unpack(packedV3)
             }
-        })()
-        iterator.length = result.size
-        return iterator
+        }
+
+        return { iterator: iterator(), length: result.size }
     }
 
     /**
@@ -177,10 +168,6 @@ export class BedrockChunk {
 
         this.biomes[y] = biomeSection
     }
-
-    /** @returns {boolean} */
-    getBorder(x, z) { return this.border[x][z] }
-    setBorder(x, z, boolean) { this.border[x][z] = boolean }
 
     /**
      * Returns the Biome Data from Minecraft-Data lib at the chunk local coordinates

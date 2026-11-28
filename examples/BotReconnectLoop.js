@@ -1,14 +1,11 @@
-import { Bot, BotOptions, sleep } from "minetoring"
+import { Bot, sleep } from "minetoring"
 
-const options = new BotOptions()
-options.configServer({
+const bot = new Bot()
+await bot.init({
     version: '1.21.50',
     host: '127.0.0.1',
     port: 19132
 })
-
-const bot = new Bot()
-await bot.init(options)
 
 async function reconnect() {
     if (bot.status !== Bot.statusList.Disconnected) bot.disconnect()
