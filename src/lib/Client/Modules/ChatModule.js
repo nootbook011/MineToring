@@ -7,7 +7,7 @@ export class ChatModule extends BaseModule {
     get historySize() { return this.bot.options.chatHistorySize ?? 50 }
     set historySize(v) { this.bot.options.chatHistorySize = v }
     /**
-     * The server's chat history, configured in `bot.options.chatHistorySize`
+     * Server chat history from new to old messages, configured in `bot.options.chatHistorySize`
      * @type {{type: string, from: string|undefined, text: string}[]|undefined}
      */
     history = undefined
@@ -16,8 +16,8 @@ export class ChatModule extends BaseModule {
         if (!size) return
         if (this.history?.length >= size) this.history.pop()
 
-        this.history ??= new Array(size)
-        this.history.push({
+        this.history ??= []
+        this.history.unshift({
             type,
             from: senderName,
             text,
@@ -119,7 +119,7 @@ export class ChatModule extends BaseModule {
             emitAction('chat', {
                 type: type,
                 from: bot.playerList.getByUsername(source_name),
-                text: message ?? p.message,
+                text: message || p.message,
                 rawText: p.message
             })
             this.#pushChatMessage(type, source_name, message)
