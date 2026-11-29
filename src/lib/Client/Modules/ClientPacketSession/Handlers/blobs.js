@@ -51,11 +51,13 @@ export class BlobsHandler extends BaseModule {
         const sendHashes = () => {
             const missing = this.missing
             const have = this.have
+            const misses = missing.length; const haves = have.length
+            if (!misses && !haves) return
 
-            this.bot.log('world', `request blobs. miss/have: ${missing.length}/${have.length}`, 0)
+            this.bot.log('world', `request blobs. miss/have: ${misses}/${haves}`, 0)
             this.bot.client.queue('client_cache_blob_status', {
-                misses: missing.length,
-                haves: have.length,
+                misses,
+                haves,
                 missing,
                 have,
             })

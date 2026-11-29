@@ -1,5 +1,4 @@
 import { BaseModule } from '#lib/Client/Modules/BaseModule'
-import { statusList } from '../BaseBedrockBot.js'
 import { PhysicsModule } from './PhysicsModule/PhysicsModule.js'
 
 export class ActionsModule extends BaseModule {
@@ -8,36 +7,6 @@ export class ActionsModule extends BaseModule {
 
     injector(bot) {
         bot.actions = this
-        bot.events.on('status', async (status) => {
-            if (status !== statusList.Connect) return
-            this.actionsEmitter()
-        })
-    }
-
-    actionsEmitter() {
-        const bot = this.bot
-        const bindAction = (name, callback) => bot.packets.on(name, callback)
-        const emitAction = (name, data) => bot.events.emit(name, data)
-
-        bindAction('text', (p) =>
-            emitAction('chat', {
-                type: p.type,
-                from: bot.playerList.getByUsername(p?.source_name),
-                text: p.message,
-            })
-        )
-
-        bindAction('command_output', (p) =>
-            emitAction('command_result', {
-                command: p.origin,
-                output: p.output,
-            })
-        )
-    }
-
-    chat(text) {
-        if (text.startsWith('/')) this.protocol.send("command_request", { text })
-        else this.protocol.send("text", { text })
     }
 
     respawn() {

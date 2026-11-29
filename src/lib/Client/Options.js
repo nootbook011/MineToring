@@ -12,20 +12,37 @@ export default {
     /** bots username on the server */
     username: "player",
     /** all packets, all logs and other bot cache saved here */
-    botDir: null,
+    botDir: '',
+
+    /**
+     * Plugin: `SkinManager`
+     * - Allows you to customize the skin from the settings.
+     * - if one of the skin files is large, it is recommended to use `async bot.skin.loadSkin` method to avoid problems with asynchronous loading.
+     */
     skin: {
         /** the name of one of the official Minecraft characters to load his skin (for example, Alex, Steve, etc.) */
         officialSkinName: '',
         skinPath: '',
         capePath: '',
+        /** @type {'wide'|'slim'} */
         armSize: 'wide',
     },
-    /** If true, the bot will emulate the physics of Minecraft bedrock. */
+    /**
+     * Plugin: `PhysicsModule` 
+     * - If true, the bot will emulate the physics of Minecraft bedrock. 
+     */
     physics: false,
     settings: {
         viewDistance: 5,
         cache: true,
     },
+    /**
+     * Plugin: `ChatModule`
+     * - The number of maximum cached chat messages in the game.
+     * - When overflowing, the oldest message is deleted from the array.
+     * - If 0, caching will be disabled.
+     */
+    chatHistorySize: 50,
 
 //  -- Network --
     session: {

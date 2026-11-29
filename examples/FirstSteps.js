@@ -9,7 +9,7 @@ await bot.connect()
 // Necessary to ensure that client is loaded at the time of sending packets
 await bot.waitUntilSpawn()
 
-bot.actions.chat('Hello World!')
+bot.chat.send('Hello World!')
 await sleep(500)
 
 bot.disconnect()

@@ -27,12 +27,16 @@ export const GAMEMODES = {
         0: "survival",
         1: "creative",
         2: "adventure",
+        3: "survival_spectator",
+        4: "creative_spectator",
         5: "fallback",
         6: "spectator"
     },
     survival: 0,
     creative: 1,
     adventure: 2,
+    survival_spectator: 3,
+    creative_spectator: 4,
     fallback: 5,
     spectator: 6
 }

@@ -1,4 +1,4 @@
-import { Bot, sleep } from "minetoring"
+import { Bot } from "minetoring"
 
 const bot = new Bot()
 await bot.init({
@@ -7,22 +7,9 @@ await bot.init({
     username: 'Player'
 })
 
-bot.events.on('chat', async (packet) => {
-    if (packet.from.name === bot.username || !packet.from.name) return
-    const message = `${packet.from.name} said: ${packet.text} on ${new Date().toLocaleString()}`
-    bot.actions.sendMessage(message)
-    await sleep(500)
+bot.events.on('chat', async (data) => {
+    const { type, from, text } = data
+    const message = `${type}:${from ? ` <${from.username}>` : ""} ${text}`
+    bot.chat.send(message)
     bot.log('chat', message, 1)
-
-    if (packet.text === 'reconnect') {
-        await reconnect()
-    }
 })
-
-async function reconnect() {
-    if (bot.status !== Bot.statusList.Disconnected) bot.disconnect()
-    await bot.connect()
-    await bot.waitUntilSpawn()
-}
-
-reconnect()

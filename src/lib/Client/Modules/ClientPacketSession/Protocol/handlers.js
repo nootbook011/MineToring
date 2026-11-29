@@ -295,7 +295,7 @@ export function loadPacketHandlers(protocol, bot) {
         // probably for the performance of the original client's physics when working with them, 
         // but we don't read it.
         // If they are needed, we still have a codec to read them.
-        if (cache_enabled) 
+        if (cache_enabled)
             blobsManager.query(blobs?.hashes[0], (payload) => ChunkBiomesCodec.decode(payload, BChunk))
         else ChunkBiomesCodec.decode(payload, BChunk)
     })
@@ -345,13 +345,13 @@ export function loadPacketHandlers(protocol, bot) {
     function applyBlockUpdate(position, runtime_id, layer, dimension) {
         const { x, y, z } = position
         dimension ??= world.getDimension(bot.player.dimension)
-        if (!dimension) return bot.log('protocol', `Server sent an block update in an uncreated dimension, skipped.`, 2)
+        if (!dimension) return bot.log('protocol', `Server sent an block update in an uncreated dimension, skipped.`, 0)
 
         try {
             dimension.setBlockId(x, y, z, layer, runtime_id)
             dimension.deleteBlockEntity(x, y, z)
         } catch (e) {
-            if (e instanceof ChunkAccessError) bot.log('protocol', `Server sent an block update outside of loaded chunks, error skipped.`, 2)
+            if (e instanceof ChunkAccessError) bot.log('protocol', `Server sent an block update outside of loaded chunks, error skipped.`, 0)
             else throw e
         }
     }
@@ -362,6 +362,8 @@ export function loadPacketHandlers(protocol, bot) {
     })
 
     l('update_block_synced', (p) => {
+        // This packet is sent by the server to set the final position of the entity block
+        // in advance before it lands, technically the same as update_block.
         const { position, block_runtime_id, layer } = p
         applyBlockUpdate(position, block_runtime_id, layer)
     })
@@ -386,18 +388,18 @@ export function loadPacketHandlers(protocol, bot) {
         const { x, y, z } = position
 
         const dimension = world.getDimension(bot.player.dimension)
-        if (!dimension) return bot.log('protocol', `Server sent an BlockEntity update in an uncreated dimension, skipped.`, 2)
+        if (!dimension) return bot.log('protocol', `Server sent an BlockEntity update in an uncreated dimension, skipped.`, 0)
 
         try {
             dimension.setBlockEntity(x, y, z, nbt)
         } catch (e) {
-            if (e instanceof ChunkAccessError) bot.log('protocol', `Server sent an BlockEntity update outside of loaded chunks, error skipped.`, 2)
+            if (e instanceof ChunkAccessError) bot.log('protocol', `Server sent an BlockEntity update outside of loaded chunks, error skipped.`, 0)
             else throw e
         }
 
     })
 
-    // ===== world settings =====
+    // ===== world =====
 
     l('set_time', (p) => { world.time = p.time })
 
@@ -410,6 +412,62 @@ export function loadPacketHandlers(protocol, bot) {
             case 'start_thunder': world.thunder = true; break
             case 'stop_thunder': world.thunder = false; break
         }
+    })
+
+    l('entity_event', (p) => {
+        const { event_id, runtime_entity_id, data } = p
+        const entity = world.getEntityByRuntimeId(runtime_entity_id)
+        if (!entity?.isValid) return
+        const wEmit = world.events.emit.bind(world)
+        const eEmit = entity.events.emit.bind(entity)
+
+        switch (event_id) {
+            case 'eating_item': { // Has Data
+                eEmit("eating")
+                wEmit("entityEat", entity)
+                break
+            }
+            case 'love_particles': {
+                eEmit("love")
+                wEmit("entityLove", entity)
+            }
+        }
+    })
+
+    l('event', (p) => {
+        const { event_type, event_data } = p
+        const stream = new ByteStream(Buffer.from(event_data))
+
+        switch (event_type) {
+            // the server sends this only in the scenario of killing an entity by a local player (bot).
+            // The purpose of this event is not entirely clear and may be deleted.
+            case "mob_killed": {
+                break
+                const killerId = stream.readVarLong()
+                const entityId = stream.readVarLong()
+                // const deathCauseId = stream.readVarInt()
+
+                const entity = world.getEntityByUniqueId(entityId)
+                const killer = world.getEntityByUniqueId(killerId)
+                if (!entity || !entity.isValid) return
+                if (!killer || !killer.isValid) return
+                break
+            }
+        }
+    })
+
+    l('spawn_particle_effect', (p) => {
+        const { dimension, entity_id, position, particle_name } = p
+        world.events.emit('particle', position, particle_name)
+    })
+
+    l('animate', (p) => {
+        const { action_id, runtime_entity_id } = p
+        const entity = world.getEntityByRuntimeId(runtime_entity_id)
+        if (!entity?.isValid) return
+
+        entity.events.emit('animate', action_id)
+        world.events.emit('entityAnimate', entity, action_id)
     })
 
     l('game_rules_changed', (p) => {
@@ -517,29 +575,6 @@ export function loadPacketHandlers(protocol, bot) {
         if (settings.viewDistance !== reqRadius) {
             bot.log(`server`, `Server requested change ViewDistance: ${reqRadius}`, 1)
             settings.viewDistance = reqRadius
-        }
-    })
-
-    // It is not implemented, 
-    // the server sends this only in the scenario of killing an entity by a local player (bot).
-    // The purpose of this packet is not entirely clear and may be deleted.
-    l('event', (p) => {
-        return false
-        const { event_type, event_data } = p
-        const stream = new ByteStream(Buffer.from(event_data))
-
-        switch (event_type) {
-            case "mob_killed": {
-                const killerId = stream.readVarLong()
-                const entityId = stream.readVarLong()
-                // const deathCauseId = stream.readVarInt()
-
-                const entity = world.getEntityByUniqueId(entityId)
-                const killer = world.getEntityByUniqueId(killerId)
-                if (!entity || !entity.isValid) return
-                if (!killer || !killer.isValid) return
-                break
-            }
         }
     })
 }

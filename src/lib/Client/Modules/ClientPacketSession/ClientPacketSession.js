@@ -40,7 +40,14 @@ export class ClientPacketSession extends BasePlugin {
     async startPacketSession() {
         const client = this.bot.client
         client.on('kick', (p) => {
-            this.bot.log(`server`, `Server requested ${p.hide_disconnect_reason ? 'silent disconnect' : `disconnect by reason ${p.reason}`}: ${p.message || 'No message'}`, 1)
+            const { hide_disconnect_reason, reason, message } = p
+
+            const kickMessage = hide_disconnect_reason ? 
+            undefined : 
+            this.bot.chat?.translateText(message) || message || 'No message'
+            this.bot.log(`server`, 
+    `Server requested ${hide_disconnect_reason ? 'silent disconnect' : `disconnect by reason ${reason}`}: ${kickMessage}`
+            , 1)
         })
         client.on('packet_violation_warning', (p) => {
             this.bot.log('protocol', `Protocol error: ${JSON.stringify(p, (_, v) => typeof v == "bigint" ? v.toString() + 'n' : v, 2)}`, 3)

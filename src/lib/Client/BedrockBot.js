@@ -9,6 +9,7 @@ import path from 'path'
 import { BedrockProtocolIO } from '#lib/BedrockProtocolIO'
 import { LoginPacketManager } from './Modules/LoginPacketManager.js'
 import { SkinManager } from './Modules/SkinManager/SkinManager.js'
+import { ChatModule } from './Modules/ChatModule.js'
 
 export class BedrockBot extends BaseBedrockBot {
     /** @type {BedrockProtocolIO} */
@@ -25,6 +26,9 @@ export class BedrockBot extends BaseBedrockBot {
 
     /** @type {SkinManager} */
     skin
+
+    /** @type {ChatModule} */
+    chat
 
     /** @type {ActionsModule} */
     actions
@@ -64,6 +68,7 @@ export class BedrockBot extends BaseBedrockBot {
             ClientPacketSession,
             LoginPacketManager,
             SkinManager,
+            ChatModule,
             ActionsModule,
         ]
 
