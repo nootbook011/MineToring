@@ -17,10 +17,9 @@ export class BedrockPlayer extends BedrockEntity {
     #loaded = false
     get isLoaded() { return this.#loaded }
 
-    create(username, uniqueId, uuid, runtimeId) {
-        super.create(undefined, uniqueId, runtimeId)
+    create(username, uniqueId, runtimeId) {
+        super.create(56, uniqueId, runtimeId)
         if (username) this.username = username
-        if (uuid) this.uuid = uuid
         if (!this.isLoaded) this.#loaded = true
 
         return this

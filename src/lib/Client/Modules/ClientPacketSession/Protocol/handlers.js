@@ -127,9 +127,9 @@ export function loadPacketHandlers(protocol, bot) {
             BPlayer.create(
                 bot.username,
                 entity_id,
-                BPlayer.uuid ? BPlayer.uuid : bot.session.uuid,
                 runtime_entity_id
             ).loadPlugin(BedrockAttributes, undefined, true)
+            BPlayer.uuid ||= bot.session.uuid
             BPlayer.position = player_position
             BPlayer.dimension = dimension
             BPlayer.pitch = rotation.x
@@ -180,7 +180,8 @@ export function loadPacketHandlers(protocol, bot) {
         } = p
         const BPlayer = playerList.getByUniqueId(unique_id) ?? new BedrockPlayer(world.registry)
 
-        BPlayer.create(username, unique_id, uuid, runtime_id).loadPlugin(BedrockAttributes, undefined, true)
+        BPlayer.create(username, unique_id, runtime_id).loadPlugin(BedrockAttributes, undefined, true)
+        BPlayer.uuid = uuid
         BPlayer.position = position
         BPlayer.velocity = velocity
         BPlayer.dimension = bot.player.dimension
@@ -523,9 +524,10 @@ export function loadPacketHandlers(protocol, bot) {
                     } = record
                     const player = new BedrockPlayer(world.registry)
 
-                    player.create(username, entity_unique_id, uuid)
-                    player.playFabId = skin_data.play_fab_id
+                    player.create(username, entity_unique_id)
+                    player.uuid = uuid
                     player.xuid = xbox_user_id
+                    player.playFabId = skin_data.play_fab_id
                     player.platformChatId = platform_chat_id
                     player.role = {
                         host: is_host,

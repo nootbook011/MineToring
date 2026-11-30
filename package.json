@@ -1,8 +1,9 @@
 {
   "name": "minetoring",
-  "version": "0.7.6",
+  "version": "0.8.0",
   "description": "Framework built on top Bedrock-Protocol, provides high-level API for creating bots on Minecraft Bedrock.",
-  "main": "./src/lib/index.js",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 0"
   },
@@ -16,16 +17,40 @@
   ],
   "type": "module",
   "imports": {
-    "#Core/*": "./src/core/*.js",
-    "#lib/*": "./src/lib/*.js",
-    "#codecs/*": "./src/codecs/*.js",
-    "#extra/*": "./src/extra/*.js",
-    "#Client/*": "./src/lib/Client/*.js",
-    "#World/*": "./src/core/World/*.js"
+    "#Core/*": {
+      "types": "./types/core/*.js",
+      "default": "./src/core/*.js"
+    },
+    "#lib/*": {
+      "types": "./types/lib/*.js",
+      "default": "./src/lib/*.js"
+    },
+    "#codecs/*": {
+      "types": "./types/codecs/*.js",
+      "default": "./src/codecs/*.js"
+    },
+    "#extra/*": {
+      "types": "./types/extra/*.js",
+      "default": "./src/extra/*.js"
+    },
+    "#Client/*": {
+      "types": "./types/lib/Client/*.js",
+      "default": "./src/lib/Client/*.js"
+    },
+    "#World/*": {
+      "types": "./types/core/World/*.js",
+      "default": "./src/core/World/*.js"
+    }
   },
   "exports": {
-    ".": "./src/lib/index.js",
-    "./*": "./src/*.js"
+    ".": {
+      "types": "./types/index.js",
+      "default": "./src/index.js"
+    },
+    "./*": {
+      "types": "./types/*.js",
+      "default": "./src/*.js"
+    }
   },
   "author": "nootbook011",
   "license": "MIT",
@@ -41,8 +66,11 @@
     "bedrock-protocol": "^3.51.0",
     "minecraft-data": "^3.110.2",
     "pngjs": "^7.0.0",
-    "prismarine-block": "^1.23.0",
     "random": "^5.4.1",
     "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }
