@@ -2,12 +2,16 @@ import { BedrockEntity } from "#World/Entities/BedrockEntity"
 import { BedrockItemEntity } from "#World/Entities/BedrockItemEntity"
 import { BedrockPlayer } from "#World/Entities/BedrockPlayer"
 
+/**
+ * @typedef {BedrockEntity|BedrockPlayer|BedrockItemEntity} EntitiesType
+ */
+
 export class BedrockEntities {
     /** @type {Map<string, BedrockPlayer>} */
     players = new Map()
-    /** @type {Map<string, BedrockEntity|BedrockPlayer|BedrockItemEntity>} */
+    /** @type {Map<string, EntitiesType>} */
     #byRuntime = new Map()
-    /** @type {Map<string, BedrockEntity|BedrockPlayer|BedrockItemEntity>} */
+    /** @type {Map<string, EntitiesType>} */
     #byUnique = new Map()
 
     values() { return this.#byRuntime.values() }
@@ -21,7 +25,7 @@ export class BedrockEntities {
 
     /**
      * 
-     * @param {BedrockEntity|BedrockPlayer|BedrockItemEntity} entity 
+     * @param {EntitiesType} entity 
      */
     add(entity) {
         if (!(entity instanceof BedrockEntity)) throw new TypeError(`Expected BedrockEntity class, received: ${typeof entity}`)
@@ -42,7 +46,7 @@ export class BedrockEntities {
 
     /**
      * 
-     * @param {BedrockEntity|BedrockPlayer|BedrockItemEntity} entity 
+     * @param {EntitiesType} entity 
      */
     delete(entity) {
         if (!(entity instanceof BedrockEntity)) throw new TypeError(`Expected BedrockEntity class, received: ${typeof entity}`)

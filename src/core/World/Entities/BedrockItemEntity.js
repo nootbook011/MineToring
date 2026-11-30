@@ -7,7 +7,9 @@ export class BedrockItemEntity extends BedrockEntity {
     itemStack
 
     create(uniqueId, runtimeId, itemStack) {        
-        super.create(undefined, uniqueId, runtimeId)
+        super.create(57, uniqueId, runtimeId)
         this.itemStack = itemStack
+
+        return this
     }
 }

@@ -1,0 +1,1 @@
+{"version":3,"file":"LoginPacketManager.d.ts","sourceRoot":"","sources":["../../../../src/lib/Client/Modules/LoginPacketManager.js"],"names":[],"mappings":"AAAA,OAAO,EAAE,UAAU,EAAE,MAAM,iBAAiB,CAAA;AAE5C,qBAAa,kBAAmB,SAAQ,UAAU;IAC9C,MAAM,CAAC,IAAI,SAAiB;IAC5B,IAAI,WAAW,OAAwC;IAEvD,oEAAoE;IACpE,QAAQ,CAAC,IAAI,EADD,OAAO,0BAA0B,EAAE,WAClC,QAgCZ;CAEJ"}

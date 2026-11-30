@@ -31,7 +31,7 @@ export class BaseBedrockBot extends BedrockPlugins {
 
     /** @type {CustomPClient} */
     client
-    /** @type {import("#Core/Storage/BedrockRegistry").BedrockRegistryInstance} */
+    /** @type {import("#World/BedrockRegistry").BedrockRegistryInstance} */
     registry
 
     /** @type {BedrockSession} */
@@ -53,8 +53,12 @@ export class BaseBedrockBot extends BedrockPlugins {
 
     // ----- Init Bot -----
     /**
+     * @template T
+     * @typedef {T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T} DeepPartial
+     */
+    /**
      * Initializes the bot with the provided options and plugins. This method sets up the bot's version, initializes plugins, and prepares the client for connection.
-     * @param {baseOptions} options - Configuration options for the bot.
+     * @param {DeepPartial<typeof baseOptions>} options - Configuration options for the bot.
      * @param {Array} plugins - Array with custom plugins
      */
     async init(options = {}, plugins = []) {
@@ -119,13 +123,13 @@ export class BaseBedrockBot extends BedrockPlugins {
 
         const { host, port, version, offline, username, clientConnectTimeout: connectTimeout } = this.options
         this.client = new CustomPClient({
-                host, port, version, offline, username, connectTimeout,
-                skinData: this.customLoginPacket,
-                followPort: true,
-                delayedInit: true,
-                conLog: false,
-                autoInitPlayer: false
-            },
+            host, port, version, offline, username, connectTimeout,
+            skinData: this.customLoginPacket,
+            followPort: true,
+            delayedInit: true,
+            conLog: false,
+            autoInitPlayer: false
+        },
             this.session
         )
         this.log('client', `Create new client on session pfid: ${this.session?.pfid || this.client.session?.pfid}`, 0)

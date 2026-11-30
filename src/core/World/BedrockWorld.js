@@ -86,6 +86,11 @@ export class BedrockWorld extends BedrockPlugins {
         this.events.emit('settings', this.settings)
     }
 
+    /**
+     * 
+     * @param {*} entity 
+     * @returns 
+     */
     addEntity(entity) {
         this.entities.add(entity)
 
@@ -108,12 +113,15 @@ export class BedrockWorld extends BedrockPlugins {
     /**
      * gets the dimension by its id, if the dimension does not exist, it will create a new one and return it.
      * @param {number} id 0 - overworld, 1 - nether, 2 - the end
-     * @returns {BedrockDimension}
      */
     getOrCreateDimension(id) {
         return this.getDimension(id) ?? this.createDimension(id)
     }
 
+    /**
+     * 
+     * @param {number} id 
+     */
     createDimension(id) {
         const dim = new BedrockDimension(this.registry)
         dim.create(id)
@@ -131,6 +139,12 @@ export class BedrockWorld extends BedrockPlugins {
         return this.dimensions[id]
     }
 
+    /**
+     * 
+     * @param {number} id 
+     * @param {BedrockDimension} dimension 
+     * @returns 
+     */
     setDimension(id, dimension) {
         if (!(dimension instanceof BedrockDimension)) throw new TypeError(`Expected BedrockDimension class, received: ${typeof dimension}`)
         return this.dimensions[id] = dimension

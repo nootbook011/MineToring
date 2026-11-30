@@ -1,0 +1,1 @@
+{"version":3,"file":"chunk.d.ts","sourceRoot":"","sources":["../../../src/codecs/Network/chunk.js"],"names":[],"mappings":"AAKA,qBAAa,gBAAgB;IACzB,MAAM,CAAC,MAAM,CAAC,OAAO,KAAA,EAAE,MAAM,KAAA,WAsC5B;IAED,MAAM,CAAC,MAAM,CAAC,MAAM,KAAA,uBA2BnB;CACJ;AACD,qBAAa,sBAAsB;IAC/B,MAAM,CAAC,MAAM,CAAC,OAAO,KAAA,iBAgBpB;IAED,MAAM,CAAC,MAAM,CAAC,IAAI,KAAA,uBAUjB;CACJ"}
