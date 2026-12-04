@@ -4,110 +4,148 @@
 
 [minetoring](../README.md) / extra/Logger
 
-# Logger
+## Logger
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new Logger**(`level?`, `logPath?`, `logName?`): [`Logger`](#logger)
 
-**Parameters**:
+##### Parameters
 
-- level (`number`)
-- logPath (`any`)
-- logName (`string`)
+###### level?
 
-**Returns**: [`Logger`](#logger)
+`number` = `0`
 
-## Properties
+###### logPath?
 
-### level
+`any` = `undefined`
+
+###### logName?
+
+`string` = `'logFile'`
+
+##### Returns
+
+[`Logger`](#logger)
+
+### Properties
+
+#### level
 
 > **level**: `number` = `-1`
 
-### LEVELS
+#### LEVELS
 
 > `static` **LEVELS**: `Readonly`\<\{ `debug`: `0`; `error`: `3`; `info`: `1`; `warn`: `2`; \}\>
 
-### name
+#### name
 
 > `static` **name**: `string` = `'logger'`
 
-## Accessors
+### Accessors
 
-### logFile
+#### logFile
 
-#### Get Signature
+##### Get Signature
 
 > **get** **logFile**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-### logName
+`any`
 
-#### Get Signature
+#### logName
+
+##### Get Signature
 
 > **get** **logName**(): `string`
 
-**Returns**: `string`
+###### Returns
 
-#### Set Signature
+`string`
+
+##### Set Signature
 
 > **set** **logName**(`newName`): `void`
 
-**Parameters**:
+###### Parameters
 
-- newName (`string`)
+###### newName
 
-**Returns**: `void`
+`string`
 
-### logPath
+###### Returns
 
-#### Get Signature
+`void`
+
+#### logPath
+
+##### Get Signature
 
 > **get** **logPath**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-#### Set Signature
+`any`
+
+##### Set Signature
 
 > **set** **logPath**(`newPath`): `void`
 
-**Parameters**:
+###### Parameters
 
-- newPath (`any`)
+###### newPath
 
-**Returns**: `void`
+`any`
 
-## Methods
+###### Returns
 
-### createLog()
+`void`
+
+### Methods
+
+#### createLog()
 
 > **createLog**(`type`, `message`, `logLevel?`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- type (`any`)
-- message (`any`)
-- logLevel (`number`)
+###### type
 
-**Returns**: `boolean`
+`any`
 
-### print()
+###### message
+
+`any`
+
+###### logLevel?
+
+`number` = `-1`
+
+##### Returns
+
+`boolean`
+
+#### print()
 
 > **print**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### write()
+`void`
+
+#### write()
 
 > **write**(): `void`
 
-**Returns**: `void`
+##### Returns
+
+`void`
 
 ***
 
-# LEVELS
+## LEVELS
 
 > `const` **LEVELS**: `Readonly`\<\{ `debug`: `0`; `error`: `3`; `info`: `1`; `warn`: `2`; \}\>

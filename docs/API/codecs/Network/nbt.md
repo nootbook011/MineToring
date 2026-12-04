@@ -4,36 +4,46 @@
 
 [minetoring](../../README.md) / codecs/Network/nbt
 
-# NBTCodecNetwork
+## NBTCodecNetwork
 
 Network NBT Codec! Use only in protocol.
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new NBTCodecNetwork**(): [`NBTCodecNetwork`](#nbtcodecnetwork)
 
-**Returns**: [`NBTCodecNetwork`](#nbtcodecnetwork)
+##### Returns
 
-## Methods
+[`NBTCodecNetwork`](#nbtcodecnetwork)
 
-### decode()
+### Methods
+
+#### decode()
 
 > `static` **decode**(`buffer`): `false` \| \{ `name`: `any`; `type`: `string`; `value`: `any`; \}
 
-**Parameters**:
+##### Parameters
 
-- buffer (`any`)
+###### buffer
 
-**Returns**: `false` \| \{ `name`: `any`; `type`: `string`; `value`: `any`; \}
+`any`
 
-### encode()
+##### Returns
+
+`false` \| \{ `name`: `any`; `type`: `string`; `value`: `any`; \}
+
+#### encode()
 
 > `static` **encode**(`object`): `Buffer`\<`ArrayBuffer`\>
 
-**Parameters**:
+##### Parameters
 
-- object (`any`)
+###### object
 
-**Returns**: `Buffer`\<`ArrayBuffer`\>
+`any`
+
+##### Returns
+
+`Buffer`\<`ArrayBuffer`\>

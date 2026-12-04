@@ -4,63 +4,81 @@
 
 [minetoring](../../../README.md) / lib/Client/Modules/ActionsModule
 
-# ActionsModule
+## ActionsModule
 
-## Extends
+### Extends
 
 - [`BaseModule`](BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ActionsModule**(`bot`): [`ActionsModule`](#actionsmodule)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`ActionsModule`](#actionsmodule)
+`any`
 
-**Inherited from**: [`BaseModule`](BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`ActionsModule`](#actionsmodule)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](BaseModule.md#basemodule).[`constructor`](BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](BaseModule.md#bot)
+##### Inherited from
 
-### name
+[`BaseModule`](BaseModule.md#basemodule).[`bot`](BaseModule.md#bot)
+
+#### name
 
 > `static` **name**: `string` = `'actions'`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-## Accessors
+##### Overrides
 
-### protocol
+[`BaseModule`](BaseModule.md#basemodule).[`name`](BaseModule.md#name)
 
-#### Get Signature
+### Accessors
+
+#### protocol
+
+##### Get Signature
 
 > **get** **protocol**(): [`BedrockProtocolIO`](../../BedrockProtocolIO.md#bedrockprotocolio)
 
-**Returns**: [`BedrockProtocolIO`](../../BedrockProtocolIO.md#bedrockprotocolio)
+###### Returns
 
-## Methods
+[`BedrockProtocolIO`](../../BedrockProtocolIO.md#bedrockprotocolio)
 
-### injector()
+### Methods
+
+#### injector()
 
 > **injector**(`bot`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: `void`
+`any`
 
-### look()
+##### Returns
+
+`void`
+
+#### look()
 
 > **look**(`yaw`, `pitch`, `speed?`): `Promise`\<`any`\>
 
@@ -68,15 +86,31 @@ Smoothly changes the `yaw` and `pitch` parameters in `bot.player`, which will ev
 
 - Method only works with `physics` enabled in the bot options or the loaded `PhysicsModule` plugin.
 
-**Parameters**:
+##### Parameters
 
-- yaw (`number`): Requested yaw for bots player.
-- pitch (`number`): Requested pitch for bots player.
-- speed (`number`): Determines how fast the parameters will change, if 0, then the values will be set immediately.
+###### yaw
 
-**Returns**: `Promise`\<`any`\>
+`number`
 
-### lookAt()
+Requested yaw for bots player.
+
+###### pitch
+
+`number`
+
+Requested pitch for bots player.
+
+###### speed?
+
+`number` = `0`
+
+Determines how fast the parameters will change, if 0, then the values will be set immediately.
+
+##### Returns
+
+`Promise`\<`any`\>
+
+#### lookAt()
 
 > **lookAt**(`targetV3`, `speed?`): `Promise`\<`void`\>
 
@@ -84,14 +118,23 @@ Directs the bot's rotation to the requested Vector3 with the specified rotation 
 
 - Method only works with `physics` enabled in the bot options or the loaded `PhysicsModule` plugin.
 
-**Parameters**:
+##### Parameters
 
-- targetV3 ([`Vector3type`](../../../core/Storage/BedrockVectors.md#vector3type))
-- speed (`number`): if 0, then the values will be set immediately.
+###### targetV3
 
-**Returns**: `Promise`\<`void`\>
+[`Vector3type`](../../../core/Storage/BedrockVectors.md#vector3type)
 
-### move()
+###### speed?
+
+`number` = `0`
+
+if 0, then the values will be set immediately.
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### move()
 
 > **move**(`ticks`, `controllerKeys`): `Promise`\<`any`\>
 
@@ -99,17 +142,28 @@ Keeps the fields of the bot's `MovementController` object requested in the array
 
 - Method only works with `physics` enabled in the bot options or the loaded `PhysicsModule` plugin.
 
-**Parameters**:
+##### Parameters
 
-- ticks (`number`): The number of ticks in which the specified parameters will be enabled.
-- controllerKeys (`any`[])
+###### ticks
 
-**Returns**: `Promise`\<`any`\>
+`number`
 
-### respawn()
+The number of ticks in which the specified parameters will be enabled.
+
+###### controllerKeys
+
+`any`[]
+
+##### Returns
+
+`Promise`\<`any`\>
+
+#### respawn()
 
 > **respawn**(): `void`
 
 Sends packets to respawn the bots player to the server.
 
-**Returns**: `void`
+##### Returns
+
+`void`

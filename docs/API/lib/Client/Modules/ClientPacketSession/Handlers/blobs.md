@@ -4,86 +4,108 @@
 
 [minetoring](../../../../../README.md) / lib/Client/Modules/ClientPacketSession/Handlers/blobs
 
-# BlobsHandler
+## BlobsHandler
 
-## Extends
+### Extends
 
 - [`BaseModule`](../../BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BlobsHandler**(`bot`): [`BlobsHandler`](#blobshandler)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`BlobsHandler`](#blobshandler)
+`any`
 
-**Inherited from**: [`BaseModule`](../../BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`BlobsHandler`](#blobshandler)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](../../BaseModule.md#basemodule).[`constructor`](../../BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../../../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](../../BaseModule.md#bot)
+##### Inherited from
 
-### have
+[`BaseModule`](../../BaseModule.md#basemodule).[`bot`](../../BaseModule.md#bot)
+
+#### have
 
 > **have**: `any`[] = `[]`
 
-### missing
+#### missing
 
 > **missing**: `any`[] = `[]`
 
-### name
+#### name
 
 > `static` **name**: `string` = `"BaseModule"`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-**Inherited from**: [`name`](../../BaseModule.md#name)
+##### Inherited from
 
-## Accessors
+[`BaseModule`](../../BaseModule.md#basemodule).[`name`](../../BaseModule.md#name)
 
-### hashMap
+### Accessors
 
-#### Get Signature
+#### hashMap
+
+##### Get Signature
 
 > **get** **hashMap**(): [`BlobsManager`](../BlobsManager.md#blobsmanager)
 
-**Returns**: [`BlobsManager`](../BlobsManager.md#blobsmanager)
+###### Returns
 
-## Methods
+[`BlobsManager`](../BlobsManager.md#blobsmanager)
 
-### injector()
+### Methods
+
+#### injector()
 
 > **injector**(`bot`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: `void`
+`any`
 
-### resetCache()
+##### Returns
+
+`void`
+
+#### resetCache()
 
 > **resetCache**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### startCollectChunks()
+`void`
+
+#### startCollectChunks()
 
 > **startCollectChunks**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### startRequestBlobs()
+`void`
+
+#### startRequestBlobs()
 
 > **startRequestBlobs**(): `void`
 
-**Returns**: `void`
+##### Returns
+
+`void`

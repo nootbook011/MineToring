@@ -4,66 +4,104 @@
 
 [minetoring](../README.md) / extra/random
 
-# getClampedRandom()
+## getClampedRandom()
 
 > **getClampedRandom**(`ms`, `min`, `max`, `randomEffect?`): `number`
 
-**Parameters**:
+### Parameters
 
-- ms (`any`)
-- min (`any`)
-- max (`any`)
-- randomEffect (`number`)
+#### ms
 
-**Returns**: `number`
+`any`
+
+#### min
+
+`any`
+
+#### max
+
+`any`
+
+#### randomEffect?
+
+`number` = `0.2`
+
+### Returns
+
+`number`
 
 ***
 
-# getRandom()
+## getRandom()
 
 > **getRandom**(`min`, `max`): `any`
 
-**Parameters**:
+### Parameters
 
-- min (`any`)
-- max (`any`)
+#### min
 
-**Returns**: `any`
+`any`
+
+#### max
+
+`any`
+
+### Returns
+
+`any`
 
 ***
 
-# getRandomDelay()
+## getRandomDelay()
 
 > **getRandomDelay**(`ms`, `randomEffect?`): `number`
 
-**Parameters**:
+### Parameters
 
-- ms (`any`)
-- randomEffect (`number`)
+#### ms
 
-**Returns**: `number`
+`any`
+
+#### randomEffect?
+
+`number` = `0.2`
+
+### Returns
+
+`number`
 
 ***
 
-# randomSleep()
+## randomSleep()
 
 > **randomSleep**(`ms`, `randomEffect?`): `Promise`\<`any`\>
 
-**Parameters**:
+### Parameters
 
-- ms (`any`)
-- randomEffect (`number`)
+#### ms
 
-**Returns**: `Promise`\<`any`\>
+`any`
+
+#### randomEffect?
+
+`number` = `0.2`
+
+### Returns
+
+`Promise`\<`any`\>
 
 ***
 
-# randomTime()
+## randomTime()
 
 > **randomTime**(`cb`): `Promise`\<`any`\>
 
-**Parameters**:
+### Parameters
 
-- cb (`any`)
+#### cb
 
-**Returns**: `Promise`\<`any`\>
+`any`
+
+### Returns
+
+`Promise`\<`any`\>

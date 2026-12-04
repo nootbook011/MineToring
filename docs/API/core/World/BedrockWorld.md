@@ -4,75 +4,87 @@
 
 [minetoring](../../README.md) / core/World/BedrockWorld
 
-# BedrockWorld
+## BedrockWorld
 
 BedrockWorld
 
-## Extends
+### Extends
 
 - [`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockWorld**(`registryOrVersion`): [`BedrockWorld`](#bedrockworld)
 
 Accepts a `BedrockRegistry` class or a string containing the game version for which the registry class is being created.
 
-**Parameters**:
+##### Parameters
 
-- registryOrVersion (`string` \| [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry)): A ready-made register or string of the game version.
+###### registryOrVersion
+
+`string` \| [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry)
+
+A ready-made register or string of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockWorld`](#bedrockworld)
+##### Returns
 
-**Inherited from**: [`BedrockDependencies`](BedrockRegistry.md#constructorbedrockdependencies)
+[`BedrockWorld`](#bedrockworld)
 
-## Properties
+##### Inherited from
 
-### dimensions
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`constructor`](BedrockRegistry.md#constructor)
+
+### Properties
+
+#### dimensions
 
 > **dimensions**: [`BedrockDimension`](BedrockDimension.md#bedrockdimension)[] = `[]`
 
 An array containing the classes of known world dimensions. In vanilla, there are up to 3–4 dimensions. Dimension indexes correspond to their game IDs.
 
-### entities
+#### entities
 
 > **entities**: [`BedrockEntities`](Entities/BedrockEntities.md#bedrockentities)
 
 Contains a map class that stores classes of known entities in the world. Provides access by the runtime and unique IDs of entities. Access to players is provided by username.
 
-### events
+#### events
 
 > **events**: `EventEmitter`\<`any`\>
 
-### experiments
+#### experiments
 
 > **experiments**: \{ \} = `{}`
 
-### gamerules
+#### gamerules
 
 > **gamerules**: \{ \} = `{}`
 
-### plugins
+#### plugins
 
 > **plugins**: \{ \} = `{}`
 
-**Inherited from**: [`plugins`](BedrockRegistry.md#plugins)
+##### Inherited from
 
-### registry
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`plugins`](BedrockRegistry.md#plugins)
+
+#### registry
 
 > **registry**: [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry) & `IndexedData`
 
 Register with game data from `minecraft-data`
 
-**Inherited from**: [`registry`](BedrockRegistry.md#registry)
+##### Inherited from
 
-### settings
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`registry`](BedrockRegistry.md#registry)
+
+#### settings
 
 > **settings**: \{ `defaultGamemode?`: `number`; `difficulty?`: `number`; `generator?`: `number`; `hardcore?`: `boolean`; `name?`: `string`; `seed?`: `string`; `spawnpoint?`: [`Vector3type`](../Storage/BedrockVectors.md#vector3type); \} = `{}`
 
@@ -80,143 +92,173 @@ An object containing the game world settings.
 
 Default settings are applied after `.create()` method.
 
-**defaultGamemode?**:
+##### defaultGamemode?
 
 > `optional` **defaultGamemode?**: `number`
 
-**difficulty?**:
+##### difficulty?
 
 > `optional` **difficulty?**: `number`
 
-**generator?**:
+##### generator?
 
 > `optional` **generator?**: `number`
 
-**hardcore?**:
+##### hardcore?
 
 > `optional` **hardcore?**: `boolean`
 
-**name?**:
+##### name?
 
 > `optional` **name?**: `string`
 
-**seed?**:
+##### seed?
 
 > `optional` **seed?**: `string`
 
-**spawnpoint?**:
+##### spawnpoint?
 
 > `optional` **spawnpoint?**: [`Vector3type`](../Storage/BedrockVectors.md#vector3type)
 
-## Accessors
+### Accessors
 
-### players
+#### players
 
-#### Get Signature
+##### Get Signature
 
 > **get** **players**(): `Map`\<`string`, [`BedrockPlayer`](Entities/BedrockPlayer.md#bedrockplayer)\>
 
 Returns a map of the players who are loaded into the world; the keys are the username of the corresponding player.
 
-**Returns**: `Map`\<`string`, [`BedrockPlayer`](Entities/BedrockPlayer.md#bedrockplayer)\>
+###### Returns
 
-### rain
+`Map`\<`string`, [`BedrockPlayer`](Entities/BedrockPlayer.md#bedrockplayer)\>
 
-#### Get Signature
+#### rain
+
+##### Get Signature
 
 > **get** **rain**(): `boolean`
 
 returns `true` if it is raining in the world; otherwise, `false`.
 
-**Returns**: `boolean`
+###### Returns
 
-#### Set Signature
+`boolean`
+
+##### Set Signature
 
 > **set** **rain**(`value`): `void`
 
 accepts a Boolean value and emits the `changeRain` event.
 
-**Parameters**:
+###### Parameters
 
-- value (`boolean`)
+###### value
 
-**Returns**: `void`
+`boolean`
 
-### thunder
+###### Returns
 
-#### Get Signature
+`void`
+
+#### thunder
+
+##### Get Signature
 
 > **get** **thunder**(): `boolean`
 
 returns `true` if there is a thunderstorm in the world; otherwise, `false`.
 
-**Returns**: `boolean`
+###### Returns
 
-#### Set Signature
+`boolean`
+
+##### Set Signature
 
 > **set** **thunder**(`value`): `void`
 
 accepts a Boolean value and emits the `changeThunder` event.
 
-**Parameters**:
+###### Parameters
 
-- value (`boolean`)
+###### value
 
-**Returns**: `void`
+`boolean`
 
-### time
+###### Returns
 
-#### Get Signature
+`void`
+
+#### time
+
+##### Get Signature
 
 > **get** **time**(): `number`
 
 returns the current time in ticks since the world was created.
 
-**Returns**: `number`
+###### Returns
 
-#### Set Signature
+`number`
+
+##### Set Signature
 
 > **set** **time**(`value`): `void`
 
 accepts any numeric value and emits the `time` event.
 
-**Parameters**:
+###### Parameters
 
-- value (`number`)
+###### value
 
-**Returns**: `void`
+`number`
 
-### version
+###### Returns
 
-#### Get Signature
+`void`
+
+#### version
+
+##### Get Signature
 
 > **get** **version**(): `string`
 
 provides the current version of `.registry` inside the class.
 
-**Returns**: `string`
+###### Returns
 
-**Inherited from**: [`version`](BedrockRegistry.md#version)
+`string`
 
-## Methods
+##### Inherited from
 
-### addEntity()
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`version`](BedrockRegistry.md#version)
+
+### Methods
+
+#### addEntity()
 
 > **addEntity**(`entity`): [`EntitiesType`](#entitiestype)
 
 Adds an entity class to the world and emits an event.
 
-**Parameters**:
+##### Parameters
 
-- entity ([`EntitiesType`](#entitiestype)): Class of the entity.
+###### entity
+
+[`EntitiesType`](#entitiestype)
+
+Class of the entity.
 
 - If it a `BedrockPlayer` instance emit `newPlayer` event.
 - If it a `BedrockItemEntity` instance emit `newItem` event.
 - Otherwise emits the `newEntity` event.
 
-**Returns**: [`EntitiesType`](#entitiestype)
+##### Returns
 
-### create()
+[`EntitiesType`](#entitiestype)
+
+#### create()
 
 > **create**(`settings?`): [`BedrockWorld`](#bedrockworld)
 
@@ -224,273 +266,410 @@ Initializes the world's default settings and accepts custom settings.
 
 Before calling this method, make sure the class registry has been initialized.
 
-**Parameters**:
+##### Parameters
 
-- settings (\{ \}): World settings that will be merged with the default settings.
+###### settings?
 
-**Returns**: [`BedrockWorld`](#bedrockworld)
+\{ \}
 
-**Throws**: TypeError - If the registry has not been initialized at the time of execution.
+World settings that will be merged with the default settings.
 
-### createDimension()
+##### Returns
+
+[`BedrockWorld`](#bedrockworld)
+
+##### Throws
+
+TypeError - If the registry has not been initialized at the time of execution.
+
+#### createDimension()
 
 > **createDimension**(`id`): [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
 
 Creates a new dimension with the specified ID. Emits the `dimensionCreate` event.
 
-**Parameters**:
+##### Parameters
 
-- id ([`dimensionIdsType`](BedrockDimension.md#dimensionidstype)): Dimension ID.
+###### id
 
-**Returns**: [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+[`dimensionIdsType`](BedrockDimension.md#dimensionidstype)
 
-### despawnEntity()
+Dimension ID.
+
+##### Returns
+
+[`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+
+#### despawnEntity()
 
 > **despawnEntity**(`entity`): `void`
 
 Removes an entity from the world, calls its `.despawn` method, and emits the `entityDespawn` event.
 
-**Parameters**:
+##### Parameters
 
-- entity ([`EntitiesType`](#entitiestype))
+###### entity
 
-**Returns**: `void`
+[`EntitiesType`](#entitiestype)
 
-### getDimension()
+##### Returns
+
+`void`
+
+#### getDimension()
 
 > **getDimension**(`id`): [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
 
 Returns a dimension by ID.
 
-**Parameters**:
+##### Parameters
 
-- id ([`dimensionIdsType`](BedrockDimension.md#dimensionidstype)): Dimension ID.
+###### id
 
-**Returns**: [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+[`dimensionIdsType`](BedrockDimension.md#dimensionidstype)
 
-### getEntityByRuntimeId()
+Dimension ID.
+
+##### Returns
+
+[`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+
+#### getEntityByRuntimeId()
 
 > **getEntityByRuntimeId**(`runtimeId`): [`EntitiesType`](#entitiestype)
 
 Returns an entity by its RuntimeId in the world.
 
-**Parameters**:
+##### Parameters
 
-- runtimeId (`any`)
+###### runtimeId
 
-**Returns**: [`EntitiesType`](#entitiestype)
+`any`
 
-### getEntityByUniqueId()
+##### Returns
+
+[`EntitiesType`](#entitiestype)
+
+#### getEntityByUniqueId()
 
 > **getEntityByUniqueId**(`uniqueId`): [`EntitiesType`](#entitiestype)
 
 Returns an entity by its UniqueId in the world.
 
-**Parameters**:
+##### Parameters
 
-- uniqueId (`any`)
+###### uniqueId
 
-**Returns**: [`EntitiesType`](#entitiestype)
+`any`
 
-### getOrCreateDimension()
+##### Returns
+
+[`EntitiesType`](#entitiestype)
+
+#### getOrCreateDimension()
 
 > **getOrCreateDimension**(`id`): [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
 
 gets the dimension by its id, if the dimension does not exist, it will create a new one and return it.
 
-**Parameters**:
+##### Parameters
 
-- id ([`dimensionIdsType`](BedrockDimension.md#dimensionidstype)): Dimension ID.
+###### id
 
-**Returns**: [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+[`dimensionIdsType`](BedrockDimension.md#dimensionidstype)
 
-### getOrLoadPlugin()
+Dimension ID.
+
+##### Returns
+
+[`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+
+#### getOrLoadPlugin()
 
 > **getOrLoadPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
 Returns the plugin if it is loaded, otherwise it loads it.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.getOrLoadPlugin`
+`T`
 
-### getPlayer()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`getOrLoadPlugin`](BedrockRegistry.md#getorloadplugin)
+
+#### getPlayer()
 
 > **getPlayer**(`username`): [`BedrockPlayer`](Entities/BedrockPlayer.md#bedrockplayer)
 
-**Parameters**:
+##### Parameters
 
-- username (`any`)
+###### username
 
-**Returns**: [`BedrockPlayer`](Entities/BedrockPlayer.md#bedrockplayer)
+`any`
 
-### getPlugin()
+##### Returns
+
+[`BedrockPlayer`](Entities/BedrockPlayer.md#bedrockplayer)
+
+#### getPlugin()
 
 > **getPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.getPlugin`
+`T`
 
-### hasPlugin()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`getPlugin`](BedrockRegistry.md#getplugin)
+
+#### hasPlugin()
 
 > **hasPlugin**(`plugin`, `name?`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name (`any`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockDependencies.hasPlugin`
+###### name?
 
-### init()
+`any` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`hasPlugin`](BedrockRegistry.md#hasplugin)
+
+#### init()
 
 > **init**(`version`): [`BedrockWorld`](#bedrockworld)
 
 Initializes the `BedrockRegistry` class in `.registry` for the specified game version.
 
-**Parameters**:
+##### Parameters
 
-- version (`string`): String of the game version.
+###### version
+
+`string`
+
+String of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockWorld`](#bedrockworld)
+##### Returns
 
-**Inherited from**: `BedrockDependencies.init`
+[`BedrockWorld`](#bedrockworld)
 
-### loadPlugin()
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`init`](BedrockRegistry.md#init)
+
+#### loadPlugin()
 
 > **loadPlugin**\<`T`\>(`plugin`, `name`, `safeLoad?`): `InstanceType`\<`T`\>
 
 Loads a single plugin into the BedrockPlugins instance.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name (`string`)
-- safeLoad? (`boolean`): If a plugin with that name has already been loaded, returns false and does not overwrite it.
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.loadPlugin`
+`T`
 
-### loadPlugins()
+###### name
+
+`string`
+
+###### safeLoad?
+
+`boolean` = `false`
+
+If a plugin with that name has already been loaded, returns false and does not overwrite it.
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`loadPlugin`](BedrockRegistry.md#loadplugin)
+
+#### loadPlugins()
 
 > **loadPlugins**(`plugins`): `void`
 
 Loads multiple plugins into the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugins (`any`[] \| `Record`\<`string`, `any`\>): An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
+###### plugins
 
-**Returns**: `void`
+`any`[] \| `Record`\<`string`, `any`\>
 
-**Inherited from**: `BedrockDependencies.loadPlugins`
+An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
 
-### setDimension()
+##### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`loadPlugins`](BedrockRegistry.md#loadplugins)
+
+#### setDimension()
 
 > **setDimension**(`id`, `dimension`): [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
 
 Sets a dimension in the world under the given ID.
 
-**Parameters**:
+##### Parameters
 
-- id ([`dimensionIdsType`](BedrockDimension.md#dimensionidstype)): Dimension ID.
-- dimension ([`BedrockDimension`](BedrockDimension.md#bedrockdimension))
+###### id
 
-**Returns**: [`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+[`dimensionIdsType`](BedrockDimension.md#dimensionidstype)
 
-**Throws**: TypeError - If `dimension` is not an instance of, or does not inherit from, the `BedrockDimension` class.
+Dimension ID.
 
-### unloadPlugin()
+###### dimension
+
+[`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+
+##### Returns
+
+[`BedrockDimension`](BedrockDimension.md#bedrockdimension)
+
+##### Throws
+
+TypeError - If `dimension` is not an instance of, or does not inherit from, the `BedrockDimension` class.
+
+#### unloadPlugin()
 
 > **unloadPlugin**(`plugin`, `name?`): `boolean`
 
 Unloads a plugin from the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name? (`string`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockDependencies.unloadPlugin`
+###### name?
 
-### updateExperiments()
+`string` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`unloadPlugin`](BedrockRegistry.md#unloadplugin)
+
+#### updateExperiments()
 
 > **updateExperiments**(`experimentsInput`): `void`
 
 Merges the incoming object with the existing one. Emits the `experiments` event.
 
-**Parameters**:
+##### Parameters
 
-- experimentsInput (`Record`\<`string`, `any`\>)
+###### experimentsInput
 
-**Returns**: `void`
+`Record`\<`string`, `any`\>
 
-### updateGamerules()
+##### Returns
+
+`void`
+
+#### updateGamerules()
 
 > **updateGamerules**(`gamerulesInput`): `void`
 
 Merges the incoming object with the existing one. Emits the `gamerules` event.
 
-**Parameters**:
+##### Parameters
 
-- gamerulesInput (`Record`\<`string`, `any`\>)
+###### gamerulesInput
 
-**Returns**: `void`
+`Record`\<`string`, `any`\>
 
-### updateSettings()
+##### Returns
+
+`void`
+
+#### updateSettings()
 
 > **updateSettings**(`settingsInput`): `void`
 
 Merges the incoming object with the existing one. Emits the `settings` event.
 
-**Parameters**:
+##### Parameters
 
-- settingsInput (`Record`\<`string`, `any`\>)
+###### settingsInput
 
-**Returns**: `void`
+`Record`\<`string`, `any`\>
+
+##### Returns
+
+`void`
 
 ***
 
-# EntitiesType
+## EntitiesType
 
 > **EntitiesType** = [`BedrockEntity`](Entities/BedrockEntity.md#bedrockentity) \| [`BedrockPlayer`](Entities/BedrockPlayer.md#bedrockplayer) \| [`BedrockItemEntity`](Entities/BedrockItemEntity.md#bedrockitementity)
 
-**Type Parameters**:
+### Type Parameters
 
 ***
 
-# dimensionIdsType
+## dimensionIdsType
 
 Re-exports [dimensionIdsType](BedrockDimension.md#dimensionidstype)

@@ -4,128 +4,166 @@
 
 [minetoring](../../README.md) / core/Modules/BedrockAttributes
 
-# BedrockAttributes
+## BedrockAttributes
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockAttributes**(): [`BedrockAttributes`](#bedrockattributes)
 
-**Returns**: [`BedrockAttributes`](#bedrockattributes)
+##### Returns
 
-## Properties
+[`BedrockAttributes`](#bedrockattributes)
 
-### attributes
+### Properties
+
+#### attributes
 
 > **attributes**: \{ `string`: \{ `max`: `number`; `min`: `number`; `modifiers`: `any`[]; `value`: `number`; \}; \} = `{}`
 
-**string**:
+##### string
 
 > **string**: \{ `max`: `number`; `min`: `number`; `modifiers`: `any`[]; `value`: `number`; \}
 
-**string.max**:
+###### string.max
 
 > **max**: `number`
 
-**string.min**:
+###### string.min
 
 > **min**: `number`
 
-**string.modifiers**:
+###### string.modifiers
 
 > **modifiers**: `any`[]
 
-**string.value**:
+###### string.value
 
 > **value**: `number`
 
-### name
+#### name
 
 > `static` **name**: `string` = `'attributes'`
 
-## Accessors
+### Accessors
 
-### object
+#### object
 
-#### Get Signature
+##### Get Signature
 
 > **get** **object**(): \{ \}
 
 Returns an object with the attribute names as keys and their values as values, it will remove the "minecraft:" prefix from the keys.
 
-**Returns**: \{ \}
+###### Returns
 
-## Methods
+\{ \}
 
-### getAttribute()
+### Methods
+
+#### getAttribute()
 
 > **getAttribute**(`name`): `any`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
+###### name
 
-**Returns**: `any`
+`any`
 
-### getValue()
+##### Returns
+
+`any`
+
+#### getValue()
 
 > **getValue**(`name`): `any`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
+###### name
 
-**Returns**: `any`
+`any`
 
-### hasModifier()
+##### Returns
+
+`any`
+
+#### hasModifier()
 
 > **hasModifier**(`attributeName`, `modifierId`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- attributeName (`any`)
-- modifierId (`any`)
+###### attributeName
 
-**Returns**: `boolean`
+`any`
 
-### injector()
+###### modifierId
+
+`any`
+
+##### Returns
+
+`boolean`
+
+#### injector()
 
 > **injector**(`entity`): `void`
 
-**Parameters**:
+##### Parameters
 
-- entity (`any`)
+###### entity
 
-**Returns**: `void`
+`any`
 
-### setAttribute()
+##### Returns
+
+`void`
+
+#### setAttribute()
 
 > **setAttribute**(`attribute`): `void`
 
-**Parameters**:
+##### Parameters
 
-- attribute (`any`)
+###### attribute
 
-**Returns**: `void`
+`any`
 
-### setValue()
+##### Returns
+
+`void`
+
+#### setValue()
 
 > **setValue**(`name`, `value`): `false` \| \{ `string`: \{ `max`: `number`; `min`: `number`; `modifiers`: `any`[]; `value`: `number`; \}; \}
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- value (`any`)
+###### name
 
-**Returns**: `false` \| \{ `string`: \{ `max`: `number`; `min`: `number`; `modifiers`: `any`[]; `value`: `number`; \}; \}
+`any`
 
-### update()
+###### value
+
+`any`
+
+##### Returns
+
+`false` \| \{ `string`: \{ `max`: `number`; `min`: `number`; `modifiers`: `any`[]; `value`: `number`; \}; \}
+
+#### update()
 
 > **update**(`attributes`): `void`
 
-**Parameters**:
+##### Parameters
 
-- attributes (\[\{ `name`: `string`; \}\])
+###### attributes
 
-**Returns**: `void`
+\[\{ `name`: `string`; \}\]
+
+##### Returns
+
+`void`

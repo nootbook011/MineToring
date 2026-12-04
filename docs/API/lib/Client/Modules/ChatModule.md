@@ -4,159 +4,211 @@
 
 [minetoring](../../../README.md) / lib/Client/Modules/ChatModule
 
-# ChatModule
+## ChatModule
 
-## Extends
+### Extends
 
 - [`BaseModule`](BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ChatModule**(`bot`): [`ChatModule`](#chatmodule)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`ChatModule`](#chatmodule)
+`any`
 
-**Inherited from**: [`BaseModule`](BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`ChatModule`](#chatmodule)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](BaseModule.md#basemodule).[`constructor`](BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](BaseModule.md#bot)
+##### Inherited from
 
-### history
+[`BaseModule`](BaseModule.md#basemodule).[`bot`](BaseModule.md#bot)
+
+#### history
 
 > **history**: \{ `from`: `string`; `text`: `string`; `type`: `string`; \}[] = `undefined`
 
 Server chat history from new to old messages, configured in `bot.options.chatHistorySize`
 
-**from**:
+##### from
 
 > **from**: `string`
 
-**text**:
+##### text
 
 > **text**: `string`
 
-**type**:
+##### type
 
 > **type**: `string`
 
-### name
+#### name
 
 > `static` **name**: `string` = `'chat'`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-## Accessors
+##### Overrides
 
-### historySize
+[`BaseModule`](BaseModule.md#basemodule).[`name`](BaseModule.md#name)
 
-#### Get Signature
+### Accessors
+
+#### historySize
+
+##### Get Signature
 
 > **get** **historySize**(): `number`
 
-**Returns**: `number`
+###### Returns
 
-#### Set Signature
+`number`
+
+##### Set Signature
 
 > **set** **historySize**(`v`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v (`number`)
+###### v
 
-**Returns**: `void`
+`number`
 
-### protocol
+###### Returns
 
-#### Get Signature
+`void`
+
+#### protocol
+
+##### Get Signature
 
 > **get** **protocol**(): [`BedrockProtocolIO`](../../BedrockProtocolIO.md#bedrockprotocolio)
 
-**Returns**: [`BedrockProtocolIO`](../../BedrockProtocolIO.md#bedrockprotocolio)
+###### Returns
 
-## Methods
+[`BedrockProtocolIO`](../../BedrockProtocolIO.md#bedrockprotocolio)
 
-### chat()
+### Methods
+
+#### chat()
 
 > **chat**(`text`): `void`
 
 Sends a message or command from bot. Operator rights may be required to use commands.
 
-**Parameters**:
+##### Parameters
 
-- text (`string`)
+###### text
 
-**Returns**: `void`
+`string`
 
-### injector()
+##### Returns
+
+`void`
+
+#### injector()
 
 > **injector**(`bot`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: `void`
+`any`
 
-### parseRaw()
+##### Returns
+
+`void`
+
+#### parseRaw()
 
 > **parseRaw**(`rawObject`): `string` \| `false`
 
 Processes the client's json rawtext.
 
-**Parameters**:
+##### Parameters
 
-- rawObject (`Record`\<`string`, `any`\>)
+###### rawObject
 
-**Returns**: `string` \| `false`
+`Record`\<`string`, `any`\>
 
-**See**: https://wiki.bedrock.dev/text/rawtext
+##### Returns
 
-### send()
+`string` \| `false`
+
+##### See
+
+https://wiki.bedrock.dev/text/rawtext
+
+#### send()
 
 > **send**(`text`): `void`
 
 Sends a message or command from bot. Operator rights may be required to use commands.
 
-**Parameters**:
+##### Parameters
 
-- text (`string`)
+###### text
 
-**Returns**: `void`
+`string`
 
-### translateText()
+##### Returns
+
+`void`
+
+#### translateText()
 
 > **translateText**(`text`, `params?`): `string`
 
 Translates the translateId string into readable text with params.
 - `multiplayer.player.joined` > `%s joined the game`
 
-**Parameters**:
+##### Parameters
 
-- text (`string`)
-- params (`string`[])
+###### text
 
-**Returns**: `string`
+`string`
 
-### whisper()
+###### params?
+
+`string`[] = `[]`
+
+##### Returns
+
+`string`
+
+#### whisper()
 
 > **whisper**(`text`, `target`): `void`
 
 Sends a simple `/w` command with arguments to whisper something to the player.  Remember that the operator and the server can see the whispering.
 
-**Parameters**:
+##### Parameters
 
-- text (`string`)
-- target ([`BedrockPlayer`](../../../core/World/Entities/BedrockPlayer.md#bedrockplayer))
+###### text
 
-**Returns**: `void`
+`string`
+
+###### target
+
+[`BedrockPlayer`](../../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
+
+##### Returns
+
+`void`

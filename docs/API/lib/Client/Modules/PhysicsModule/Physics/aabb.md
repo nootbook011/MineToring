@@ -4,167 +4,274 @@
 
 [minetoring](../../../../../README.md) / lib/Client/Modules/PhysicsModule/Physics/aabb
 
-# AABB
+## AABB
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new AABB**(`x0`, `y0`, `z0`, `x1`, `y1`, `z1`): [`AABB`](#aabb)
 
-**Parameters**:
+##### Parameters
 
-- x0 (`any`)
-- y0 (`any`)
-- z0 (`any`)
-- x1 (`any`)
-- y1 (`any`)
-- z1 (`any`)
+###### x0
 
-**Returns**: [`AABB`](#aabb)
+`any`
 
-## Properties
+###### y0
 
-### maxX
+`any`
+
+###### z0
+
+`any`
+
+###### x1
+
+`any`
+
+###### y1
+
+`any`
+
+###### z1
+
+`any`
+
+##### Returns
+
+[`AABB`](#aabb)
+
+### Properties
+
+#### maxX
 
 > **maxX**: `any`
 
-### maxY
+#### maxY
 
 > **maxY**: `any`
 
-### maxZ
+#### maxZ
 
 > **maxZ**: `any`
 
-### minX
+#### minX
 
 > **minX**: `any`
 
-### minY
+#### minY
 
 > **minY**: `any`
 
-### minZ
+#### minZ
 
 > **minZ**: `any`
 
-## Methods
+### Methods
 
-### clone()
+#### clone()
 
 > **clone**(): [`AABB`](#aabb)
 
-**Returns**: [`AABB`](#aabb)
+##### Returns
 
-### computeOffsetX()
+[`AABB`](#aabb)
+
+#### computeOffsetX()
 
 > **computeOffsetX**(`other`, `offsetX`): `any`
 
-**Parameters**:
+##### Parameters
 
-- other (`any`)
-- offsetX (`any`)
+###### other
 
-**Returns**: `any`
+`any`
 
-### computeOffsetY()
+###### offsetX
+
+`any`
+
+##### Returns
+
+`any`
+
+#### computeOffsetY()
 
 > **computeOffsetY**(`other`, `offsetY`): `any`
 
-**Parameters**:
+##### Parameters
 
-- other (`any`)
-- offsetY (`any`)
+###### other
 
-**Returns**: `any`
+`any`
 
-### computeOffsetZ()
+###### offsetY
+
+`any`
+
+##### Returns
+
+`any`
+
+#### computeOffsetZ()
 
 > **computeOffsetZ**(`other`, `offsetZ`): `any`
 
-**Parameters**:
+##### Parameters
 
-- other (`any`)
-- offsetZ (`any`)
+###### other
 
-**Returns**: `any`
+`any`
 
-### contract()
+###### offsetZ
+
+`any`
+
+##### Returns
+
+`any`
+
+#### contract()
 
 > **contract**(`x`, `y`, `z`): [`AABB`](#aabb)
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: [`AABB`](#aabb)
+`any`
 
-### expand()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+[`AABB`](#aabb)
+
+#### expand()
 
 > **expand**(`x`, `y`, `z`): [`AABB`](#aabb)
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: [`AABB`](#aabb)
+`any`
 
-### extend()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+[`AABB`](#aabb)
+
+#### extend()
 
 > **extend**(`dx`, `dy`, `dz`): [`AABB`](#aabb)
 
-**Parameters**:
+##### Parameters
 
-- dx (`any`)
-- dy (`any`)
-- dz (`any`)
+###### dx
 
-**Returns**: [`AABB`](#aabb)
+`any`
 
-### floor()
+###### dy
+
+`any`
+
+###### dz
+
+`any`
+
+##### Returns
+
+[`AABB`](#aabb)
+
+#### floor()
 
 > **floor**(): [`AABB`](#aabb)
 
-**Returns**: [`AABB`](#aabb)
+##### Returns
 
-### intersects()
+[`AABB`](#aabb)
+
+#### intersects()
 
 > **intersects**(`other`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- other (`any`)
+###### other
 
-**Returns**: `boolean`
+`any`
 
-### offset()
+##### Returns
+
+`boolean`
+
+#### offset()
 
 > **offset**(`x`, `y`, `z`): [`AABB`](#aabb)
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: [`AABB`](#aabb)
+`any`
 
-### fromBedrock()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+[`AABB`](#aabb)
+
+#### fromBedrock()
 
 > `static` **fromBedrock**(`cx`, `cy`, `cz`, `sx`, `sy`, `sz`): [`AABB`](#aabb)
 
-**Parameters**:
+##### Parameters
 
-- cx (`any`)
-- cy (`any`)
-- cz (`any`)
-- sx (`any`)
-- sy (`any`)
-- sz (`any`)
+###### cx
 
-**Returns**: [`AABB`](#aabb)
+`any`
+
+###### cy
+
+`any`
+
+###### cz
+
+`any`
+
+###### sx
+
+`any`
+
+###### sy
+
+`any`
+
+###### sz
+
+`any`
+
+##### Returns
+
+[`AABB`](#aabb)

@@ -4,71 +4,96 @@
 
 [minetoring](../README.md) / extra/extraFunctions
 
-# nullEmitter
+## nullEmitter
 
 > `const` **nullEmitter**: `Readonly`\<`NullEmitter`\>
 
 ***
 
-# hasData()
+## hasData()
 
 > **hasData**(`obj`): `boolean`
 
-**Parameters**:
+### Parameters
 
-- obj (`any`)
+#### obj
 
-**Returns**: `boolean`
+`any`
+
+### Returns
+
+`boolean`
 
 ***
 
-# recurseUpdate()
+## recurseUpdate()
 
 > **recurseUpdate**(`target`, `source`): `void`
 
-**Parameters**:
+### Parameters
 
-- target (`any`)
-- source (`any`)
+#### target
 
-**Returns**: `void`
+`any`
+
+#### source
+
+`any`
+
+### Returns
+
+`void`
 
 ***
 
-# reverseObject()
+## reverseObject()
 
 > **reverseObject**\<`T`\>(`obj`): \{ \[K in string \| number \| symbol as T\[K\]\]: K \}
 
-**Type Parameters**:
+### Type Parameters
 
-- T extends `Record`\<`PropertyKey`, `PropertyKey`\>
+#### T
 
-**Parameters**:
+`T` *extends* `Record`\<`PropertyKey`, `PropertyKey`\>
 
-- obj (`T`)
+### Parameters
 
-**Returns**: \{ \[K in string \| number \| symbol as T\[K\]\]: K \}
+#### obj
+
+`T`
+
+### Returns
+
+\{ \[K in string \| number \| symbol as T\[K\]\]: K \}
 
 ***
 
-# showValue()
+## showValue()
 
 > **showValue**(`val`): `string`
 
-**Parameters**:
+### Parameters
 
-- val (`any`)
+#### val
 
-**Returns**: `string`
+`any`
+
+### Returns
+
+`string`
 
 ***
 
-# sleep()
+## sleep()
 
 > **sleep**(`ms`): `Promise`\<`any`\>
 
-**Parameters**:
+### Parameters
 
-- ms (`any`)
+#### ms
 
-**Returns**: `Promise`\<`any`\>
+`any`
+
+### Returns
+
+`Promise`\<`any`\>

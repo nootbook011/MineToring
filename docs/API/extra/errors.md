@@ -4,66 +4,89 @@
 
 [minetoring](../README.md) / extra/errors
 
-# ChunkAccessError
+## ChunkAccessError
 
-## Extends
+### Extends
 
 - `Error`
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ChunkAccessError**(`message?`): [`ChunkAccessError`](#chunkaccesserror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
+###### message?
 
-**Returns**: [`ChunkAccessError`](#chunkaccesserror)
+`string`
 
-**Inherited from**: `Error.constructor`
+##### Returns
 
-### Constructor
+[`ChunkAccessError`](#chunkaccesserror)
+
+##### Inherited from
+
+`Error.constructor`
+
+#### Constructor
 
 > **new ChunkAccessError**(`message?`, `options?`): [`ChunkAccessError`](#chunkaccesserror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
-- options? (`ErrorOptions`)
+###### message?
 
-**Returns**: [`ChunkAccessError`](#chunkaccesserror)
+`string`
 
-**Inherited from**: `Error.constructor`
+###### options?
 
-## Properties
+`ErrorOptions`
 
-### cause?
+##### Returns
+
+[`ChunkAccessError`](#chunkaccesserror)
+
+##### Inherited from
+
+`Error.constructor`
+
+### Properties
+
+#### cause?
 
 > `optional` **cause?**: `unknown`
 
-**Inherited from**: `Error.cause`
+##### Inherited from
 
-### message
+`Error.cause`
+
+#### message
 
 > **message**: `string`
 
-**Inherited from**: `Error.message`
+##### Inherited from
 
-### name
+`Error.message`
+
+#### name
 
 > **name**: `string`
 
-**Inherited from**: `Error.name`
+##### Inherited from
 
-### stack?
+`Error.name`
+
+#### stack?
 
 > `optional` **stack?**: `string`
 
-**Inherited from**: `Error.stack`
+##### Inherited from
 
-### stackTraceLimit
+`Error.stack`
+
+#### stackTraceLimit
 
 > `static` **stackTraceLimit**: `number`
 
@@ -77,11 +100,13 @@ will affect any stack trace captured _after_ the value has been changed.
 If set to a non-number value, or set to a negative number, stack traces will
 not capture any frames.
 
-**Inherited from**: `Error.stackTraceLimit`
+##### Inherited from
 
-## Methods
+`Error.stackTraceLimit`
 
-### captureStackTrace()
+### Methods
+
+#### captureStackTrace()
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
@@ -129,92 +154,135 @@ function c() {
 a();
 ```
 
-**Parameters**:
+##### Parameters
 
-- targetObject (`object`)
-- constructorOpt? (`Function`)
+###### targetObject
 
-**Returns**: `void`
+`object`
 
-**Inherited from**: `Error.captureStackTrace`
+###### constructorOpt?
 
-### prepareStackTrace()
+`Function`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`Error.captureStackTrace`
+
+#### prepareStackTrace()
 
 > `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
 
-**Parameters**:
+##### Parameters
 
-- err (`Error`)
-- stackTraces (`CallSite`[])
+###### err
 
-**Returns**: `any`
+`Error`
 
-**See**: https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+###### stackTraces
 
-**Inherited from**: `Error.prepareStackTrace`
+`CallSite`[]
+
+##### Returns
+
+`any`
+
+##### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+##### Inherited from
+
+`Error.prepareStackTrace`
 
 ***
 
-# ClosedError
+## ClosedError
 
-## Extends
+### Extends
 
 - `Error`
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ClosedError**(`message?`): [`ClosedError`](#closederror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
+###### message?
 
-**Returns**: [`ClosedError`](#closederror)
+`string`
 
-**Inherited from**: `Error.constructor`
+##### Returns
 
-### Constructor
+[`ClosedError`](#closederror)
+
+##### Inherited from
+
+`Error.constructor`
+
+#### Constructor
 
 > **new ClosedError**(`message?`, `options?`): [`ClosedError`](#closederror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
-- options? (`ErrorOptions`)
+###### message?
 
-**Returns**: [`ClosedError`](#closederror)
+`string`
 
-**Inherited from**: `Error.constructor`
+###### options?
 
-## Properties
+`ErrorOptions`
 
-### cause?
+##### Returns
+
+[`ClosedError`](#closederror)
+
+##### Inherited from
+
+`Error.constructor`
+
+### Properties
+
+#### cause?
 
 > `optional` **cause?**: `unknown`
 
-**Inherited from**: `Error.cause`
+##### Inherited from
 
-### message
+`Error.cause`
+
+#### message
 
 > **message**: `string`
 
-**Inherited from**: `Error.message`
+##### Inherited from
 
-### name
+`Error.message`
+
+#### name
 
 > **name**: `string`
 
-**Inherited from**: `Error.name`
+##### Inherited from
 
-### stack?
+`Error.name`
+
+#### stack?
 
 > `optional` **stack?**: `string`
 
-**Inherited from**: `Error.stack`
+##### Inherited from
 
-### stackTraceLimit
+`Error.stack`
+
+#### stackTraceLimit
 
 > `static` **stackTraceLimit**: `number`
 
@@ -228,11 +296,13 @@ will affect any stack trace captured _after_ the value has been changed.
 If set to a non-number value, or set to a negative number, stack traces will
 not capture any frames.
 
-**Inherited from**: `Error.stackTraceLimit`
+##### Inherited from
 
-## Methods
+`Error.stackTraceLimit`
 
-### captureStackTrace()
+### Methods
+
+#### captureStackTrace()
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
@@ -280,92 +350,135 @@ function c() {
 a();
 ```
 
-**Parameters**:
+##### Parameters
 
-- targetObject (`object`)
-- constructorOpt? (`Function`)
+###### targetObject
 
-**Returns**: `void`
+`object`
 
-**Inherited from**: `Error.captureStackTrace`
+###### constructorOpt?
 
-### prepareStackTrace()
+`Function`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`Error.captureStackTrace`
+
+#### prepareStackTrace()
 
 > `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
 
-**Parameters**:
+##### Parameters
 
-- err (`Error`)
-- stackTraces (`CallSite`[])
+###### err
 
-**Returns**: `any`
+`Error`
 
-**See**: https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+###### stackTraces
 
-**Inherited from**: `Error.prepareStackTrace`
+`CallSite`[]
+
+##### Returns
+
+`any`
+
+##### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+##### Inherited from
+
+`Error.prepareStackTrace`
 
 ***
 
-# CodecError
+## CodecError
 
-## Extends
+### Extends
 
 - `Error`
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new CodecError**(`message?`): [`CodecError`](#codecerror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
+###### message?
 
-**Returns**: [`CodecError`](#codecerror)
+`string`
 
-**Inherited from**: `Error.constructor`
+##### Returns
 
-### Constructor
+[`CodecError`](#codecerror)
+
+##### Inherited from
+
+`Error.constructor`
+
+#### Constructor
 
 > **new CodecError**(`message?`, `options?`): [`CodecError`](#codecerror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
-- options? (`ErrorOptions`)
+###### message?
 
-**Returns**: [`CodecError`](#codecerror)
+`string`
 
-**Inherited from**: `Error.constructor`
+###### options?
 
-## Properties
+`ErrorOptions`
 
-### cause?
+##### Returns
+
+[`CodecError`](#codecerror)
+
+##### Inherited from
+
+`Error.constructor`
+
+### Properties
+
+#### cause?
 
 > `optional` **cause?**: `unknown`
 
-**Inherited from**: `Error.cause`
+##### Inherited from
 
-### message
+`Error.cause`
+
+#### message
 
 > **message**: `string`
 
-**Inherited from**: `Error.message`
+##### Inherited from
 
-### name
+`Error.message`
+
+#### name
 
 > **name**: `string`
 
-**Inherited from**: `Error.name`
+##### Inherited from
 
-### stack?
+`Error.name`
+
+#### stack?
 
 > `optional` **stack?**: `string`
 
-**Inherited from**: `Error.stack`
+##### Inherited from
 
-### stackTraceLimit
+`Error.stack`
+
+#### stackTraceLimit
 
 > `static` **stackTraceLimit**: `number`
 
@@ -379,11 +492,13 @@ will affect any stack trace captured _after_ the value has been changed.
 If set to a non-number value, or set to a negative number, stack traces will
 not capture any frames.
 
-**Inherited from**: `Error.stackTraceLimit`
+##### Inherited from
 
-## Methods
+`Error.stackTraceLimit`
 
-### captureStackTrace()
+### Methods
+
+#### captureStackTrace()
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
@@ -431,92 +546,135 @@ function c() {
 a();
 ```
 
-**Parameters**:
+##### Parameters
 
-- targetObject (`object`)
-- constructorOpt? (`Function`)
+###### targetObject
 
-**Returns**: `void`
+`object`
 
-**Inherited from**: `Error.captureStackTrace`
+###### constructorOpt?
 
-### prepareStackTrace()
+`Function`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`Error.captureStackTrace`
+
+#### prepareStackTrace()
 
 > `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
 
-**Parameters**:
+##### Parameters
 
-- err (`Error`)
-- stackTraces (`CallSite`[])
+###### err
 
-**Returns**: `any`
+`Error`
 
-**See**: https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+###### stackTraces
 
-**Inherited from**: `Error.prepareStackTrace`
+`CallSite`[]
+
+##### Returns
+
+`any`
+
+##### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+##### Inherited from
+
+`Error.prepareStackTrace`
 
 ***
 
-# PluginError
+## PluginError
 
-## Extends
+### Extends
 
 - `Error`
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new PluginError**(`message?`): [`PluginError`](#pluginerror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
+###### message?
 
-**Returns**: [`PluginError`](#pluginerror)
+`string`
 
-**Inherited from**: `Error.constructor`
+##### Returns
 
-### Constructor
+[`PluginError`](#pluginerror)
+
+##### Inherited from
+
+`Error.constructor`
+
+#### Constructor
 
 > **new PluginError**(`message?`, `options?`): [`PluginError`](#pluginerror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
-- options? (`ErrorOptions`)
+###### message?
 
-**Returns**: [`PluginError`](#pluginerror)
+`string`
 
-**Inherited from**: `Error.constructor`
+###### options?
 
-## Properties
+`ErrorOptions`
 
-### cause?
+##### Returns
+
+[`PluginError`](#pluginerror)
+
+##### Inherited from
+
+`Error.constructor`
+
+### Properties
+
+#### cause?
 
 > `optional` **cause?**: `unknown`
 
-**Inherited from**: `Error.cause`
+##### Inherited from
 
-### message
+`Error.cause`
+
+#### message
 
 > **message**: `string`
 
-**Inherited from**: `Error.message`
+##### Inherited from
 
-### name
+`Error.message`
+
+#### name
 
 > **name**: `string`
 
-**Inherited from**: `Error.name`
+##### Inherited from
 
-### stack?
+`Error.name`
+
+#### stack?
 
 > `optional` **stack?**: `string`
 
-**Inherited from**: `Error.stack`
+##### Inherited from
 
-### stackTraceLimit
+`Error.stack`
+
+#### stackTraceLimit
 
 > `static` **stackTraceLimit**: `number`
 
@@ -530,11 +688,13 @@ will affect any stack trace captured _after_ the value has been changed.
 If set to a non-number value, or set to a negative number, stack traces will
 not capture any frames.
 
-**Inherited from**: `Error.stackTraceLimit`
+##### Inherited from
 
-## Methods
+`Error.stackTraceLimit`
 
-### captureStackTrace()
+### Methods
+
+#### captureStackTrace()
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
@@ -582,92 +742,135 @@ function c() {
 a();
 ```
 
-**Parameters**:
+##### Parameters
 
-- targetObject (`object`)
-- constructorOpt? (`Function`)
+###### targetObject
 
-**Returns**: `void`
+`object`
 
-**Inherited from**: `Error.captureStackTrace`
+###### constructorOpt?
 
-### prepareStackTrace()
+`Function`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`Error.captureStackTrace`
+
+#### prepareStackTrace()
 
 > `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
 
-**Parameters**:
+##### Parameters
 
-- err (`Error`)
-- stackTraces (`CallSite`[])
+###### err
 
-**Returns**: `any`
+`Error`
 
-**See**: https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+###### stackTraces
 
-**Inherited from**: `Error.prepareStackTrace`
+`CallSite`[]
+
+##### Returns
+
+`any`
+
+##### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+##### Inherited from
+
+`Error.prepareStackTrace`
 
 ***
 
-# ProtocolError
+## ProtocolError
 
-## Extends
+### Extends
 
 - `Error`
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ProtocolError**(`message?`): [`ProtocolError`](#protocolerror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
+###### message?
 
-**Returns**: [`ProtocolError`](#protocolerror)
+`string`
 
-**Inherited from**: `Error.constructor`
+##### Returns
 
-### Constructor
+[`ProtocolError`](#protocolerror)
+
+##### Inherited from
+
+`Error.constructor`
+
+#### Constructor
 
 > **new ProtocolError**(`message?`, `options?`): [`ProtocolError`](#protocolerror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
-- options? (`ErrorOptions`)
+###### message?
 
-**Returns**: [`ProtocolError`](#protocolerror)
+`string`
 
-**Inherited from**: `Error.constructor`
+###### options?
 
-## Properties
+`ErrorOptions`
 
-### cause?
+##### Returns
+
+[`ProtocolError`](#protocolerror)
+
+##### Inherited from
+
+`Error.constructor`
+
+### Properties
+
+#### cause?
 
 > `optional` **cause?**: `unknown`
 
-**Inherited from**: `Error.cause`
+##### Inherited from
 
-### message
+`Error.cause`
+
+#### message
 
 > **message**: `string`
 
-**Inherited from**: `Error.message`
+##### Inherited from
 
-### name
+`Error.message`
+
+#### name
 
 > **name**: `string`
 
-**Inherited from**: `Error.name`
+##### Inherited from
 
-### stack?
+`Error.name`
+
+#### stack?
 
 > `optional` **stack?**: `string`
 
-**Inherited from**: `Error.stack`
+##### Inherited from
 
-### stackTraceLimit
+`Error.stack`
+
+#### stackTraceLimit
 
 > `static` **stackTraceLimit**: `number`
 
@@ -681,11 +884,13 @@ will affect any stack trace captured _after_ the value has been changed.
 If set to a non-number value, or set to a negative number, stack traces will
 not capture any frames.
 
-**Inherited from**: `Error.stackTraceLimit`
+##### Inherited from
 
-## Methods
+`Error.stackTraceLimit`
 
-### captureStackTrace()
+### Methods
+
+#### captureStackTrace()
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
@@ -733,117 +938,175 @@ function c() {
 a();
 ```
 
-**Parameters**:
+##### Parameters
 
-- targetObject (`object`)
-- constructorOpt? (`Function`)
+###### targetObject
 
-**Returns**: `void`
+`object`
 
-**Inherited from**: `Error.captureStackTrace`
+###### constructorOpt?
 
-### prepareStackTrace()
+`Function`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`Error.captureStackTrace`
+
+#### prepareStackTrace()
 
 > `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
 
-**Parameters**:
+##### Parameters
 
-- err (`Error`)
-- stackTraces (`CallSite`[])
+###### err
 
-**Returns**: `any`
+`Error`
 
-**See**: https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+###### stackTraces
 
-**Inherited from**: `Error.prepareStackTrace`
+`CallSite`[]
+
+##### Returns
+
+`any`
+
+##### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+##### Inherited from
+
+`Error.prepareStackTrace`
 
 ***
 
-# SubChunkOutOfBoundsError
+## SubChunkOutOfBoundsError
 
-## Extends
+### Extends
 
 - `RangeError`
 
-## Constructors
+### Constructors
 
-### Constructor
-
-> **new SubChunkOutOfBoundsError**(`message?`): [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
-
-**Parameters**:
-
-- message? (`string`)
-
-**Returns**: [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
-
-**Inherited from**: `RangeError.constructor`
-
-### Constructor
-
-> **new SubChunkOutOfBoundsError**(`message?`, `options?`): [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
-
-**Parameters**:
-
-- message? (`string`)
-- options? (`ErrorOptions`)
-
-**Returns**: [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
-
-**Inherited from**: `RangeError.constructor`
-
-### Constructor
+#### Constructor
 
 > **new SubChunkOutOfBoundsError**(`message?`): [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
+###### message?
 
-**Returns**: [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+`string`
 
-**Inherited from**: `RangeError.constructor`
+##### Returns
 
-### Constructor
+[`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+
+##### Inherited from
+
+`RangeError.constructor`
+
+#### Constructor
 
 > **new SubChunkOutOfBoundsError**(`message?`, `options?`): [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
 
-**Parameters**:
+##### Parameters
 
-- message? (`string`)
-- options? (`ErrorOptions`)
+###### message?
 
-**Returns**: [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+`string`
 
-**Inherited from**: `RangeError.constructor`
+###### options?
 
-## Properties
+`ErrorOptions`
 
-### cause?
+##### Returns
+
+[`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+
+##### Inherited from
+
+`RangeError.constructor`
+
+#### Constructor
+
+> **new SubChunkOutOfBoundsError**(`message?`): [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+
+##### Parameters
+
+###### message?
+
+`string`
+
+##### Returns
+
+[`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+
+##### Inherited from
+
+`RangeError.constructor`
+
+#### Constructor
+
+> **new SubChunkOutOfBoundsError**(`message?`, `options?`): [`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+
+##### Parameters
+
+###### message?
+
+`string`
+
+###### options?
+
+`ErrorOptions`
+
+##### Returns
+
+[`SubChunkOutOfBoundsError`](#subchunkoutofboundserror)
+
+##### Inherited from
+
+`RangeError.constructor`
+
+### Properties
+
+#### cause?
 
 > `optional` **cause?**: `unknown`
 
-**Inherited from**: `RangeError.cause`
+##### Inherited from
 
-### message
+`RangeError.cause`
+
+#### message
 
 > **message**: `string`
 
-**Inherited from**: `RangeError.message`
+##### Inherited from
 
-### name
+`RangeError.message`
+
+#### name
 
 > **name**: `string`
 
-**Inherited from**: `RangeError.name`
+##### Inherited from
 
-### stack?
+`RangeError.name`
+
+#### stack?
 
 > `optional` **stack?**: `string`
 
-**Inherited from**: `RangeError.stack`
+##### Inherited from
 
-### stackTraceLimit
+`RangeError.stack`
+
+#### stackTraceLimit
 
 > `static` **stackTraceLimit**: `number`
 
@@ -857,11 +1120,13 @@ will affect any stack trace captured _after_ the value has been changed.
 If set to a non-number value, or set to a negative number, stack traces will
 not capture any frames.
 
-**Inherited from**: `RangeError.stackTraceLimit`
+##### Inherited from
 
-## Methods
+`RangeError.stackTraceLimit`
 
-### captureStackTrace()
+### Methods
+
+#### captureStackTrace()
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
@@ -909,26 +1174,46 @@ function c() {
 a();
 ```
 
-**Parameters**:
+##### Parameters
 
-- targetObject (`object`)
-- constructorOpt? (`Function`)
+###### targetObject
 
-**Returns**: `void`
+`object`
 
-**Inherited from**: `RangeError.captureStackTrace`
+###### constructorOpt?
 
-### prepareStackTrace()
+`Function`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`RangeError.captureStackTrace`
+
+#### prepareStackTrace()
 
 > `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
 
-**Parameters**:
+##### Parameters
 
-- err (`Error`)
-- stackTraces (`CallSite`[])
+###### err
 
-**Returns**: `any`
+`Error`
 
-**See**: https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+###### stackTraces
 
-**Inherited from**: `RangeError.prepareStackTrace`
+`CallSite`[]
+
+##### Returns
+
+`any`
+
+##### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+##### Inherited from
+
+`RangeError.prepareStackTrace`

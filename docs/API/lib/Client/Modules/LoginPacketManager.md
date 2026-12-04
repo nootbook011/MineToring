@@ -4,58 +4,76 @@
 
 [minetoring](../../../README.md) / lib/Client/Modules/LoginPacketManager
 
-# LoginPacketManager
+## LoginPacketManager
 
-## Extends
+### Extends
 
 - [`BaseModule`](BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new LoginPacketManager**(`bot`): [`LoginPacketManager`](#loginpacketmanager)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`LoginPacketManager`](#loginpacketmanager)
+`any`
 
-**Inherited from**: [`BaseModule`](BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`LoginPacketManager`](#loginpacketmanager)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](BaseModule.md#basemodule).[`constructor`](BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](BaseModule.md#bot)
+##### Inherited from
 
-### name
+[`BaseModule`](BaseModule.md#basemodule).[`bot`](BaseModule.md#bot)
+
+#### name
 
 > `static` **name**: `string` = `'loginManager'`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-## Accessors
+##### Overrides
 
-### loginPacket
+[`BaseModule`](BaseModule.md#basemodule).[`name`](BaseModule.md#name)
 
-#### Get Signature
+### Accessors
+
+#### loginPacket
+
+##### Get Signature
 
 > **get** **loginPacket**(): \{ \}
 
-**Returns**: \{ \}
+###### Returns
 
-## Methods
+\{ \}
 
-### loadSkin()
+### Methods
+
+#### loadSkin()
 
 > **loadSkin**(`skin`): `void`
 
-**Parameters**:
+##### Parameters
 
-- skin ([`BedrockSkin`](../../Storage/BedrockSkin.md#bedrockskin))
+###### skin
 
-**Returns**: `void`
+[`BedrockSkin`](../../Storage/BedrockSkin.md#bedrockskin)
+
+##### Returns
+
+`void`

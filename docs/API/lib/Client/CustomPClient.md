@@ -4,182 +4,279 @@
 
 [minetoring](../../README.md) / lib/Client/CustomPClient
 
-# BedrockSession
+## BedrockSession
 
 Class that stores the player's local offline session data for the server.
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockSession**(`sessionObject?`): [`BedrockSession`](#bedrocksession)
 
-**Parameters**:
+##### Parameters
 
-- sessionObject (`any`)
+###### sessionObject?
 
-**Returns**: [`BedrockSession`](#bedrocksession)
+`any` = `undefined`
 
-## Properties
+##### Returns
 
-### pfid
+[`BedrockSession`](#bedrocksession)
+
+### Properties
+
+#### pfid
 
 > **pfid**: `` `${string}-${string}-${string}-${string}-${string}` `` = `""`
 
-### ssignid
+#### ssignid
 
 > **ssignid**: `` `${string}-${string}-${string}-${string}-${string}` `` = `""`
 
-### uuid
+#### uuid
 
 > **uuid**: `` `${string}-${string}-${string}-${string}-${string}` `` = `""`
 
-### xuid
+#### xuid
 
 > **xuid**: `number` = `0`
 
-## Accessors
+### Accessors
 
-### sessionObject
+#### sessionObject
 
-#### Get Signature
+##### Get Signature
 
 > **get** **sessionObject**(): \{ `pfid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `ssignid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `uuid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `xuid`: `number`; \}
 
-**Returns**: \{ `pfid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `ssignid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `uuid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `xuid`: `number`; \}
+###### Returns
 
-#### Set Signature
+\{ `pfid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `ssignid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `uuid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `xuid`: `number`; \}
+
+###### pfid
+
+> **pfid**: `` `${string}-${string}-${string}-${string}-${string}` ``
+
+###### ssignid
+
+> **ssignid**: `` `${string}-${string}-${string}-${string}-${string}` ``
+
+###### uuid
+
+> **uuid**: `` `${string}-${string}-${string}-${string}-${string}` ``
+
+###### xuid
+
+> **xuid**: `number`
+
+##### Set Signature
 
 > **set** **sessionObject**(`session`): `void`
 
-**Parameters**:
+###### Parameters
 
-- session (\{ `pfid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `ssignid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `uuid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `xuid`: `number`; \})
+###### session
 
-**Returns**: `void`
+###### pfid
 
-## Methods
+`` `${string}-${string}-${string}-${string}-${string}` ``
 
-### generatePfid()
+###### ssignid
+
+`` `${string}-${string}-${string}-${string}-${string}` ``
+
+###### uuid
+
+`` `${string}-${string}-${string}-${string}-${string}` ``
+
+###### xuid
+
+`number`
+
+###### Returns
+
+`void`
+
+### Methods
+
+#### generatePfid()
 
 > **generatePfid**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### generateSession()
+`void`
+
+#### generateSession()
 
 > **generateSession**(`name`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
+###### name
 
-**Returns**: `void`
+`any`
 
-### generateSsignid()
+##### Returns
+
+`void`
+
+#### generateSsignid()
 
 > **generateSsignid**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### generateUuid()
+`void`
+
+#### generateUuid()
 
 > **generateUuid**(`name`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
+###### name
 
-**Returns**: `void`
+`any`
 
-### validate()
+##### Returns
+
+`void`
+
+#### validate()
 
 > **validate**(`name`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
+###### name
 
-**Returns**: `void`
+`any`
+
+##### Returns
+
+`void`
 
 ***
 
-# CustomPClient
+## CustomPClient
 
-## Extends
+### Extends
 
 - `Client`
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new CustomPClient**(`options?`, `sessionOrObject?`): [`CustomPClient`](#custompclient)
 
-**Parameters**:
+##### Parameters
 
-- options (`Record`\<`string`, `any`\>)
-- sessionOrObject (\{ `pfid`: `string`; `ssignid`: `string`; `uuid`: `string`; `xuid`: `string`; \})
+###### options?
 
-**Returns**: [`CustomPClient`](#custompclient)
+`Record`\<`string`, `any`\> = `{}`
 
-## Properties
+###### sessionOrObject?
 
-### \_connect
+###### pfid
+
+`string` = `""`
+
+###### ssignid
+
+`string` = `""`
+
+###### uuid
+
+`string` = `""`
+
+###### xuid
+
+`string` = `""`
+
+##### Returns
+
+[`CustomPClient`](#custompclient)
+
+##### Overrides
+
+`PClient.constructor`
+
+### Properties
+
+#### \_connect
 
 > **\_connect**: (`sessionData`) => `Promise`\<`any`\>
 
-**!**:**Parameters**:
+##### Parameters
 
-- sessionData (`any`)
+###### sessionData
 
-**Returns**: `Promise`\<`any`\>
+`any`
 
-### Clog
+##### Returns
+
+`Promise`\<`any`\>
+
+#### Clog
 
 > **Clog**: () => `void`
 
-**Returns**: `void`
+##### Returns
 
-### conLog
+`void`
+
+#### conLog
 
 > **conLog**: (`m`) => `void`
 
-**!**:**Parameters**:
+##### Parameters
 
-- m (`any`)
+###### m
 
-**Returns**: `void`
+`any`
 
-### entityId
+##### Returns
+
+`void`
+
+#### entityId
 
 > `readonly` **entityId**: `BigInt`
 
-**Inherited from**: `PClient.entityId`
+##### Inherited from
 
-### isInit
+`PClient.entityId`
+
+#### isInit
 
 > **isInit**: `boolean`
 
-### session
+#### session
 
 > **session**: [`BedrockSession`](#bedrocksession)
 
-### status
+#### status
 
 > `readonly` **status**: `ClientStatus`
 
-**Inherited from**: `PClient.status`
+##### Inherited from
 
-## Methods
+`PClient.status`
 
-### \_tick()
+### Methods
+
+#### \_tick()
 
 > **\_tick**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### \[captureRejectionSymbol\]()?
+`void`
+
+#### \[captureRejectionSymbol\]()?
 
 > `optional` **\[captureRejectionSymbol\]**(`error`, `event`, ...`args`): `void`
 
@@ -208,64 +305,101 @@ class MyClass extends EventEmitter {
 }
 ```
 
-**Parameters**:
+##### Parameters
 
-- error (`Error`)
-- event (`string` \| `symbol`)
-- args (`any`[])
+###### error
 
-**Returns**: `void`
+`Error`
 
-**Since**: v13.4.0, v12.16.0
+###### event
 
-**Inherited from**: `PClient.[captureRejectionSymbol]`
+`string` \| `symbol`
 
-### addListener()
+###### args
+
+...`any`[]
+
+##### Returns
+
+`void`
+
+##### Since
+
+v13.4.0, v12.16.0
+
+##### Inherited from
+
+`PClient.[captureRejectionSymbol]`
+
+#### addListener()
 
 > **addListener**\<`E`\>(`eventName`, `listener`): `this`
 
 Alias for `emitter.on(eventName, listener)`.
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`)
-- listener ((...`args`) => `void`)
+##### Parameters
 
-**Returns**: `this`
+###### eventName
 
-**Since**: v0.1.26
+`string` \| `symbol`
 
-**Inherited from**: `PClient.addListener`
+###### listener
 
-### close()
+(...`args`) => `void`
+
+##### Returns
+
+`this`
+
+##### Since
+
+v0.1.26
+
+##### Inherited from
+
+`PClient.addListener`
+
+#### close()
 
 > **close**(`reason?`): `void`
 
 Close the connection, leave the server.
 
-**Parameters**:
+##### Parameters
 
-- reason? (`string`)
+###### reason?
 
-**Returns**: `void`
+`string`
 
-**Inherited from**: `PClient.close`
+##### Returns
 
-### disconnect()
+`void`
+
+##### Inherited from
+
+`PClient.close`
+
+#### disconnect()
 
 > **disconnect**(): `void`
 
 Send a disconnect packet and close the connection
 
-**Returns**: `void`
+##### Returns
 
-**Inherited from**: `PClient.disconnect`
+`void`
 
-### emit()
+##### Inherited from
+
+`PClient.disconnect`
+
+#### emit()
 
 > **emit**\<`E`\>(`eventName`, ...`args`): `boolean`
 
@@ -308,22 +442,35 @@ myEmitter.emit('event', 1, 2, 3, 4, 5);
 // event with parameters 1, 2, 3, 4, 5 in third listener
 ```
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`)
-- args (`any`[])
+##### Parameters
 
-**Returns**: `boolean`
+###### eventName
 
-**Since**: v0.1.26
+`string` \| `symbol`
 
-**Inherited from**: `PClient.emit`
+###### args
 
-### eventNames()
+...`any`[]
+
+##### Returns
+
+`boolean`
+
+##### Since
+
+v0.1.26
+
+##### Inherited from
+
+`PClient.emit`
+
+#### eventNames()
 
 > **eventNames**(): (`string` \| `symbol`)[]
 
@@ -344,13 +491,19 @@ console.log(myEE.eventNames());
 // Prints: [ 'foo', 'bar', Symbol(symbol) ]
 ```
 
-**Returns**: (`string` \| `symbol`)[]
+##### Returns
 
-**Since**: v6.0.0
+(`string` \| `symbol`)[]
 
-**Inherited from**: `PClient.eventNames`
+##### Since
 
-### getMaxListeners()
+v6.0.0
+
+##### Inherited from
+
+`PClient.eventNames`
+
+#### getMaxListeners()
 
 > **getMaxListeners**(): `number`
 
@@ -358,19 +511,27 @@ Returns the current max listener value for the `EventEmitter` which is either
 set by `emitter.setMaxListeners(n)` or defaults to
 `events.defaultMaxListeners`.
 
-**Returns**: `number`
+##### Returns
 
-**Since**: v1.0.0
+`number`
 
-**Inherited from**: `PClient.getMaxListeners`
+##### Since
 
-### init()
+v1.0.0
+
+##### Inherited from
+
+`PClient.getMaxListeners`
+
+#### init()
 
 > **init**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### listenerCount()
+`void`
+
+#### listenerCount()
 
 > **listenerCount**\<`E`\>(`eventName`, `listener?`): `number`
 
@@ -378,22 +539,39 @@ Returns the number of listeners listening for the event named `eventName`.
 If `listener` is provided, it will return how many times the listener is found
 in the list of the listeners of the event.
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`): The name of the event being listened for
-- listener? ((...`args`) => `void`): The event handler function
+##### Parameters
 
-**Returns**: `number`
+###### eventName
 
-**Since**: v3.2.0
+`string` \| `symbol`
 
-**Inherited from**: `PClient.listenerCount`
+The name of the event being listened for
 
-### listeners()
+###### listener?
+
+(...`args`) => `void`
+
+The event handler function
+
+##### Returns
+
+`number`
+
+##### Since
+
+v3.2.0
+
+##### Inherited from
+
+`PClient.listenerCount`
+
+#### listeners()
 
 > **listeners**\<`E`\>(`eventName`): ((...`args`) => `void`)[]
 
@@ -407,42 +585,65 @@ console.log(util.inspect(server.listeners('connection')));
 // Prints: [ [Function] ]
 ```
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`)
+##### Parameters
 
-**Returns**: ((...`args`) => `void`)[]
+###### eventName
 
-**Since**: v0.1.26
+`string` \| `symbol`
 
-**Inherited from**: `PClient.listeners`
+##### Returns
 
-### off()
+((...`args`) => `void`)[]
+
+##### Since
+
+v0.1.26
+
+##### Inherited from
+
+`PClient.listeners`
+
+#### off()
 
 > **off**\<`E`\>(`eventName`, `listener`): `this`
 
 Alias for `emitter.removeListener()`.
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`)
-- listener ((...`args`) => `void`)
+##### Parameters
 
-**Returns**: `this`
+###### eventName
 
-**Since**: v10.0.0
+`string` \| `symbol`
 
-**Inherited from**: `PClient.off`
+###### listener
 
-### on()
+(...`args`) => `void`
+
+##### Returns
+
+`this`
+
+##### Since
+
+v10.0.0
+
+##### Inherited from
+
+`PClient.off`
+
+#### on()
 
 > **on**\<`E`\>(`eventName`, `listener`): `this`
 
@@ -475,22 +676,39 @@ myEE.emit('foo');
 //   a
 ```
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`): The name of the event.
-- listener ((...`args`) => `void`): The callback function
+##### Parameters
 
-**Returns**: `this`
+###### eventName
 
-**Since**: v0.1.101
+`string` \| `symbol`
 
-**Inherited from**: `PClient.on`
+The name of the event.
 
-### once()
+###### listener
+
+(...`args`) => `void`
+
+The callback function
+
+##### Returns
+
+`this`
+
+##### Since
+
+v0.1.101
+
+##### Inherited from
+
+`PClient.on`
+
+#### once()
 
 > **once**\<`E`\>(`eventName`, `listener`): `this`
 
@@ -520,22 +738,39 @@ myEE.emit('foo');
 //   a
 ```
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`): The name of the event.
-- listener ((...`args`) => `void`): The callback function
+##### Parameters
 
-**Returns**: `this`
+###### eventName
 
-**Since**: v0.3.0
+`string` \| `symbol`
 
-**Inherited from**: `PClient.once`
+The name of the event.
 
-### prependListener()
+###### listener
+
+(...`args`) => `void`
+
+The callback function
+
+##### Returns
+
+`this`
+
+##### Since
+
+v0.3.0
+
+##### Inherited from
+
+`PClient.once`
+
+#### prependListener()
 
 > **prependListener**\<`E`\>(`eventName`, `listener`): `this`
 
@@ -553,22 +788,39 @@ server.prependListener('connection', (stream) => {
 
 Returns a reference to the `EventEmitter`, so that calls can be chained.
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`): The name of the event.
-- listener ((...`args`) => `void`): The callback function
+##### Parameters
 
-**Returns**: `this`
+###### eventName
 
-**Since**: v6.0.0
+`string` \| `symbol`
 
-**Inherited from**: `PClient.prependListener`
+The name of the event.
 
-### prependOnceListener()
+###### listener
+
+(...`args`) => `void`
+
+The callback function
+
+##### Returns
+
+`this`
+
+##### Since
+
+v6.0.0
+
+##### Inherited from
+
+`PClient.prependListener`
+
+#### prependOnceListener()
 
 > **prependOnceListener**\<`E`\>(`eventName`, `listener`): `this`
 
@@ -584,35 +836,61 @@ server.prependOnceListener('connection', (stream) => {
 
 Returns a reference to the `EventEmitter`, so that calls can be chained.
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`): The name of the event.
-- listener ((...`args`) => `void`): The callback function
+##### Parameters
 
-**Returns**: `this`
+###### eventName
 
-**Since**: v6.0.0
+`string` \| `symbol`
 
-**Inherited from**: `PClient.prependOnceListener`
+The name of the event.
 
-### queue()
+###### listener
+
+(...`args`) => `void`
+
+The callback function
+
+##### Returns
+
+`this`
+
+##### Since
+
+v6.0.0
+
+##### Inherited from
+
+`PClient.prependOnceListener`
+
+#### queue()
 
 > **queue**(`name`, `params`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`string`)
-- params (`object`)
+###### name
 
-**Returns**: `void`
+`string`
 
-**Inherited from**: `PClient.queue`
+###### params
 
-### rawListeners()
+`object`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`PClient.queue`
+
+#### rawListeners()
 
 > **rawListeners**\<`E`\>(`eventName`): ((...`args`) => `void`)[]
 
@@ -644,21 +922,31 @@ newListeners[0]();
 emitter.emit('log');
 ```
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`)
+##### Parameters
 
-**Returns**: ((...`args`) => `void`)[]
+###### eventName
 
-**Since**: v9.4.0
+`string` \| `symbol`
 
-**Inherited from**: `PClient.rawListeners`
+##### Returns
 
-### removeAllListeners()
+((...`args`) => `void`)[]
+
+##### Since
+
+v9.4.0
+
+##### Inherited from
+
+`PClient.rawListeners`
+
+#### removeAllListeners()
 
 > **removeAllListeners**\<`E`\>(`eventName?`): `this`
 
@@ -670,21 +958,31 @@ component or module (e.g. sockets or file streams).
 
 Returns a reference to the `EventEmitter`, so that calls can be chained.
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName? (`string` \| `symbol`)
+##### Parameters
 
-**Returns**: `this`
+###### eventName?
 
-**Since**: v0.1.26
+`string` \| `symbol`
 
-**Inherited from**: `PClient.removeAllListeners`
+##### Returns
 
-### removeListener()
+`this`
+
+##### Since
+
+v0.1.26
+
+##### Inherited from
+
+`PClient.removeAllListeners`
+
+#### removeListener()
 
 > **removeListener**\<`E`\>(`eventName`, `listener`): `this`
 
@@ -772,35 +1070,57 @@ ee.emit('ping');
 
 Returns a reference to the `EventEmitter`, so that calls can be chained.
 
-**Type Parameters**:
+##### Type Parameters
 
-- E extends `string` \| `symbol`
+###### E
 
-**Parameters**:
+`E` *extends* `string` \| `symbol`
 
-- eventName (`string` \| `symbol`)
-- listener ((...`args`) => `void`)
+##### Parameters
 
-**Returns**: `this`
+###### eventName
 
-**Since**: v0.1.26
+`string` \| `symbol`
 
-**Inherited from**: `PClient.removeListener`
+###### listener
 
-### sendBuffer()
+(...`args`) => `void`
+
+##### Returns
+
+`this`
+
+##### Since
+
+v0.1.26
+
+##### Inherited from
+
+`PClient.removeListener`
+
+#### sendBuffer()
 
 > **sendBuffer**(`buffer`, `immediate?`): `void`
 
-**Parameters**:
+##### Parameters
 
-- buffer (`Buffer`)
-- immediate? (`boolean`)
+###### buffer
 
-**Returns**: `void`
+`Buffer`
 
-**Inherited from**: `PClient.sendBuffer`
+###### immediate?
 
-### setMaxListeners()
+`boolean`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`PClient.sendBuffer`
+
+#### setMaxListeners()
 
 > **setMaxListeners**(`n`): `this`
 
@@ -812,61 +1132,96 @@ modified for this specific `EventEmitter` instance. The value can be set to
 
 Returns a reference to the `EventEmitter`, so that calls can be chained.
 
-**Parameters**:
+##### Parameters
 
-- n (`number`)
+###### n
 
-**Returns**: `this`
+`number`
 
-**Since**: v0.3.5
+##### Returns
 
-**Inherited from**: `PClient.setMaxListeners`
+`this`
 
-### versionGreaterThan()
+##### Since
+
+v0.3.5
+
+##### Inherited from
+
+`PClient.setMaxListeners`
+
+#### versionGreaterThan()
 
 > **versionGreaterThan**(`version`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- version (`string` \| `number`)
+###### version
 
-**Returns**: `boolean`
+`string` \| `number`
 
-**Inherited from**: `PClient.versionGreaterThan`
+##### Returns
 
-### versionGreaterThanOrEqualTo()
+`boolean`
+
+##### Inherited from
+
+`PClient.versionGreaterThan`
+
+#### versionGreaterThanOrEqualTo()
 
 > **versionGreaterThanOrEqualTo**(`version`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- version (`string` \| `number`)
+###### version
 
-**Returns**: `boolean`
+`string` \| `number`
 
-**Inherited from**: `PClient.versionGreaterThanOrEqualTo`
+##### Returns
 
-### versionLessThan()
+`boolean`
+
+##### Inherited from
+
+`PClient.versionGreaterThanOrEqualTo`
+
+#### versionLessThan()
 
 > **versionLessThan**(`version`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- version (`string` \| `number`)
+###### version
 
-**Returns**: `boolean`
+`string` \| `number`
 
-**Inherited from**: `PClient.versionLessThan`
+##### Returns
 
-### write()
+`boolean`
+
+##### Inherited from
+
+`PClient.versionLessThan`
+
+#### write()
 
 > **write**(`name`, `params`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`string`)
-- params (`object`)
+###### name
 
-**Returns**: `void`
+`string`
 
-**Inherited from**: `PClient.write`
+###### params
+
+`object`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+`PClient.write`

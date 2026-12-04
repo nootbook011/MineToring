@@ -4,528 +4,862 @@
 
 [minetoring](../../../README.md) / core/World/Entities/BedrockPlayer
 
-# BedrockPlayer
+## BedrockPlayer
 
-## Extends
+### Extends
 
 - [`BedrockEntity`](BedrockEntity.md#bedrockentity)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockPlayer**(`registryOrVersion`): [`BedrockPlayer`](#bedrockplayer)
 
 Accepts a `BedrockRegistry` class or a string containing the game version for which the registry class is being created.
 
-**Parameters**:
+##### Parameters
 
-- registryOrVersion (`string` \| [`BedrockRegistry`](../BedrockRegistry.md#bedrockregistry)): A ready-made register or string of the game version.
+###### registryOrVersion
+
+`string` \| [`BedrockRegistry`](../BedrockRegistry.md#bedrockregistry)
+
+A ready-made register or string of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockPlayer`](#bedrockplayer)
+##### Returns
 
-**Inherited from**: [`BedrockEntity`](BedrockEntity.md#constructorbedrockentity)
+[`BedrockPlayer`](#bedrockplayer)
 
-## Properties
+##### Inherited from
 
-### abilities
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`constructor`](BedrockEntity.md#constructor)
+
+### Properties
+
+#### abilities
 
 > **abilities**: \{ \} = `{}`
 
-### events
+#### events
 
 > **events**: `EventEmitter`\<`any`\>
 
-**Inherited from**: [`events`](BedrockEntity.md#events)
+##### Inherited from
 
-### headYaw
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`events`](BedrockEntity.md#events)
+
+#### headYaw
 
 > **headYaw**: `number` = `0`
 
-**Inherited from**: [`headYaw`](BedrockEntity.md#headyaw)
+##### Inherited from
 
-### id
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`headYaw`](BedrockEntity.md#headyaw)
+
+#### id
 
 > **id**: `number` = `56`
 
-### plugins
+##### Overrides
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`id`](BedrockEntity.md#id)
+
+#### plugins
 
 > **plugins**: \{ \} = `{}`
 
-**Inherited from**: [`plugins`](BedrockEntity.md#plugins)
+##### Inherited from
 
-### registry
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`plugins`](BedrockEntity.md#plugins)
+
+#### registry
 
 > **registry**: [`BedrockRegistry`](../BedrockRegistry.md#bedrockregistry) & `IndexedData`
 
 Register with game data from `minecraft-data`
 
-**Inherited from**: [`registry`](BedrockEntity.md#registry)
+##### Inherited from
 
-### runtimeId
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`registry`](BedrockEntity.md#registry)
+
+#### runtimeId
 
 > **runtimeId**: `bigint` = `0n`
 
-**Inherited from**: [`runtimeId`](BedrockEntity.md#runtimeid)
+##### Inherited from
 
-### states
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`runtimeId`](BedrockEntity.md#runtimeid)
+
+#### states
 
 > **states**: \{ \} = `{}`
 
-**Inherited from**: [`states`](BedrockEntity.md#states)
+##### Inherited from
 
-### uniqueId
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`states`](BedrockEntity.md#states)
+
+#### uniqueId
 
 > **uniqueId**: `bigint` = `0n`
 
-**Inherited from**: [`uniqueId`](BedrockEntity.md#uniqueid)
+##### Inherited from
 
-### username
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`uniqueId`](BedrockEntity.md#uniqueid)
+
+#### username
 
 > **username**: `string` = `"Steve"`
 
-### uuid
+#### uuid
 
 > **uuid**: `string` = `""`
 
-## Accessors
+### Accessors
 
-### camera
+#### camera
 
-#### Get Signature
+##### Get Signature
 
 > **get** **camera**(): \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+###### Returns
 
-#### Set Signature
+\{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+
+###### x
+
+> **x**: `any`
+
+###### y
+
+> **y**: `any`
+
+###### z
+
+> **z**: `any`
+
+##### Set Signature
 
 > **set** **camera**(`v3`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v3 (\{ `x`: `any`; `y`: `any`; `z`: `any`; \})
+###### v3
 
-**Returns**: `void`
+###### x
 
-### dimension
+`any`
 
-#### Get Signature
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### Returns
+
+`void`
+
+#### dimension
+
+##### Get Signature
 
 > **get** **dimension**(): `number`
 
-**Returns**: `number`
+###### Returns
 
-#### Set Signature
+`number`
+
+##### Set Signature
 
 > **set** **dimension**(`dimension`): `void`
 
-**Parameters**:
+###### Parameters
 
-- dimension (`number`)
+###### dimension
 
-**Returns**: `void`
+`number`
 
-**Inherited from**: [`dimension`](BedrockEntity.md#dimension)
+###### Returns
 
-### gamemode
+`void`
 
-#### Get Signature
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`dimension`](BedrockEntity.md#dimension)
+
+#### gamemode
+
+##### Get Signature
 
 > **get** **gamemode**(): `number`
 
-**Returns**: `number`
+###### Returns
 
-#### Set Signature
+`number`
+
+##### Set Signature
 
 > **set** **gamemode**(`gamemode`): `void`
 
-**Parameters**:
+###### Parameters
 
-- gamemode (`number`)
+###### gamemode
 
-**Returns**: `void`
+`number`
 
-### isLoaded
+###### Returns
 
-#### Get Signature
+`void`
+
+#### isLoaded
+
+##### Get Signature
 
 > **get** **isLoaded**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-### isValid
+`boolean`
 
-#### Get Signature
+#### isValid
+
+##### Get Signature
 
 > **get** **isValid**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-**Inherited from**: [`isValid`](BedrockEntity.md#isvalid)
+`boolean`
 
-### metadata
+##### Inherited from
 
-#### Get Signature
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`isValid`](BedrockEntity.md#isvalid)
+
+#### metadata
+
+##### Get Signature
 
 > **get** **metadata**(): `Entity`
 
-**Returns**: `Entity`
+###### Returns
 
-**Inherited from**: [`metadata`](BedrockEntity.md#metadata)
+`Entity`
 
-### permission
+##### Inherited from
 
-#### Get Signature
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`metadata`](BedrockEntity.md#metadata)
+
+#### permission
+
+##### Get Signature
 
 > **get** **permission**(): `number`
 
-**Returns**: `number`
+###### Returns
 
-#### Set Signature
+`number`
+
+##### Set Signature
 
 > **set** **permission**(`permission`): `void`
 
-**Parameters**:
+###### Parameters
 
-- permission (`number`)
+###### permission
 
-**Returns**: `void`
+`number`
 
-### pitch
+###### Returns
 
-#### Get Signature
+`void`
+
+#### pitch
+
+##### Get Signature
 
 > **get** **pitch**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-#### Set Signature
+`any`
+
+##### Set Signature
 
 > **set** **pitch**(`val`): `void`
 
-**Parameters**:
+###### Parameters
 
-- val (`any`)
+###### val
 
-**Returns**: `void`
+`any`
 
-**Inherited from**: [`pitch`](BedrockEntity.md#pitch)
+###### Returns
 
-### position
+`void`
 
-#### Get Signature
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`pitch`](BedrockEntity.md#pitch)
+
+#### position
+
+##### Get Signature
 
 > **get** **position**(): \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+###### Returns
 
-#### Set Signature
+\{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+
+###### x
+
+> **x**: `any`
+
+###### y
+
+> **y**: `any`
+
+###### z
+
+> **z**: `any`
+
+##### Set Signature
 
 > **set** **position**(`v3`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v3 (\{ `x`: `any`; `y`: `any`; `z`: `any`; \})
+###### v3
 
-**Returns**: `void`
+###### x
 
-**Inherited from**: [`position`](BedrockEntity.md#position)
+`any`
 
-### roll
+###### y
 
-#### Get Signature
+`any`
+
+###### z
+
+`any`
+
+###### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`position`](BedrockEntity.md#position)
+
+#### roll
+
+##### Get Signature
 
 > **get** **roll**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-#### Set Signature
+`any`
+
+##### Set Signature
 
 > **set** **roll**(`val`): `void`
 
-**Parameters**:
+###### Parameters
 
-- val (`any`)
+###### val
 
-**Returns**: `void`
+`any`
 
-**Inherited from**: [`roll`](BedrockEntity.md#roll)
+###### Returns
 
-### rotation
+`void`
 
-#### Get Signature
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`roll`](BedrockEntity.md#roll)
+
+#### rotation
+
+##### Get Signature
 
 > **get** **rotation**(): \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+###### Returns
 
-#### Set Signature
+\{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+
+###### x
+
+> **x**: `any`
+
+###### y
+
+> **y**: `any`
+
+###### z
+
+> **z**: `any`
+
+##### Set Signature
 
 > **set** **rotation**(`v3`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v3 (\{ `x`: `any`; `y`: `any`; `z`: `any`; \})
+###### v3
 
-**Returns**: `void`
+###### x
 
-**Inherited from**: [`rotation`](BedrockEntity.md#rotation)
+`any`
 
-### type
+###### y
 
-#### Get Signature
+`any`
+
+###### z
+
+`any`
+
+###### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`rotation`](BedrockEntity.md#rotation)
+
+#### type
+
+##### Get Signature
 
 > **get** **type**(): `string`
 
-**Returns**: `string`
+###### Returns
 
-**Inherited from**: [`type`](BedrockEntity.md#type)
+`string`
 
-### velocity
+##### Inherited from
 
-#### Get Signature
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`type`](BedrockEntity.md#type)
+
+#### velocity
+
+##### Get Signature
 
 > **get** **velocity**(): \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+###### Returns
 
-#### Set Signature
+\{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+
+###### x
+
+> **x**: `any`
+
+###### y
+
+> **y**: `any`
+
+###### z
+
+> **z**: `any`
+
+##### Set Signature
 
 > **set** **velocity**(`v3`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v3 (\{ `x`: `any`; `y`: `any`; `z`: `any`; \})
+###### v3
 
-**Returns**: `void`
+###### x
 
-**Inherited from**: [`velocity`](BedrockEntity.md#velocity)
+`any`
 
-### version
+###### y
 
-#### Get Signature
+`any`
+
+###### z
+
+`any`
+
+###### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`velocity`](BedrockEntity.md#velocity)
+
+#### version
+
+##### Get Signature
 
 > **get** **version**(): `string`
 
 provides the current version of `.registry` inside the class.
 
-**Returns**: `string`
+###### Returns
 
-**Inherited from**: [`version`](BedrockEntity.md#version)
+`string`
 
-### yaw
+##### Inherited from
 
-#### Get Signature
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`version`](BedrockEntity.md#version)
+
+#### yaw
+
+##### Get Signature
 
 > **get** **yaw**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-#### Set Signature
+`any`
+
+##### Set Signature
 
 > **set** **yaw**(`val`): `void`
 
-**Parameters**:
+###### Parameters
 
-- val (`any`)
+###### val
 
-**Returns**: `void`
+`any`
 
-**Inherited from**: [`yaw`](BedrockEntity.md#yaw)
+###### Returns
 
-## Methods
+`void`
 
-### create()
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`yaw`](BedrockEntity.md#yaw)
+
+### Methods
+
+#### create()
 
 > **create**(`username`, `uniqueId`, `runtimeId`): [`BedrockPlayer`](#bedrockplayer)
 
-**Parameters**:
+##### Parameters
 
-- username (`any`)
-- uniqueId (`any`)
-- runtimeId (`any`)
+###### username
 
-**Returns**: [`BedrockPlayer`](#bedrockplayer)
+`any`
 
-### despawn()
+###### uniqueId
+
+`any`
+
+###### runtimeId
+
+`any`
+
+##### Returns
+
+[`BedrockPlayer`](#bedrockplayer)
+
+##### Overrides
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`create`](BedrockEntity.md#create)
+
+#### despawn()
 
 > **despawn**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### getOrLoadPlugin()
+`void`
+
+##### Overrides
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`despawn`](BedrockEntity.md#despawn)
+
+#### getOrLoadPlugin()
 
 > **getOrLoadPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
 Returns the plugin if it is loaded, otherwise it loads it.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockEntity.getOrLoadPlugin`
+`T`
 
-### getPlugin()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`getOrLoadPlugin`](BedrockEntity.md#getorloadplugin)
+
+#### getPlugin()
 
 > **getPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockEntity.getPlugin`
+`T`
 
-### hasPlugin()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`getPlugin`](BedrockEntity.md#getplugin)
+
+#### hasPlugin()
 
 > **hasPlugin**(`plugin`, `name?`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name (`any`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockEntity.hasPlugin`
+###### name?
 
-### init()
+`any` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`hasPlugin`](BedrockEntity.md#hasplugin)
+
+#### init()
 
 > **init**(`version`): [`BedrockPlayer`](#bedrockplayer)
 
 Initializes the `BedrockRegistry` class in `.registry` for the specified game version.
 
-**Parameters**:
+##### Parameters
 
-- version (`string`): String of the game version.
+###### version
+
+`string`
+
+String of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockPlayer`](#bedrockplayer)
+##### Returns
 
-**Inherited from**: `BedrockEntity.init`
+[`BedrockPlayer`](#bedrockplayer)
 
-### leave()
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`init`](BedrockEntity.md#init)
+
+#### leave()
 
 > **leave**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### loadPlugin()
+`void`
+
+#### loadPlugin()
 
 > **loadPlugin**\<`T`\>(`plugin`, `name`, `safeLoad?`): `InstanceType`\<`T`\>
 
 Loads a single plugin into the BedrockPlugins instance.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name (`string`)
-- safeLoad? (`boolean`): If a plugin with that name has already been loaded, returns false and does not overwrite it.
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockEntity.loadPlugin`
+`T`
 
-### loadPlugins()
+###### name
+
+`string`
+
+###### safeLoad?
+
+`boolean` = `false`
+
+If a plugin with that name has already been loaded, returns false and does not overwrite it.
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`loadPlugin`](BedrockEntity.md#loadplugin)
+
+#### loadPlugins()
 
 > **loadPlugins**(`plugins`): `void`
 
 Loads multiple plugins into the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugins (`any`[] \| `Record`\<`string`, `any`\>): An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
+###### plugins
 
-**Returns**: `void`
+`any`[] \| `Record`\<`string`, `any`\>
 
-**Inherited from**: `BedrockEntity.loadPlugins`
+An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
 
-### unloadPlugin()
+##### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`loadPlugins`](BedrockEntity.md#loadplugins)
+
+#### unloadPlugin()
 
 > **unloadPlugin**(`plugin`, `name?`): `boolean`
 
 Unloads a plugin from the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name? (`string`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockEntity.unloadPlugin`
+###### name?
 
-### updateAbilities()
+`string` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`unloadPlugin`](BedrockEntity.md#unloadplugin)
+
+#### updateAbilities()
 
 > **updateAbilities**(`abilitiesInput`): `void`
 
-**Parameters**:
+##### Parameters
 
-- abilitiesInput (`any`)
+###### abilitiesInput
 
-**Returns**: `void`
+`any`
 
-### updatePosition()
+##### Returns
+
+`void`
+
+#### updatePosition()
 
 > **updatePosition**(`x`, `y`, `z`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-**Inherited from**: `BedrockEntity.updatePosition`
+###### y
 
-### updateRotation()
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`updatePosition`](BedrockEntity.md#updateposition)
+
+#### updateRotation()
 
 > **updateRotation**(`x`, `y`, `z`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-**Inherited from**: `BedrockEntity.updateRotation`
+###### y
 
-### updateStates()
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`updateRotation`](BedrockEntity.md#updaterotation)
+
+#### updateStates()
 
 > **updateStates**(`statesInput`): `void`
 
-**Parameters**:
+##### Parameters
 
-- statesInput (`any`)
+###### statesInput
 
-**Returns**: `void`
+`any`
 
-**Inherited from**: `BedrockEntity.updateStates`
+##### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockEntity`](BedrockEntity.md#bedrockentity).[`updateStates`](BedrockEntity.md#updatestates)

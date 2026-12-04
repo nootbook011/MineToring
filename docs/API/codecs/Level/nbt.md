@@ -4,49 +4,66 @@
 
 [minetoring](../../README.md) / codecs/Level/nbt
 
-# NBTCodecLevel
+## NBTCodecLevel
 
 LevelDB NBT Codec! Use to load/save in disk or load hashed RuntimeIds.
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new NBTCodecLevel**(): [`NBTCodecLevel`](#nbtcodeclevel)
 
-**Returns**: [`NBTCodecLevel`](#nbtcodeclevel)
+##### Returns
 
-## Methods
+[`NBTCodecLevel`](#nbtcodeclevel)
 
-### decode()
+### Methods
+
+#### decode()
 
 > `static` **decode**(`buffer`): `false` \| \{ `name`: `any`; `type`: `string`; `value`: `any`; \}
 
-**Parameters**:
+##### Parameters
 
-- buffer (`any`)
+###### buffer
 
-**Returns**: `false` \| \{ `name`: `any`; `type`: `string`; `value`: `any`; \}
+`any`
 
-### encode()
+##### Returns
+
+`false` \| \{ `name`: `any`; `type`: `string`; `value`: `any`; \}
+
+#### encode()
 
 > `static` **encode**(`object`): `Buffer`\<`ArrayBuffer`\>
 
-**Parameters**:
+##### Parameters
 
-- object (`any`)
+###### object
 
-**Returns**: `Buffer`\<`ArrayBuffer`\>
+`any`
+
+##### Returns
+
+`Buffer`\<`ArrayBuffer`\>
 
 ***
 
-# blocksRuntimeIdsHashGenerator()
+## blocksRuntimeIdsHashGenerator()
 
 > **blocksRuntimeIdsHashGenerator**(`name`, `states`): `number`
 
-**Parameters**:
+### Parameters
 
-- name (`any`)
-- states (`any`)
+#### name
 
-**Returns**: `number`
+`any`
+
+#### states
+
+`any`
+
+### Returns
+
+`number`

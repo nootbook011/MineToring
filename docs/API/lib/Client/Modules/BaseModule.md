@@ -4,9 +4,9 @@
 
 [minetoring](../../../README.md) / lib/Client/Modules/BaseModule
 
-# BaseModule
+## BaseModule
 
-## Extended by
+### Extended by
 
 - [`ActionsModule`](ActionsModule.md#actionsmodule)
 - [`ChatModule`](ChatModule.md#chatmodule)
@@ -18,25 +18,29 @@
 - [`PhysicsModule`](PhysicsModule/PhysicsModule.md#physicsmodule)
 - [`SkinManager`](SkinManager/SkinManager.md#skinmanager)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BaseModule**(`bot`): [`BaseModule`](#basemodule)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`BaseModule`](#basemodule)
+`any`
 
-## Properties
+##### Returns
 
-### bot
+[`BaseModule`](#basemodule)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../BedrockBot.md#bedrockbot)
 
-### name
+#### name
 
 > `static` **name**: `string` = `"BaseModule"`
 
@@ -44,6 +48,6 @@ Name of the plugin, it will be used as the name for access the plugin class in `
 
 ***
 
-# BasePlugin
+## BasePlugin
 
 Renames and re-exports [BaseModule](#basemodule)

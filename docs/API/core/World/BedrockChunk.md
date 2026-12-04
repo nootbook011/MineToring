@@ -4,493 +4,832 @@
 
 [minetoring](../../README.md) / core/World/BedrockChunk
 
-# BedrockChunk
+## BedrockChunk
 
-## Extends
+### Extends
 
 - [`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockChunk**(`registryOrVersion`): [`BedrockChunk`](#bedrockchunk)
 
 Accepts a `BedrockRegistry` class or a string containing the game version for which the registry class is being created.
 
-**Parameters**:
+##### Parameters
 
-- registryOrVersion (`string` \| [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry)): A ready-made register or string of the game version.
+###### registryOrVersion
+
+`string` \| [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry)
+
+A ready-made register or string of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockChunk`](#bedrockchunk)
+##### Returns
 
-**Inherited from**: [`BedrockDependencies`](BedrockRegistry.md#constructorbedrockdependencies)
+[`BedrockChunk`](#bedrockchunk)
 
-## Properties
+##### Inherited from
 
-### biomes
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`constructor`](BedrockRegistry.md#constructor)
+
+### Properties
+
+#### biomes
 
 > **biomes**: \{ \} = `{}`
 
-### dimension
+#### dimension
 
 > **dimension**: `number` = `0`
 
-### plugins
+#### plugins
 
 > **plugins**: \{ \} = `{}`
 
-**Inherited from**: [`plugins`](BedrockRegistry.md#plugins)
+##### Inherited from
 
-### registry
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`plugins`](BedrockRegistry.md#plugins)
+
+#### registry
 
 > **registry**: [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry) & `IndexedData`
 
 Register with game data from `minecraft-data`
 
-**Inherited from**: [`registry`](BedrockRegistry.md#registry)
+##### Inherited from
 
-### subChunks
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`registry`](BedrockRegistry.md#registry)
+
+#### subChunks
 
 > **subChunks**: \{ \} = `{}`
 
-## Accessors
+### Accessors
 
-### from
+#### from
 
-#### Get Signature
+##### Get Signature
 
 > **get** **from**(): \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+###### Returns
 
-### hasBiomes
+\{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-#### Get Signature
+###### x
+
+> **x**: `any`
+
+###### y
+
+> **y**: `any`
+
+###### z
+
+> **z**: `any`
+
+#### hasBiomes
+
+##### Get Signature
 
 > **get** **hasBiomes**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-### hasSubChunks
+`boolean`
 
-#### Get Signature
+#### hasSubChunks
+
+##### Get Signature
 
 > **get** **hasSubChunks**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-### position
+`boolean`
 
-#### Get Signature
+#### position
+
+##### Get Signature
 
 > **get** **position**(): \{ `x`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `z`: `any`; \}
+###### Returns
 
-#### Set Signature
+\{ `x`: `any`; `z`: `any`; \}
+
+###### x
+
+> **x**: `any`
+
+###### z
+
+> **z**: `any`
+
+##### Set Signature
 
 > **set** **position**(`v2`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v2 (\{ `x`: `any`; `z`: `any`; \})
+###### v2
 
-**Returns**: `void`
+###### x
 
-### to
+`any`
 
-#### Get Signature
+###### z
+
+`any`
+
+###### Returns
+
+`void`
+
+#### to
+
+##### Get Signature
 
 > **get** **to**(): \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+###### Returns
 
-### version
+\{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-#### Get Signature
+###### x
+
+> **x**: `any`
+
+###### y
+
+> **y**: `any`
+
+###### z
+
+> **z**: `any`
+
+#### version
+
+##### Get Signature
 
 > **get** **version**(): `string`
 
 provides the current version of `.registry` inside the class.
 
-**Returns**: `string`
+###### Returns
 
-**Inherited from**: [`version`](BedrockRegistry.md#version)
+`string`
 
-## Methods
+##### Inherited from
 
-### create()
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`version`](BedrockRegistry.md#version)
+
+### Methods
+
+#### create()
 
 > **create**(`x`, `z`, `dimension`): [`BedrockChunk`](#bedrockchunk)
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- z (`any`)
-- dimension (`any`)
+###### x
 
-**Returns**: [`BedrockChunk`](#bedrockchunk)
+`any`
 
-### createBiomeSection()
+###### z
+
+`any`
+
+###### dimension
+
+`any`
+
+##### Returns
+
+[`BedrockChunk`](#bedrockchunk)
+
+#### createBiomeSection()
 
 > **createBiomeSection**(`y`): [`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
 
-**Parameters**:
+##### Parameters
 
-- y (`number`)
+###### y
 
-**Returns**: [`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
+`number`
 
-### createSubChunk()
+##### Returns
+
+[`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
+
+#### createSubChunk()
 
 > **createSubChunk**(`y`): [`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
 
 Create and return empty subchunk.
 
-**Parameters**:
+##### Parameters
 
-- y (`number`): Y coordinate of subchunk
+###### y
 
-**Returns**: [`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
+`number`
 
-### deleteBlockEntity()
+Y coordinate of subchunk
+
+##### Returns
+
+[`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
+
+#### deleteBlockEntity()
 
 > **deleteBlockEntity**(`x`, `y`, `z`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `boolean`
+`any`
 
-### findBlocks()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`boolean`
+
+#### findBlocks()
 
 > **findBlocks**(`targetsIds`): \{ `iterator`: `Generator`\<\{ `x`: `any`; `y`: `any`; `z`: `any`; \}, `void`, `unknown`\>; `length`: `number`; \}
 
 Efficient method for searching data inside the chunk.
 
-**Parameters**:
+##### Parameters
 
-- targetsIds (`Set`\<`number`\>)
+###### targetsIds
 
-**Returns**: \{ `iterator`: `Generator`\<\{ `x`: `any`; `y`: `any`; `z`: `any`; \}, `void`, `unknown`\>; `length`: `number`; \}
+`Set`\<`number`\>
 
-### getBiome()
+##### Returns
+
+\{ `iterator`: `Generator`\<\{ `x`: `any`; `y`: `any`; `z`: `any`; \}, `void`, `unknown`\>; `length`: `number`; \}
+
+###### iterator
+
+> **iterator**: `Generator`\<\{ `x`: `any`; `y`: `any`; `z`: `any`; \}, `void`, `unknown`\>
+
+###### length
+
+> **length**: `number` = `result.size`
+
+#### getBiome()
 
 > **getBiome**(`x`, `y`, `z`): `Biome`
 
 Returns the Biome Data from Minecraft-Data lib at the chunk local coordinates
 
-**Parameters**:
+##### Parameters
 
-- x (`number`)
-- y (`number`)
-- z (`number`)
+###### x
 
-**Returns**: `Biome`
+`number`
 
-### getBiomeId()
+###### y
+
+`number`
+
+###### z
+
+`number`
+
+##### Returns
+
+`Biome`
+
+#### getBiomeId()
 
 > **getBiomeId**(`x`, `y`, `z`): `any`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `any`
+`any`
 
-### getBiomeSection()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`any`
+
+#### getBiomeSection()
 
 > **getBiomeSection**(`y`, `lazy?`): [`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
 
-**Parameters**:
+##### Parameters
 
-- y (`number`)
-- lazy (`boolean`)
+###### y
 
-**Returns**: [`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
+`number`
 
-### getBlock()
+###### lazy?
+
+`boolean` = `false`
+
+##### Returns
+
+[`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
+
+#### getBlock()
 
 > **getBlock**(`x`, `y`, `z`): [`BedrockBlock`](BedrockBlock.md#bedrockblock)
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: [`BedrockBlock`](BedrockBlock.md#bedrockblock)
+`any`
 
-### getBlockEntity()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+[`BedrockBlock`](BedrockBlock.md#bedrockblock)
+
+#### getBlockEntity()
 
 > **getBlockEntity**(`x`, `y`, `z`): `any`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `any`
+`any`
 
-### getBlockId()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`any`
+
+#### getBlockId()
 
 > **getBlockId**(`x`, `y`, `z`, `l`): `any`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
-- l (`any`)
+###### x
 
-**Returns**: `any`
+`any`
 
-### getOrCreateBiomeSection()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### l
+
+`any`
+
+##### Returns
+
+`any`
+
+#### getOrCreateBiomeSection()
 
 > **getOrCreateBiomeSection**(`y`): [`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
 
-**Parameters**:
+##### Parameters
 
-- y (`number`)
+###### y
 
-**Returns**: [`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
+`number`
 
-### getOrCreateSubChunk()
+##### Returns
+
+[`PalettedStorage`](../Storage/Binary/PalettedStorage.md#palettedstorage)
+
+#### getOrCreateSubChunk()
 
 > **getOrCreateSubChunk**(`y`): [`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
 
 Returns a subchunk class in the Y column. If it is missing and located within Y coordinate of dimension, it creates a new empty subchunk and returns it.
 
-**Parameters**:
+##### Parameters
 
-- y (`number`): Y coordinate of subchunk
+###### y
 
-**Returns**: [`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
+`number`
 
-### getOrLoadPlugin()
+Y coordinate of subchunk
+
+##### Returns
+
+[`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
+
+#### getOrLoadPlugin()
 
 > **getOrLoadPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
 Returns the plugin if it is loaded, otherwise it loads it.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.getOrLoadPlugin`
+`T`
 
-### getPlugin()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`getOrLoadPlugin`](BedrockRegistry.md#getorloadplugin)
+
+#### getPlugin()
 
 > **getPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.getPlugin`
+`T`
 
-### getSubChunk()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`getPlugin`](BedrockRegistry.md#getplugin)
+
+#### getSubChunk()
 
 > **getSubChunk**(`y`): [`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
 
 Returns a SubChunk class in the Y column.
 
-**Parameters**:
+##### Parameters
 
-- y (`number`): Y coordinate of SubChunk.
+###### y
 
-**Returns**: [`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
+`number`
 
-### hasBlockEntity()
+Y coordinate of SubChunk.
+
+##### Returns
+
+[`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
+
+#### hasBlockEntity()
 
 > **hasBlockEntity**(`x`, `y`, `z`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `boolean`
+`any`
 
-### hasPlugin()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`boolean`
+
+#### hasPlugin()
 
 > **hasPlugin**(`plugin`, `name?`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name (`any`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockDependencies.hasPlugin`
+###### name?
 
-### init()
+`any` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`hasPlugin`](BedrockRegistry.md#hasplugin)
+
+#### init()
 
 > **init**(`version`): [`BedrockChunk`](#bedrockchunk)
 
 Initializes the `BedrockRegistry` class in `.registry` for the specified game version.
 
-**Parameters**:
+##### Parameters
 
-- version (`string`): String of the game version.
+###### version
+
+`string`
+
+String of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockChunk`](#bedrockchunk)
+##### Returns
 
-**Inherited from**: `BedrockDependencies.init`
+[`BedrockChunk`](#bedrockchunk)
 
-### loadPlugin()
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`init`](BedrockRegistry.md#init)
+
+#### loadPlugin()
 
 > **loadPlugin**\<`T`\>(`plugin`, `name`, `safeLoad?`): `InstanceType`\<`T`\>
 
 Loads a single plugin into the BedrockPlugins instance.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name (`string`)
-- safeLoad? (`boolean`): If a plugin with that name has already been loaded, returns false and does not overwrite it.
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.loadPlugin`
+`T`
 
-### loadPlugins()
+###### name
+
+`string`
+
+###### safeLoad?
+
+`boolean` = `false`
+
+If a plugin with that name has already been loaded, returns false and does not overwrite it.
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`loadPlugin`](BedrockRegistry.md#loadplugin)
+
+#### loadPlugins()
 
 > **loadPlugins**(`plugins`): `void`
 
 Loads multiple plugins into the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugins (`any`[] \| `Record`\<`string`, `any`\>): An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
+###### plugins
 
-**Returns**: `void`
+`any`[] \| `Record`\<`string`, `any`\>
 
-**Inherited from**: `BedrockDependencies.loadPlugins`
+An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
 
-### setBiomeId()
+##### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`loadPlugins`](BedrockRegistry.md#loadplugins)
+
+#### setBiomeId()
 
 > **setBiomeId**(`x`, `y`, `z`, `id`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
-- id (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-### setBiomeSection()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### id
+
+`any`
+
+##### Returns
+
+`void`
+
+#### setBiomeSection()
 
 > **setBiomeSection**(`y`, `biomeSection`): `void`
 
-**Parameters**:
+##### Parameters
 
-- y (`number`)
-- biomeSection (`any`)
+###### y
 
-**Returns**: `void`
+`number`
 
-### setBlock()
+###### biomeSection
+
+`any`
+
+##### Returns
+
+`void`
+
+#### setBlock()
 
 > **setBlock**(`x`, `y`, `z`, `block`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
-- block (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-### setBlockEntity()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### block
+
+`any`
+
+##### Returns
+
+`void`
+
+#### setBlockEntity()
 
 > **setBlockEntity**(`x`, `y`, `z`, `rawNBT`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
-- rawNBT (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-### setBlockId()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### rawNBT
+
+`any`
+
+##### Returns
+
+`void`
+
+#### setBlockId()
 
 > **setBlockId**(`x`, `y`, `z`, `l`, `id`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
-- l (`any`)
-- id (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-### setSubChunk()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### l
+
+`any`
+
+###### id
+
+`any`
+
+##### Returns
+
+`void`
+
+#### setSubChunk()
 
 > **setSubChunk**(`y`, `subChunk`): `void`
 
 Set SubChunk class to Y column.
 
-**Parameters**:
+##### Parameters
 
-- y (`number`): Y coordinate of SubChunk.
-- subChunk ([`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk))
+###### y
 
-**Returns**: `void`
+`number`
 
-### unloadPlugin()
+Y coordinate of SubChunk.
+
+###### subChunk
+
+[`BedrockSubChunk`](BedrockSubChunk.md#bedrocksubchunk)
+
+##### Returns
+
+`void`
+
+#### unloadPlugin()
 
 > **unloadPlugin**(`plugin`, `name?`): `boolean`
 
 Unloads a plugin from the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name? (`string`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockDependencies.unloadPlugin`
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`unloadPlugin`](BedrockRegistry.md#unloadplugin)

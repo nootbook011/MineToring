@@ -4,15 +4,22 @@
 
 [minetoring](../../../../../README.md) / lib/Client/Modules/ClientPacketSession/Protocol/builders
 
-# loadPacketBuilders()
+## loadPacketBuilders()
 
 > **loadPacketBuilders**(`protocol`, `bot`): `void`
 
 Loads Bedrock-Protocol packets builders for simplified sending of the same type of packets.
 
-**Parameters**:
+### Parameters
 
-- protocol ([`BedrockProtocolIO`](../../../../BedrockProtocolIO.md#bedrockprotocolio))
-- bot ([`BedrockBot`](../../../BedrockBot.md#bedrockbot))
+#### protocol
 
-**Returns**: `void`
+[`BedrockProtocolIO`](../../../../BedrockProtocolIO.md#bedrockprotocolio)
+
+#### bot
+
+[`BedrockBot`](../../../BedrockBot.md#bedrockbot)
+
+### Returns
+
+`void`

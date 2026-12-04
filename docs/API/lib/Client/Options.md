@@ -4,21 +4,21 @@
 
 [minetoring](../../README.md) / lib/Client/Options
 
-# default
+## default
 
 > **default**: \{ `botDir`: `string`; `chatHistorySize`: `number`; `clientConnectTimeout`: `number`; `fastLoading`: `boolean`; `host`: `string`; `ignoreProtocolErrors`: `boolean`; `loadingTimeout`: `number`; `logging`: \{ `level`: `number`; `logToFile`: `boolean`; \}; `offline`: `boolean`; `physics`: `boolean`; `pingBeforeConnect`: `boolean`; `port`: `number`; `session`: \{ `pfid`: `string`; `ssignid`: `string`; `uuid`: `string`; `xuid`: `string`; \}; `settings`: \{ `cache`: `boolean`; `viewDistance`: `number`; \}; `skin`: \{ `armSize`: `"wide"` \| `"slim"`; `capePath`: `string`; `officialSkinName`: `string`; `skinPath`: `string`; \}; `username`: `string`; `version`: `string`; \}
 
 Object with basic bot options that contains all known options fields for the bot and built-in plugins.
 
-## Type Declaration
+### Type Declaration
 
-**botDir**:
+#### botDir
 
 > **botDir**: `string` = `''`
 
 all packets, all logs and other bot cache saved here
 
-**chatHistorySize**:
+#### chatHistorySize
 
 > **chatHistorySize**: `number` = `50`
 
@@ -27,104 +27,104 @@ Plugin: `ChatModule`
 - When overflowing, the oldest message is deleted from the array.
 - If 0, caching will be disabled.
 
-**clientConnectTimeout**:
+#### clientConnectTimeout
 
 > **clientConnectTimeout**: `number` = `9000`
 
 time in ms, how long will the bot wait for a response from the server to connect
 
-**fastLoading**:
+#### fastLoading
 
 > **fastLoading**: `boolean` = `false`
 
 delay between requesting data from server is reduced, which speeds up loading, but can cause problems if the server uses anti-bots plugins or proxy.
 
-**host**:
+#### host
 
 > **host**: `string` = `"127.0.0.1"`
 
-**ignoreProtocolErrors**:
+#### ignoreProtocolErrors
 
 > **ignoreProtocolErrors**: `boolean` = `true`
 
 Ignore all bedrock-protocol lib errors.
 
-**loadingTimeout**:
+#### loadingTimeout
 
 > **loadingTimeout**: `number` = `180000`
 
 time in ms after how long from the start of loading phase, the bot will exit automatically if the loading is still not completed.
 
-**logging**:
+#### logging
 
 > **logging**: \{ `level`: `number`; `logToFile`: `boolean`; \}
 
-**logging.level**:
+##### logging.level
 
 > **level**: `number` = `1`
 
 0 - full logging, 1 - info, 2 - warns, 3 - errors, 4 - disabled
 
-**logging.logToFile**:
+##### logging.logToFile
 
 > **logToFile**: `boolean` = `false`
 
 if true, logging to bot Directory
 
-**offline**:
+#### offline
 
 > **offline**: `boolean` = `true`
 
-**physics**:
+#### physics
 
 > **physics**: `boolean` = `false`
 
 Plugin: `PhysicsModule` 
 - If true, the bot will emulate the physics of Minecraft bedrock.
 
-**pingBeforeConnect**:
+#### pingBeforeConnect
 
 > **pingBeforeConnect**: `boolean` = `true`
 
 Pings the server before connecting, if you or the server have problems with network, it is recommended to switch to false.
 
-**port**:
+#### port
 
 > **port**: `number` = `19132`
 
-**session**:
+#### session
 
 > **session**: \{ `pfid`: `string`; `ssignid`: `string`; `uuid`: `string`; `xuid`: `string`; \}
 
-**session.pfid**:
+##### session.pfid
 
 > **pfid**: `string` = `""`
 
-**session.ssignid**:
+##### session.ssignid
 
 > **ssignid**: `string` = `""`
 
-**session.uuid**:
+##### session.uuid
 
 > **uuid**: `string` = `""`
 
-**session.xuid**:
+##### session.xuid
 
 > **xuid**: `string` = `""`
 
-**settings**:
+#### settings
 
 > **settings**: \{ `cache`: `boolean`; `viewDistance`: `number`; \}
 
-**settings.cache**:
+##### settings.cache
 
 > **cache**: `boolean` = `true`
 
-**settings.viewDistance**:
+##### settings.viewDistance
 
 > **viewDistance**: `number` = `5`
 
-**skin**:
+#### skin
 
 > **skin**: \{ `armSize`: `"wide"` \| `"slim"`; `capePath`: `string`; `officialSkinName`: `string`; `skinPath`: `string`; \}
 
@@ -132,31 +132,31 @@ Plugin: `SkinManager`
 - Allows you to customize the skin from the settings.
 - if one of the skin files is large, it is recommended to use `async bot.skin.loadSkin` method to avoid problems with asynchronous loading.
 
-**skin.armSize**:
+##### skin.armSize
 
 > **armSize**: `"wide"` \| `"slim"` = `'wide'`
 
-**skin.capePath**:
+##### skin.capePath
 
 > **capePath**: `string` = `''`
 
-**skin.officialSkinName**:
+##### skin.officialSkinName
 
 > **officialSkinName**: `string` = `''`
 
 the name of one of the official Minecraft characters to load his skin (for example, Alex, Steve, etc.)
 
-**skin.skinPath**:
+##### skin.skinPath
 
 > **skinPath**: `string` = `''`
 
-**username**:
+#### username
 
 > **username**: `string` = `"player"`
 
 bots username on the server
 
-**version**:
+#### version
 
 > **version**: `string` = `""`
 

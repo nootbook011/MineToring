@@ -4,52 +4,66 @@
 
 [minetoring](../README.md) / extra/Thread
 
-# Thread
+## Thread
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new Thread**(): [`Thread`](#thread)
 
-**Returns**: [`Thread`](#thread)
+##### Returns
 
-## Accessors
+[`Thread`](#thread)
 
-### length
+### Accessors
 
-#### Get Signature
+#### length
+
+##### Get Signature
 
 > **get** **length**(): `number`
 
-**Returns**: `number`
+###### Returns
 
-## Methods
+`number`
 
-### \[iterator\]()
+### Methods
+
+#### \[iterator\]()
 
 > **\[iterator\]**(): `Generator`\<`any`, `void`, `unknown`\>
 
-**Returns**: `Generator`\<`any`, `void`, `unknown`\>
+##### Returns
 
-### clear()
+`Generator`\<`any`, `void`, `unknown`\>
+
+#### clear()
 
 > **clear**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### next()
+`void`
+
+#### next()
 
 > **next**(): `any`
 
-**Returns**: `any`
+##### Returns
 
-### push()
+`any`
+
+#### push()
 
 > **push**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
+
+##### Returns
+
+`void`

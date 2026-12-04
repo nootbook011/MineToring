@@ -4,84 +4,84 @@
 
 [minetoring](README.md) / index
 
-# BaseBot
+## BaseBot
 
 Renames and re-exports [BaseBedrockBot](lib/Client/BaseBedrockBot.md#basebedrockbot)
 
 ***
 
-# BasePlugin
+## BasePlugin
 
 Renames and re-exports [BaseModule](lib/Client/Modules/BaseModule.md#basemodule)
 
 ***
 
-# BedrockRegistry
+## BedrockRegistry
 
 Re-exports [BedrockRegistry](core/World/BedrockRegistry.md#bedrockregistry)
 
 ***
 
-# Block
+## Block
 
 Renames and re-exports [BedrockBlock](core/World/BedrockBlock.md#bedrockblock)
 
 ***
 
-# Bot
+## Bot
 
 Renames and re-exports [BedrockBot](lib/Client/BedrockBot.md#bedrockbot)
 
 ***
 
-# Chunk
+## Chunk
 
 Renames and re-exports [BedrockChunk](core/World/BedrockChunk.md#bedrockchunk)
 
 ***
 
-# Dimension
+## Dimension
 
 Renames and re-exports [BedrockDimension](core/World/BedrockDimension.md#bedrockdimension)
 
 ***
 
-# Entity
+## Entity
 
 Renames and re-exports [BedrockEntity](core/World/Entities/BedrockEntity.md#bedrockentity)
 
 ***
 
-# ItemEntity
+## ItemEntity
 
 Renames and re-exports [BedrockItemEntity](core/World/Entities/BedrockItemEntity.md#bedrockitementity)
 
 ***
 
-# ItemStack
+## ItemStack
 
 Renames and re-exports [BedrockItemStack](core/World/BedrockItemStack.md#bedrockitemstack)
 
 ***
 
-# Player
+## Player
 
 Renames and re-exports [BedrockPlayer](core/World/Entities/BedrockPlayer.md#bedrockplayer)
 
 ***
 
-# sleep
+## sleep
 
 Re-exports [sleep](extra/extraFunctions.md#sleep)
 
 ***
 
-# SubChunk
+## SubChunk
 
 Renames and re-exports [BedrockSubChunk](core/World/BedrockSubChunk.md#bedrocksubchunk)
 
 ***
 
-# World
+## World
 
 Renames and re-exports [BedrockWorld](core/World/BedrockWorld.md#bedrockworld)

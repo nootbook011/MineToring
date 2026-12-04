@@ -2,7 +2,7 @@
 
 ***
 
-# Modules
+## Modules
 
 - [codecs/Level/nbt](codecs/Level/nbt.md)
 - [codecs/Network/chunk](codecs/Network/chunk.md)

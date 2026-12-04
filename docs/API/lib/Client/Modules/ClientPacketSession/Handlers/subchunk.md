@@ -4,66 +4,84 @@
 
 [minetoring](../../../../../README.md) / lib/Client/Modules/ClientPacketSession/Handlers/subchunk
 
-# SubChunkHandler
+## SubChunkHandler
 
-## Extends
+### Extends
 
 - [`BaseModule`](../../BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new SubChunkHandler**(`bot`): [`SubChunkHandler`](#subchunkhandler)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`SubChunkHandler`](#subchunkhandler)
+`any`
 
-**Inherited from**: [`BaseModule`](../../BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`SubChunkHandler`](#subchunkhandler)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](../../BaseModule.md#basemodule).[`constructor`](../../BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../../../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](../../BaseModule.md#bot)
+##### Inherited from
 
-### loadQueue
+[`BaseModule`](../../BaseModule.md#basemodule).[`bot`](../../BaseModule.md#bot)
+
+#### loadQueue
 
 > **loadQueue**: [`Thread`](../../../../../extra/Thread.md#thread)
 
-### name
+#### name
 
 > `static` **name**: `string` = `"BaseModule"`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-**Inherited from**: [`name`](../../BaseModule.md#name)
+##### Inherited from
 
-## Methods
+[`BaseModule`](../../BaseModule.md#basemodule).[`name`](../../BaseModule.md#name)
 
-### injector()
+### Methods
+
+#### injector()
 
 > **injector**(`bot`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: `void`
+`any`
 
-### startCollectChunks()
+##### Returns
+
+`void`
+
+#### startCollectChunks()
 
 > **startCollectChunks**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### startRequestSubChunks()
+`void`
+
+#### startRequestSubChunks()
 
 > **startRequestSubChunks**(): `void`
 
-**Returns**: `void`
+##### Returns
+
+`void`

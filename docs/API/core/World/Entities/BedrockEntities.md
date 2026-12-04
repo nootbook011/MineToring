@@ -4,170 +4,226 @@
 
 [minetoring](../../../README.md) / core/World/Entities/BedrockEntities
 
-# BedrockEntities
+## BedrockEntities
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockEntities**(): [`BedrockEntities`](#bedrockentities)
 
-**Returns**: [`BedrockEntities`](#bedrockentities)
+##### Returns
 
-## Properties
+[`BedrockEntities`](#bedrockentities)
 
-### players
+### Properties
+
+#### players
 
 > **players**: `Map`\<`string`, [`BedrockPlayer`](BedrockPlayer.md#bedrockplayer)\>
 
-## Accessors
+### Accessors
 
-### size
+#### size
 
-#### Get Signature
+##### Get Signature
 
 > **get** **size**(): `number`
 
-**Returns**: `number`
+###### Returns
 
-## Methods
+`number`
 
-### add()
+### Methods
+
+#### add()
 
 > **add**(`entity`): `void`
 
 Adds an entity class to the map based on its `runtimeId`, `uniqueID`, and `username` if it is a player.
 
-**Parameters**:
+##### Parameters
 
-- entity ([`EntitiesType`](../BedrockWorld.md#entitiestype))
+###### entity
 
-**Returns**: `void`
+[`EntitiesType`](../BedrockWorld.md#entitiestype)
 
-**Throws**: TypeError - If `entity` parameter does not inherit `BedrockEntity`.
+##### Returns
 
-### clear()
+`void`
+
+##### Throws
+
+TypeError - If `entity` parameter does not inherit `BedrockEntity`.
+
+#### clear()
 
 > **clear**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### delete()
+`void`
+
+#### delete()
 
 > **delete**(`entity`): `boolean`
 
 Removes an entity class from the map based on its `runtimeId`, `uniqueID`, and `username` if it is a player.
 
-**Parameters**:
+##### Parameters
 
-- entity ([`EntitiesType`](../BedrockWorld.md#entitiestype))
+###### entity
 
-**Returns**: `boolean`
+[`EntitiesType`](../BedrockWorld.md#entitiestype)
 
-**Throws**: TypeError - If `entity` parameter does not inherit `BedrockEntity`.
+##### Returns
 
-### entires()
+`boolean`
+
+##### Throws
+
+TypeError - If `entity` parameter does not inherit `BedrockEntity`.
+
+#### entires()
 
 > **entires**(): `MapIterator`\<\[`string`, [`EntitiesType`](../BedrockWorld.md#entitiestype)\]\>
 
-**Returns**: `MapIterator`\<\[`string`, [`EntitiesType`](../BedrockWorld.md#entitiestype)\]\>
+##### Returns
 
-### forEach()
+`MapIterator`\<\[`string`, [`EntitiesType`](../BedrockWorld.md#entitiestype)\]\>
+
+#### forEach()
 
 > **forEach**(`callBack`): `void`
 
-**Parameters**:
+##### Parameters
 
-- callBack (`any`)
+###### callBack
 
-**Returns**: `void`
+`any`
 
-### getByRuntimeId()
+##### Returns
+
+`void`
+
+#### getByRuntimeId()
 
 > **getByRuntimeId**(`runtimeId`): [`EntitiesType`](../BedrockWorld.md#entitiestype)
 
-**Parameters**:
+##### Parameters
 
-- runtimeId (`any`)
+###### runtimeId
 
-**Returns**: [`EntitiesType`](../BedrockWorld.md#entitiestype)
+`any`
 
-### getByUniqueId()
+##### Returns
+
+[`EntitiesType`](../BedrockWorld.md#entitiestype)
+
+#### getByUniqueId()
 
 > **getByUniqueId**(`uniqueId`): [`EntitiesType`](../BedrockWorld.md#entitiestype)
 
-**Parameters**:
+##### Parameters
 
-- uniqueId (`any`)
+###### uniqueId
 
-**Returns**: [`EntitiesType`](../BedrockWorld.md#entitiestype)
+`any`
 
-### getByUsername()
+##### Returns
+
+[`EntitiesType`](../BedrockWorld.md#entitiestype)
+
+#### getByUsername()
 
 > **getByUsername**(`username`): [`BedrockPlayer`](BedrockPlayer.md#bedrockplayer)
 
-**Parameters**:
+##### Parameters
 
-- username (`any`)
+###### username
 
-**Returns**: [`BedrockPlayer`](BedrockPlayer.md#bedrockplayer)
+`any`
 
-### hasByRuntimeId()
+##### Returns
+
+[`BedrockPlayer`](BedrockPlayer.md#bedrockplayer)
+
+#### hasByRuntimeId()
 
 > **hasByRuntimeId**(`runtimeId`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- runtimeId (`any`)
+###### runtimeId
 
-**Returns**: `boolean`
+`any`
 
-### hasByUniqueId()
+##### Returns
+
+`boolean`
+
+#### hasByUniqueId()
 
 > **hasByUniqueId**(`uniqueId`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- uniqueId (`any`)
+###### uniqueId
 
-**Returns**: `boolean`
+`any`
 
-### hasByUsername()
+##### Returns
+
+`boolean`
+
+#### hasByUsername()
 
 > **hasByUsername**(`username`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- username (`any`)
+###### username
 
-**Returns**: `boolean`
+`any`
 
-### runtimeIds()
+##### Returns
+
+`boolean`
+
+#### runtimeIds()
 
 > **runtimeIds**(): `MapIterator`\<`string`\>
 
-**Returns**: `MapIterator`\<`string`\>
+##### Returns
 
-### uniqueIds()
+`MapIterator`\<`string`\>
+
+#### uniqueIds()
 
 > **uniqueIds**(): `MapIterator`\<`string`\>
 
-**Returns**: `MapIterator`\<`string`\>
+##### Returns
 
-### usernames()
+`MapIterator`\<`string`\>
+
+#### usernames()
 
 > **usernames**(): `MapIterator`\<`string`\>
 
-**Returns**: `MapIterator`\<`string`\>
+##### Returns
 
-### values()
+`MapIterator`\<`string`\>
+
+#### values()
 
 > **values**(): `MapIterator`\<[`EntitiesType`](../BedrockWorld.md#entitiestype)\>
 
-**Returns**: `MapIterator`\<[`EntitiesType`](../BedrockWorld.md#entitiestype)\>
+##### Returns
+
+`MapIterator`\<[`EntitiesType`](../BedrockWorld.md#entitiestype)\>
 
 ***
 
-# EntitiesType
+## EntitiesType
 
 Re-exports [EntitiesType](../BedrockWorld.md#entitiestype)

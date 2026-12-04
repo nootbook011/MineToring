@@ -4,118 +4,140 @@
 
 [minetoring](../../../../README.md) / lib/Client/Modules/PhysicsModule/PhysicsModule
 
-# MovementController
+## MovementController
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new MovementController**(): [`MovementController`](#movementcontroller)
 
-**Returns**: [`MovementController`](#movementcontroller)
+##### Returns
 
-## Properties
+[`MovementController`](#movementcontroller)
 
-### back
+### Properties
+
+#### back
 
 > **back**: `boolean` = `false`
 
-### forward
+#### forward
 
 > **forward**: `boolean` = `false`
 
-### jump
+#### jump
 
 > **jump**: `boolean` = `false`
 
-### left
+#### left
 
 > **left**: `boolean` = `false`
 
-### right
+#### right
 
 > **right**: `boolean` = `false`
 
-### sneak
+#### sneak
 
 > **sneak**: `boolean` = `false`
 
-### sprint
+#### sprint
 
 > **sprint**: `boolean` = `false`
 
 ***
 
-# PhysicsModule
+## PhysicsModule
 
-## Extends
+### Extends
 
 - [`BaseModule`](../BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new PhysicsModule**(`bot`): [`PhysicsModule`](#physicsmodule)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`PhysicsModule`](#physicsmodule)
+`any`
 
-**Inherited from**: [`BaseModule`](../BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`PhysicsModule`](#physicsmodule)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](../BaseModule.md#basemodule).[`constructor`](../BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](../SkinManager/SkinManager.md#bot)
+##### Inherited from
 
-### inputFlagsController
+[`SkinManager`](../SkinManager/SkinManager.md#skinmanager).[`bot`](../SkinManager/SkinManager.md#bot)
+
+#### inputFlagsController
 
 > **inputFlagsController**: [`InputFlagsController`](Physics/InputFlags.md#inputflagscontroller)
 
-### moveController
+#### moveController
 
 > **moveController**: [`MovementController`](#movementcontroller)
 
-### physics
+#### physics
 
 > **physics**: [`BedrockPhysicsEngine`](Physics/PhysicsEngine.md#bedrockphysicsengine)
 
-### ticks
+#### ticks
 
 > **ticks**: `bigint` = `0n`
 
-### name
+#### name
 
 > `static` **name**: `string` = `'physics'`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-## Methods
+##### Overrides
 
-### injector()
+[`BaseModule`](../BaseModule.md#basemodule).[`name`](../BaseModule.md#name)
+
+### Methods
+
+#### injector()
 
 > **injector**(`bot`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: `void`
+`any`
 
-### isPlayerLoaded()
+##### Returns
+
+`void`
+
+#### isPlayerLoaded()
 
 > **isPlayerLoaded**(): `boolean`
 
-**Returns**: `boolean`
+##### Returns
 
-### startPhysics()
+`boolean`
+
+#### startPhysics()
 
 > **startPhysics**(): `void`
 
-**Returns**: `void`
+##### Returns
+
+`void`

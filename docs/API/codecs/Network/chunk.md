@@ -4,69 +4,92 @@
 
 [minetoring](../../README.md) / codecs/Network/chunk
 
-# ChunkBiomesCodec
+## ChunkBiomesCodec
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ChunkBiomesCodec**(): [`ChunkBiomesCodec`](#chunkbiomescodec)
 
-**Returns**: [`ChunkBiomesCodec`](#chunkbiomescodec)
+##### Returns
 
-## Methods
+[`ChunkBiomesCodec`](#chunkbiomescodec)
 
-### decode()
+### Methods
+
+#### decode()
 
 > `static` **decode**(`payload`, `BChunk`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- payload (`any`)
-- BChunk (`any`)
+###### payload
 
-**Returns**: `boolean`
+`any`
 
-### encode()
+###### BChunk
+
+`any`
+
+##### Returns
+
+`boolean`
+
+#### encode()
 
 > `static` **encode**(`BChunk`): `Buffer`\<`ArrayBuffer`\>
 
-**Parameters**:
+##### Parameters
 
-- BChunk (`any`)
+###### BChunk
 
-**Returns**: `Buffer`\<`ArrayBuffer`\>
+`any`
+
+##### Returns
+
+`Buffer`\<`ArrayBuffer`\>
 
 ***
 
-# ChunkBorderBlocksCodec
+## ChunkBorderBlocksCodec
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ChunkBorderBlocksCodec**(): [`ChunkBorderBlocksCodec`](#chunkborderblockscodec)
 
-**Returns**: [`ChunkBorderBlocksCodec`](#chunkborderblockscodec)
+##### Returns
 
-## Methods
+[`ChunkBorderBlocksCodec`](#chunkborderblockscodec)
 
-### decode()
+### Methods
+
+#### decode()
 
 > `static` **decode**(`payload`): `false` \| `number`[]
 
-**Parameters**:
+##### Parameters
 
-- payload (`any`)
+###### payload
 
-**Returns**: `false` \| `number`[]
+`any`
 
-### encode()
+##### Returns
+
+`false` \| `number`[]
+
+#### encode()
 
 > `static` **encode**(`data`): `Buffer`\<`ArrayBuffer`\>
 
-**Parameters**:
+##### Parameters
 
-- data (`any`)
+###### data
 
-**Returns**: `Buffer`\<`ArrayBuffer`\>
+`any`
+
+##### Returns
+
+`Buffer`\<`ArrayBuffer`\>

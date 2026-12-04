@@ -4,101 +4,148 @@
 
 [minetoring](../../../README.md) / lib/Client/Modules/PacketController
 
-# PacketController
+## PacketController
 
-## Extends
+### Extends
 
 - [`BaseModule`](BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new PacketController**(`bot`): [`PacketController`](#packetcontroller)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`PacketController`](#packetcontroller)
+`any`
 
-**Inherited from**: [`BaseModule`](BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`PacketController`](#packetcontroller)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](BaseModule.md#basemodule).[`constructor`](BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](BaseModule.md#bot)
+##### Inherited from
 
-### name
+[`BaseModule`](BaseModule.md#basemodule).[`bot`](BaseModule.md#bot)
+
+#### name
 
 > `static` **name**: `string` = `"BaseModule"`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-**Inherited from**: [`name`](BaseModule.md#name)
+##### Inherited from
 
-## Methods
+[`BaseModule`](BaseModule.md#basemodule).[`name`](BaseModule.md#name)
 
-### listeners()
+### Methods
+
+#### listeners()
 
 > **listeners**(): ((...`args`) => `void`)[]
 
-**Returns**: ((...`args`) => `void`)[]
+##### Returns
 
-### off()
+((...`args`) => `void`)[]
+
+#### off()
 
 > **off**(`name`, `callback`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- callback (`any`)
+###### name
 
-**Returns**: `void`
+`any`
 
-### on()
+###### callback
+
+`any`
+
+##### Returns
+
+`void`
+
+#### on()
 
 > **on**(`name`, `callback`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- callback (`any`)
+###### name
 
-**Returns**: `void`
+`any`
 
-### once()
+###### callback
+
+`any`
+
+##### Returns
+
+`void`
+
+#### once()
 
 > **once**(`name`, `callback`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- callback (`any`)
+###### name
 
-**Returns**: `void`
+`any`
 
-### queue()
+###### callback
+
+`any`
+
+##### Returns
+
+`void`
+
+#### queue()
 
 > **queue**(`name`, `data`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- data (`any`)
+###### name
 
-**Returns**: `void`
+`any`
 
-### write()
+###### data
+
+`any`
+
+##### Returns
+
+`void`
+
+#### write()
 
 > **write**(`name`, `data`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- data (`any`)
+###### name
 
-**Returns**: `void`
+`any`
+
+###### data
+
+`any`
+
+##### Returns
+
+`void`

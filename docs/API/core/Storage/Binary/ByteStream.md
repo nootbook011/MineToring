@@ -4,454 +4,622 @@
 
 [minetoring](../../../README.md) / core/Storage/Binary/ByteStream
 
-# ByteStream
+## ByteStream
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ByteStream**(`buffer`): [`ByteStream`](#bytestream)
 
-**Parameters**:
+##### Parameters
 
-- buffer (`any`)
+###### buffer
 
-**Returns**: [`ByteStream`](#bytestream)
+`any`
 
-## Properties
+##### Returns
 
-### buffer
+[`ByteStream`](#bytestream)
+
+### Properties
+
+#### buffer
 
 > **buffer**: `Buffer`\<`ArrayBuffer`\>
 
-### readOffset
+#### readOffset
 
 > **readOffset**: `number` = `0`
 
-### size
+#### size
 
 > **size**: `number` = `0`
 
-### writeOffset
+#### writeOffset
 
 > **writeOffset**: `number` = `0`
 
-## Methods
+### Methods
 
-### getBuffer()
+#### getBuffer()
 
 > **getBuffer**(): `Buffer`\<`ArrayBuffer`\>
 
-**Returns**: `Buffer`\<`ArrayBuffer`\>
+##### Returns
 
-### peek()
+`Buffer`\<`ArrayBuffer`\>
+
+#### peek()
 
 > **peek**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### peekUInt8()
+`number`
+
+#### peekUInt8()
 
 > **peekUInt8**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readBuffer()
+`number`
+
+#### readBuffer()
 
 > **readBuffer**(`length`): `Buffer`\<`ArrayBuffer`\>
 
-**Parameters**:
+##### Parameters
 
-- length (`any`)
+###### length
 
-**Returns**: `Buffer`\<`ArrayBuffer`\>
+`any`
 
-### readByte()
+##### Returns
+
+`Buffer`\<`ArrayBuffer`\>
+
+#### readByte()
 
 > **readByte**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readDoubleLE()
+`number`
+
+#### readDoubleLE()
 
 > **readDoubleLE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readFloatLE()
+`number`
+
+#### readFloatLE()
 
 > **readFloatLE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readInt16LE()
+`number`
+
+#### readInt16LE()
 
 > **readInt16LE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readInt32LE()
+`number`
+
+#### readInt32LE()
 
 > **readInt32LE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readInt64LE()
+`number`
+
+#### readInt64LE()
 
 > **readInt64LE**(): `bigint`
 
-**Returns**: `bigint`
+##### Returns
 
-### readInt8()
+`bigint`
+
+#### readInt8()
 
 > **readInt8**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readStringNT()
+`number`
+
+#### readStringNT()
 
 > **readStringNT**(`encoding?`): `string`
 
-**Parameters**:
+##### Parameters
 
-- encoding (`string`)
+###### encoding?
 
-**Returns**: `string`
+`string` = `'utf8'`
 
-### readUInt16BE()
+##### Returns
+
+`string`
+
+#### readUInt16BE()
 
 > **readUInt16BE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readUInt16LE()
+`number`
+
+#### readUInt16LE()
 
 > **readUInt16LE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readUInt32BE()
+`number`
+
+#### readUInt32BE()
 
 > **readUInt32BE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readUInt32LE()
+`number`
+
+#### readUInt32LE()
 
 > **readUInt32LE**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readUInt64BE()
+`number`
+
+#### readUInt64BE()
 
 > **readUInt64BE**(): `bigint`
 
-**Returns**: `bigint`
+##### Returns
 
-### readUInt64LE()
+`bigint`
+
+#### readUInt64LE()
 
 > **readUInt64LE**(): `bigint`
 
-**Returns**: `bigint`
+##### Returns
 
-### readUInt8()
+`bigint`
+
+#### readUInt8()
 
 > **readUInt8**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readVarInt()
+`number`
+
+#### readVarInt()
 
 > **readVarInt**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readVarLong()
+`number`
+
+#### readVarLong()
 
 > **readVarLong**(): `bigint`
 
-**Returns**: `bigint`
+##### Returns
 
-### readZigZagVarInt()
+`bigint`
+
+#### readZigZagVarInt()
 
 > **readZigZagVarInt**(): `number`
 
-**Returns**: `number`
+##### Returns
 
-### readZigZagVarLong()
+`number`
+
+#### readZigZagVarLong()
 
 > **readZigZagVarLong**(): `bigint`
 
-**Returns**: `bigint`
+##### Returns
 
-### resizeForWriteIfNeeded()
+`bigint`
+
+#### resizeForWriteIfNeeded()
 
 > **resizeForWriteIfNeeded**(`bytes`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bytes (`any`)
+###### bytes
 
-**Returns**: `void`
+`any`
 
-### writeBuffer()
+##### Returns
+
+`void`
+
+#### writeBuffer()
 
 > **writeBuffer**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeDoubleBE()
+##### Returns
+
+`void`
+
+#### writeDoubleBE()
 
 > **writeDoubleBE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeDoubleLE()
+##### Returns
+
+`void`
+
+#### writeDoubleLE()
 
 > **writeDoubleLE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeFloatBE()
+##### Returns
+
+`void`
+
+#### writeFloatBE()
 
 > **writeFloatBE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeFloatLE()
+##### Returns
+
+`void`
+
+#### writeFloatLE()
 
 > **writeFloatLE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeInt16BE()
+##### Returns
+
+`void`
+
+#### writeInt16BE()
 
 > **writeInt16BE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeInt16LE()
+##### Returns
+
+`void`
+
+#### writeInt16LE()
 
 > **writeInt16LE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeInt32BE()
+##### Returns
+
+`void`
+
+#### writeInt32BE()
 
 > **writeInt32BE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeInt32LE()
+##### Returns
+
+`void`
+
+#### writeInt32LE()
 
 > **writeInt32LE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeInt64BE()
+##### Returns
+
+`void`
+
+#### writeInt64BE()
 
 > **writeInt64BE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeInt64LE()
+##### Returns
+
+`void`
+
+#### writeInt64LE()
 
 > **writeInt64LE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeInt8()
+##### Returns
+
+`void`
+
+#### writeInt8()
 
 > **writeInt8**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeStringNT()
+##### Returns
+
+`void`
+
+#### writeStringNT()
 
 > **writeStringNT**(`value`, `encoding?`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
-- encoding (`string`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeStringRaw()
+###### encoding?
+
+`string` = `'utf8'`
+
+##### Returns
+
+`void`
+
+#### writeStringRaw()
 
 > **writeStringRaw**(`value`, `encoding?`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
-- encoding (`string`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeUInt16BE()
+###### encoding?
+
+`string` = `'utf8'`
+
+##### Returns
+
+`void`
+
+#### writeUInt16BE()
 
 > **writeUInt16BE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeUInt16LE()
+##### Returns
+
+`void`
+
+#### writeUInt16LE()
 
 > **writeUInt16LE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeUInt32BE()
+##### Returns
+
+`void`
+
+#### writeUInt32BE()
 
 > **writeUInt32BE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeUInt32LE()
+##### Returns
+
+`void`
+
+#### writeUInt32LE()
 
 > **writeUInt32LE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeUInt64BE()
+##### Returns
+
+`void`
+
+#### writeUInt64BE()
 
 > **writeUInt64BE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeUInt64LE()
+##### Returns
+
+`void`
+
+#### writeUInt64LE()
 
 > **writeUInt64LE**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeUInt8()
+##### Returns
+
+`void`
+
+#### writeUInt8()
 
 > **writeUInt8**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeVarInt()
+##### Returns
+
+`void`
+
+#### writeVarInt()
 
 > **writeVarInt**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeVarLong()
+##### Returns
+
+`void`
+
+#### writeVarLong()
 
 > **writeVarLong**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeZigZagVarInt()
+##### Returns
+
+`void`
+
+#### writeZigZagVarInt()
 
 > **writeZigZagVarInt**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### writeZigZagVarlong()
+##### Returns
+
+`void`
+
+#### writeZigZagVarlong()
 
 > **writeZigZagVarlong**(`value`): `void`
 
-**Parameters**:
+##### Parameters
 
-- value (`any`)
+###### value
 
-**Returns**: `void`
+`any`
 
-### from()
+##### Returns
+
+`void`
+
+#### from()
 
 > `static` **from**(`payload`): `false` \| [`ByteStream`](#bytestream)
 
-**Parameters**:
+##### Parameters
 
-- payload (`any`[] \| `Buffer`\<`ArrayBufferLike`\> \| [`ByteStream`](#bytestream))
+###### payload
 
-**Returns**: `false` \| [`ByteStream`](#bytestream)
+`any`[] \| `Buffer`\<`ArrayBufferLike`\> \| [`ByteStream`](#bytestream)
+
+##### Returns
+
+`false` \| [`ByteStream`](#bytestream)

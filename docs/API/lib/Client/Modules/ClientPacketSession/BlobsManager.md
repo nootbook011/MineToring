@@ -4,92 +4,126 @@
 
 [minetoring](../../../../README.md) / lib/Client/Modules/ClientPacketSession/BlobsManager
 
-# BlobsManager
+## BlobsManager
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BlobsManager**(): [`BlobsManager`](#blobsmanager)
 
-**Returns**: [`BlobsManager`](#blobsmanager)
+##### Returns
 
-## Properties
+[`BlobsManager`](#blobsmanager)
 
-### events
+### Properties
+
+#### events
 
 > **events**: `EventEmitter`\<`any`\>
 
-### hashMap
+#### hashMap
 
 > **hashMap**: `Map`\<`bigint`, `Buffer`\<`ArrayBufferLike`\>\>
 
-## Methods
+### Methods
 
-### clear()
+#### clear()
 
 > **clear**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### delete()
+`void`
+
+#### delete()
 
 > **delete**(`hash`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- hash (`any`)
+###### hash
 
-**Returns**: `boolean`
+`any`
 
-### get()
+##### Returns
+
+`boolean`
+
+#### get()
 
 > **get**(`hash`): `Buffer`\<`ArrayBufferLike`\>
 
-**Parameters**:
+##### Parameters
 
-- hash (`any`)
+###### hash
 
-**Returns**: `Buffer`\<`ArrayBufferLike`\>
+`any`
 
-### has()
+##### Returns
+
+`Buffer`\<`ArrayBufferLike`\>
+
+#### has()
 
 > **has**(`hash`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- hash (`any`)
+###### hash
 
-**Returns**: `boolean`
+`any`
 
-### injector()
+##### Returns
+
+`boolean`
+
+#### injector()
 
 > **injector**(`bot`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: `void`
+`any`
 
-### query()
+##### Returns
+
+`void`
+
+#### query()
 
 > **query**(`hash`, `callback`): `void`
 
-**Parameters**:
+##### Parameters
 
-- hash (`any`)
-- callback (`any`)
+###### hash
 
-**Returns**: `void`
+`any`
 
-### set()
+###### callback
+
+`any`
+
+##### Returns
+
+`void`
+
+#### set()
 
 > **set**(`hash`, `data`): `void`
 
-**Parameters**:
+##### Parameters
 
-- hash (`any`)
-- data (`any`)
+###### hash
 
-**Returns**: `void`
+`any`
+
+###### data
+
+`any`
+
+##### Returns
+
+`void`

@@ -4,76 +4,100 @@
 
 [minetoring](../../../../README.md) / lib/Client/Modules/ClientPacketSession/ClientPacketSession
 
-# ClientPacketSession
+## ClientPacketSession
 
-## Extends
+### Extends
 
 - [`BaseModule`](../BaseModule.md#basemodule)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ClientPacketSession**(`bot`): [`ClientPacketSession`](#clientpacketsession)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: [`ClientPacketSession`](#clientpacketsession)
+`any`
 
-**Inherited from**: [`BaseModule`](../BaseModule.md#constructorbasemodule)
+##### Returns
 
-## Properties
+[`ClientPacketSession`](#clientpacketsession)
 
-### bot
+##### Inherited from
+
+[`BaseModule`](../BaseModule.md#basemodule).[`constructor`](../BaseModule.md#constructor)
+
+### Properties
+
+#### bot
 
 > **bot**: [`BedrockBot`](../../BedrockBot.md#bedrockbot)
 
-**Inherited from**: [`bot`](../BaseModule.md#bot)
+##### Inherited from
 
-### name
+[`BaseModule`](../BaseModule.md#basemodule).[`bot`](../BaseModule.md#bot)
+
+#### name
 
 > `static` **name**: `string` = `'clientSession'`
 
 Name of the plugin, it will be used as the name for access the plugin class in `bot.plugins`
 
-## Accessors
+##### Overrides
 
-### client
+[`BaseModule`](../BaseModule.md#basemodule).[`name`](../BaseModule.md#name)
 
-#### Get Signature
+### Accessors
+
+#### client
+
+##### Get Signature
 
 > **get** **client**(): [`CustomPClient`](../../CustomPClient.md#custompclient)
 
-**Returns**: [`CustomPClient`](../../CustomPClient.md#custompclient)
+###### Returns
 
-## Methods
+[`CustomPClient`](../../CustomPClient.md#custompclient)
 
-### injector()
+### Methods
+
+#### injector()
 
 > **injector**(`bot`): `void`
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
+###### bot
 
-**Returns**: `void`
+`any`
 
-### startConnecting()
+##### Returns
+
+`void`
+
+#### startConnecting()
 
 > **startConnecting**(): `Promise`\<`any`\>
 
-**Returns**: `Promise`\<`any`\>
+##### Returns
 
-### startPacketSession()
+`Promise`\<`any`\>
+
+#### startPacketSession()
 
 > **startPacketSession**(): `Promise`\<`void`\>
 
-**Returns**: `Promise`\<`void`\>
+##### Returns
 
-### startSpawning()
+`Promise`\<`void`\>
+
+#### startSpawning()
 
 > **startSpawning**(): `Promise`\<`void`\>
 
-**Returns**: `Promise`\<`void`\>
+##### Returns
+
+`Promise`\<`void`\>

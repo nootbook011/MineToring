@@ -4,107 +4,154 @@
 
 [minetoring](../README.md) / lib/BedrockProtocolIO
 
-# BedrockProtocolIO
+## BedrockProtocolIO
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockProtocolIO**(`packets`): [`BedrockProtocolIO`](#bedrockprotocolio)
 
-**Parameters**:
+##### Parameters
 
-- packets (`any`)
+###### packets
 
-**Returns**: [`BedrockProtocolIO`](#bedrockprotocolio)
+`any`
 
-## Properties
+##### Returns
 
-### packets
+[`BedrockProtocolIO`](#bedrockprotocolio)
+
+### Properties
+
+#### packets
 
 > **packets**: [`PacketController`](Client/Modules/PacketController.md#packetcontroller)
 
-### packetsBuilders
+#### packetsBuilders
 
 > **packetsBuilders**: `Map`\<`any`, `any`\>
 
-### packetsHandlers
+#### packetsHandlers
 
 > **packetsHandlers**: `Map`\<`any`, `any`\>
 
-## Methods
+### Methods
 
-### build()
+#### build()
 
 > **build**(`name`, `ctx`): `any`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- ctx (`any`)
+###### name
 
-**Returns**: `any`
+`any`
 
-### getBuilder()
+###### ctx
+
+`any`
+
+##### Returns
+
+`any`
+
+#### getBuilder()
 
 > **getBuilder**(`packet`): `any`
 
-**Parameters**:
+##### Parameters
 
-- packet (`any`)
+###### packet
 
-**Returns**: `any`
+`any`
 
-### getHandler()
+##### Returns
+
+`any`
+
+#### getHandler()
 
 > **getHandler**(`packet`): `any`
 
-**Parameters**:
+##### Parameters
 
-- packet (`any`)
+###### packet
 
-**Returns**: `any`
+`any`
 
-### handle()
+##### Returns
+
+`any`
+
+#### handle()
 
 > **handle**(`name`, `packet`): `any`
 
-**Parameters**:
+##### Parameters
 
-- name (`string`)
-- packet (`Record`\<`string`, `any`\>)
+###### name
 
-**Returns**: `any`
+`string`
 
-### loadBuilder()
+###### packet
+
+`Record`\<`string`, `any`\>
+
+##### Returns
+
+`any`
+
+#### loadBuilder()
 
 > **loadBuilder**(`packet`, `builder`): `any`
 
-**Parameters**:
+##### Parameters
 
-- packet (`any`)
-- builder (`any`)
+###### packet
 
-**Returns**: `any`
+`any`
 
-### loadHandler()
+###### builder
+
+`any`
+
+##### Returns
+
+`any`
+
+#### loadHandler()
 
 > **loadHandler**(`packet`, `handler`): `any`
 
-**Parameters**:
+##### Parameters
 
-- packet (`any`)
-- handler (`any`)
+###### packet
 
-**Returns**: `any`
+`any`
 
-### send()
+###### handler
+
+`any`
+
+##### Returns
+
+`any`
+
+#### send()
 
 > **send**(`name`, `ctx`): `void`
 
-**Parameters**:
+##### Parameters
 
-- name (`any`)
-- ctx (`any`)
+###### name
 
-**Returns**: `void`
+`any`
+
+###### ctx
+
+`any`
+
+##### Returns
+
+`void`

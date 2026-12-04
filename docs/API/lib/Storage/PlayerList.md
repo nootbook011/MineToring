@@ -4,156 +4,208 @@
 
 [minetoring](../../README.md) / lib/Storage/PlayerList
 
-# PlayerList
+## PlayerList
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new PlayerList**(): [`PlayerList`](#playerlist)
 
-**Returns**: [`PlayerList`](#playerlist)
+##### Returns
 
-## Accessors
+[`PlayerList`](#playerlist)
 
-### size
+### Accessors
 
-#### Get Signature
+#### size
+
+##### Get Signature
 
 > **get** **size**(): `number`
 
-**Returns**: `number`
+###### Returns
 
-### uniqueIds
+`number`
 
-#### Get Signature
+#### uniqueIds
+
+##### Get Signature
 
 > **get** **uniqueIds**(): `MapIterator`\<`string`\>
 
-**Returns**: `MapIterator`\<`string`\>
+###### Returns
 
-### usernames
+`MapIterator`\<`string`\>
 
-#### Get Signature
+#### usernames
+
+##### Get Signature
 
 > **get** **usernames**(): `MapIterator`\<`string`\>
 
-**Returns**: `MapIterator`\<`string`\>
+###### Returns
 
-### uuids
+`MapIterator`\<`string`\>
 
-#### Get Signature
+#### uuids
+
+##### Get Signature
 
 > **get** **uuids**(): `MapIterator`\<`string`\>
 
-**Returns**: `MapIterator`\<`string`\>
+###### Returns
 
-## Methods
+`MapIterator`\<`string`\>
 
-### add()
+### Methods
+
+#### add()
 
 > **add**(`player`): `void`
 
-**Parameters**:
+##### Parameters
 
-- player (`any`)
+###### player
 
-**Returns**: `void`
+`any`
 
-### clear()
+##### Returns
+
+`void`
+
+#### clear()
 
 > **clear**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### delete()
+`void`
+
+#### delete()
 
 > **delete**(`player`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- player (`any`)
+###### player
 
-**Returns**: `boolean`
+`any`
 
-### entires()
+##### Returns
+
+`boolean`
+
+#### entires()
 
 > **entires**(): `MapIterator`\<\[`string`, [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)\]\>
 
-**Returns**: `MapIterator`\<\[`string`, [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)\]\>
+##### Returns
 
-### forEach()
+`MapIterator`\<\[`string`, [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)\]\>
+
+#### forEach()
 
 > **forEach**(`callBack`): `void`
 
-**Parameters**:
+##### Parameters
 
-- callBack (`any`)
+###### callBack
 
-**Returns**: `void`
+`any`
 
-### getByUniqueId()
+##### Returns
+
+`void`
+
+#### getByUniqueId()
 
 > **getByUniqueId**(`uniqueId`): [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
 
-**Parameters**:
+##### Parameters
 
-- uniqueId (`any`)
+###### uniqueId
 
-**Returns**: [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
+`any`
 
-### getByUsername()
+##### Returns
+
+[`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
+
+#### getByUsername()
 
 > **getByUsername**(`username`): [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
 
-**Parameters**:
+##### Parameters
 
-- username (`any`)
+###### username
 
-**Returns**: [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
+`any`
 
-### getByUUID()
+##### Returns
+
+[`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
+
+#### getByUUID()
 
 > **getByUUID**(`uuid`): [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
 
-**Parameters**:
+##### Parameters
 
-- uuid (`any`)
+###### uuid
 
-**Returns**: [`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
+`any`
 
-### hasByUniqueId()
+##### Returns
+
+[`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)
+
+#### hasByUniqueId()
 
 > **hasByUniqueId**(`uniqueId`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- uniqueId (`any`)
+###### uniqueId
 
-**Returns**: `boolean`
+`any`
 
-### hasByUsername()
+##### Returns
+
+`boolean`
+
+#### hasByUsername()
 
 > **hasByUsername**(`username`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- username (`any`)
+###### username
 
-**Returns**: `boolean`
+`any`
 
-### hasByUUID()
+##### Returns
+
+`boolean`
+
+#### hasByUUID()
 
 > **hasByUUID**(`uuid`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- uuid (`any`)
+###### uuid
 
-**Returns**: `boolean`
+`any`
 
-### values()
+##### Returns
+
+`boolean`
+
+#### values()
 
 > **values**(): `MapIterator`\<[`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)\>
 
-**Returns**: `MapIterator`\<[`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)\>
+##### Returns
+
+`MapIterator`\<[`BedrockPlayer`](../../core/World/Entities/BedrockPlayer.md#bedrockplayer)\>

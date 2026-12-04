@@ -4,262 +4,268 @@
 
 [minetoring](../../README.md) / core/Storage/constants
 
-# dimensions
+## dimensions
 
-## Enumeration Members
+### Enumeration Members
 
-### nether
+#### nether
 
 > **nether**: `1`
 
-### overworld
+#### overworld
 
 > **overworld**: `0`
 
-### the\_end
+#### the\_end
 
 > **the\_end**: `2`
 
 ***
 
-# dimensionsById
+## dimensionsById
 
-## Enumeration Members
+### Enumeration Members
 
-### 0
+#### 0
 
 > **0**: `"overworld"`
 
-### 1
+#### 1
 
 > **1**: `"nether"`
 
-### 2
+#### 2
 
 > **2**: `"the_end"`
 
 ***
 
-# gameModes
+## gameModes
 
-## Enumeration Members
+### Enumeration Members
 
-### adventure
+#### adventure
 
 > **adventure**: `2`
 
-### creative
+#### creative
 
 > **creative**: `1`
 
-### creative\_spectator
+#### creative\_spectator
 
 > **creative\_spectator**: `4`
 
-### fallback
+#### fallback
 
 > **fallback**: `5`
 
-### spectator
+#### spectator
 
 > **spectator**: `6`
 
-### survival
+#### survival
 
 > **survival**: `0`
 
-### survival\_spectator
+#### survival\_spectator
 
 > **survival\_spectator**: `3`
 
 ***
 
-# gameModesById
+## gameModesById
 
-## Enumeration Members
+### Enumeration Members
 
-### 0
+#### 0
 
 > **0**: `"survival"`
 
-### 1
+#### 1
 
 > **1**: `"creative"`
 
-### 2
+#### 2
 
 > **2**: `"adventure"`
 
-### 3
+#### 3
 
 > **3**: `"survival_spectator"`
 
-### 4
+#### 4
 
 > **4**: `"creative_spectator"`
 
-### 5
+#### 5
 
 > **5**: `"fallback"`
 
-### 6
+#### 6
 
 > **6**: `"spectator"`
 
 ***
 
-# permissionLevels
+## permissionLevels
 
-## Enumeration Members
+### Enumeration Members
 
-### custom
+#### custom
 
 > **custom**: `3`
 
-### member
+#### member
 
 > **member**: `1`
 
-### operator
+#### operator
 
 > **operator**: `2`
 
-### visitor
+#### visitor
 
 > **visitor**: `0`
 
 ***
 
-# permissionLevelsById
+## permissionLevelsById
 
-## Enumeration Members
+### Enumeration Members
 
-### 0
+#### 0
 
 > **0**: `"visitor"`
 
-### 1
+#### 1
 
 > **1**: `"member"`
 
-### 2
+#### 2
 
 > **2**: `"operator"`
 
-### 3
+#### 3
 
 > **3**: `"custom"`
 
 ***
 
-# ~~DIMENSIONS~~
+## ~~DIMENSIONS~~
 
 > `const` **DIMENSIONS**: \{ `nether`: `1`; `overworld`: `0`; `reverse`: `Readonly`\<\{ `0`: `"overworld"`; `1`: `"nether"`; `2`: `"the_end"`; \}\>; `the_end`: `2`; \}
 
-## Type Declaration
+### Type Declaration
 
-**~~nether~~**:
+#### ~~nether~~
 
 > **nether**: `1` = `1`
 
-**~~overworld~~**:
+#### ~~overworld~~
 
 > **overworld**: `0` = `0`
 
-**~~reverse~~**:
+#### ~~reverse~~
 
 > **reverse**: `Readonly`\<\{ `0`: `"overworld"`; `1`: `"nether"`; `2`: `"the_end"`; \}\> = `dimensionsById`
 
-**~~the\_end~~**:
+#### ~~the\_end~~
 
 > **the\_end**: `2` = `2`
 
-**Deprecated**: use `dimensions` and `dimensionsById`
+### Deprecated
+
+use `dimensions` and `dimensionsById`
 
 ***
 
-# DIMENSIONS\_DATA
+## DIMENSIONS\_DATA
 
 > `const` **DIMENSIONS\_DATA**: \{ `maxCY`: `number`; `minCY`: `number`; \}[]
 
-## Type Declaration
+### Type Declaration
 
-**maxCY**:
+#### maxCY
 
 > **maxCY**: `number` = `19`
 
-**minCY**:
+#### minCY
 
 > **minCY**: `number` = `-4`
 
 ***
 
-# ~~GAMEMODES~~
+## ~~GAMEMODES~~
 
 > `const` **GAMEMODES**: \{ `adventure`: `2`; `creative`: `1`; `creative_spectator`: `4`; `fallback`: `5`; `reverse`: `Readonly`\<\{ `0`: `"survival"`; `1`: `"creative"`; `2`: `"adventure"`; `3`: `"survival_spectator"`; `4`: `"creative_spectator"`; `5`: `"fallback"`; `6`: `"spectator"`; \}\>; `spectator`: `6`; `survival`: `0`; `survival_spectator`: `3`; \}
 
-## Type Declaration
+### Type Declaration
 
-**~~adventure~~**:
+#### ~~adventure~~
 
 > **adventure**: `2` = `2`
 
-**~~creative~~**:
+#### ~~creative~~
 
 > **creative**: `1` = `1`
 
-**~~creative\_spectator~~**:
+#### ~~creative\_spectator~~
 
 > **creative\_spectator**: `4` = `4`
 
-**~~fallback~~**:
+#### ~~fallback~~
 
 > **fallback**: `5` = `5`
 
-**~~reverse~~**:
+#### ~~reverse~~
 
 > **reverse**: `Readonly`\<\{ `0`: `"survival"`; `1`: `"creative"`; `2`: `"adventure"`; `3`: `"survival_spectator"`; `4`: `"creative_spectator"`; `5`: `"fallback"`; `6`: `"spectator"`; \}\> = `gameModesById`
 
-**~~spectator~~**:
+#### ~~spectator~~
 
 > **spectator**: `6` = `6`
 
-**~~survival~~**:
+#### ~~survival~~
 
 > **survival**: `0` = `0`
 
-**~~survival\_spectator~~**:
+#### ~~survival\_spectator~~
 
 > **survival\_spectator**: `3` = `3`
 
-**Deprecated**: use `gameModes` and `gameModesById`
+### Deprecated
+
+use `gameModes` and `gameModesById`
 
 ***
 
-# ~~PERMISSION\_LEVELS~~
+## ~~PERMISSION\_LEVELS~~
 
 > `const` **PERMISSION\_LEVELS**: \{ `custom`: `3`; `member`: `1`; `operator`: `2`; `reverse`: `Readonly`\<\{ `0`: `"visitor"`; `1`: `"member"`; `2`: `"operator"`; `3`: `"custom"`; \}\>; `visitor`: `0`; \}
 
-## Type Declaration
+### Type Declaration
 
-**~~custom~~**:
+#### ~~custom~~
 
 > **custom**: `3` = `3`
 
-**~~member~~**:
+#### ~~member~~
 
 > **member**: `1` = `1`
 
-**~~operator~~**:
+#### ~~operator~~
 
 > **operator**: `2` = `2`
 
-**~~reverse~~**:
+#### ~~reverse~~
 
 > **reverse**: `Readonly`\<\{ `0`: `"visitor"`; `1`: `"member"`; `2`: `"operator"`; `3`: `"custom"`; \}\> = `permissionLevelsById`
 
-**~~visitor~~**:
+#### ~~visitor~~
 
 > **visitor**: `0` = `0`
 
-**Deprecated**: use `permissionLevels` and `permissionLevelsById`
+### Deprecated
+
+use `permissionLevels` and `permissionLevelsById`

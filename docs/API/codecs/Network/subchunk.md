@@ -4,83 +4,122 @@
 
 [minetoring](../../README.md) / codecs/Network/subchunk
 
-# SubChunkBlocksEntityCodec
+## SubChunkBlocksEntityCodec
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new SubChunkBlocksEntityCodec**(): [`SubChunkBlocksEntityCodec`](#subchunkblocksentitycodec)
 
-**Returns**: [`SubChunkBlocksEntityCodec`](#subchunkblocksentitycodec)
+##### Returns
 
-## Methods
+[`SubChunkBlocksEntityCodec`](#subchunkblocksentitycodec)
 
-### decode()
+### Methods
+
+#### decode()
 
 > `static` **decode**(`payload`, `BSubChunk`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- payload (`any`)
-- BSubChunk (`any`)
+###### payload
 
-**Returns**: `boolean`
+`any`
+
+###### BSubChunk
+
+`any`
+
+##### Returns
+
+`boolean`
 
 ***
 
-# SubChunkCodec
+## SubChunkCodec
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new SubChunkCodec**(): [`SubChunkCodec`](#subchunkcodec)
 
-**Returns**: [`SubChunkCodec`](#subchunkcodec)
+##### Returns
 
-## Methods
+[`SubChunkCodec`](#subchunkcodec)
 
-### decode()
+### Methods
+
+#### decode()
 
 > `static` **decode**(`payload`, `BSubChunk`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- payload (`any`)
-- BSubChunk (`any`)
+###### payload
 
-**Returns**: `boolean`
+`any`
 
-### decodeV9()
+###### BSubChunk
+
+`any`
+
+##### Returns
+
+`boolean`
+
+#### decodeV9()
 
 > `static` **decodeV9**(`stream`, `BSubChunk`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- stream (`any`)
-- BSubChunk (`any`)
+###### stream
 
-**Returns**: `boolean`
+`any`
 
-### encode()
+###### BSubChunk
+
+`any`
+
+##### Returns
+
+`boolean`
+
+#### encode()
 
 > `static` **encode**(`version`, `BSubChunk`): `any`
 
-**Parameters**:
+##### Parameters
 
-- version (`any`)
-- BSubChunk (`any`)
+###### version
 
-**Returns**: `any`
+`any`
 
-### encodeV9()
+###### BSubChunk
+
+`any`
+
+##### Returns
+
+`any`
+
+#### encodeV9()
 
 > `static` **encodeV9**(`stream`, `BSubChunk`): `any`
 
-**Parameters**:
+##### Parameters
 
-- stream (`any`)
-- BSubChunk (`any`)
+###### stream
 
-**Returns**: `any`
+`any`
+
+###### BSubChunk
+
+`any`
+
+##### Returns
+
+`any`

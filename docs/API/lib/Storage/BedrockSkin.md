@@ -4,245 +4,330 @@
 
 [minetoring](../../README.md) / lib/Storage/BedrockSkin
 
-# BedrockSkin
+## BedrockSkin
 
-## Extended by
+### Extended by
 
 - [`BedrockPlayerSkin`](../../core/Modules/BedrockPlayerSkin.md#bedrockplayerskin)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockSkin**(): [`BedrockSkin`](#bedrockskin)
 
-**Returns**: [`BedrockSkin`](#bedrockskin)
+##### Returns
 
-## Properties
+[`BedrockSkin`](#bedrockskin)
 
-### capeData
+### Properties
+
+#### capeData
 
 > **capeData**: \{ `data`: `Buffer`\<`ArrayBuffer`\>; `height`: `number`; `width`: `number`; \}
 
-**data**:
+##### data
 
 > **data**: `Buffer`\<`ArrayBuffer`\>
 
-**height**:
+##### height
 
 > **height**: `number` = `0`
 
-**width**:
+##### width
 
 > **width**: `number` = `0`
 
-### capeId
+#### capeId
 
 > **capeId**: `string` = `''`
 
-### color
+#### color
 
 > **color**: `string` = `"#0"`
 
-### geometryData
+#### geometryData
 
 > **geometryData**: `any` = `undefined`
 
-### geometryIdentifier
+#### geometryIdentifier
 
 > **geometryIdentifier**: `string` = `""`
 
-### skinData
+#### skinData
 
 > **skinData**: \{ `data`: `Buffer`\<`ArrayBuffer`\>; `height`: `number`; `width`: `number`; \}
 
-**data**:
+##### data
 
 > **data**: `Buffer`\<`ArrayBuffer`\>
 
-**height**:
+##### height
 
 > **height**: `number` = `0`
 
-**width**:
+##### width
 
 > **width**: `number` = `0`
 
-### skinId
+#### skinId
 
 > **skinId**: `string`
 
-### skinPackId
+#### skinPackId
 
 > **skinPackId**: `string` = `''`
 
-### verified
+#### verified
 
 > **verified**: `boolean` = `false`
 
-## Accessors
+### Accessors
 
-### fullSkinId
+#### fullSkinId
 
-#### Get Signature
+##### Get Signature
 
 > **get** **fullSkinId**(): `string`
 
-**Returns**: `string`
+###### Returns
 
-#### Set Signature
+`string`
+
+##### Set Signature
 
 > **set** **fullSkinId**(`v`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v (`string`)
+###### v
 
-**Returns**: `void`
+`string`
 
-### hasCapeData
+###### Returns
 
-#### Get Signature
+`void`
+
+#### hasCapeData
+
+##### Get Signature
 
 > **get** **hasCapeData**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-### hasSkinData
+`boolean`
 
-#### Get Signature
+#### hasSkinData
+
+##### Get Signature
 
 > **get** **hasSkinData**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-### skinName
+`boolean`
 
-#### Get Signature
+#### skinName
+
+##### Get Signature
 
 > **get** **skinName**(): `string`
 
-**Returns**: `string`
+###### Returns
 
-#### Set Signature
+`string`
+
+##### Set Signature
 
 > **set** **skinName**(`v`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v (`string`)
+###### v
 
-**Returns**: `void`
+`string`
 
-## Methods
+###### Returns
 
-### generateCapeId()
+`void`
+
+### Methods
+
+#### generateCapeId()
 
 > **generateCapeId**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### generateSkinId()
+`void`
+
+#### generateSkinId()
 
 > **generateSkinId**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### load()
+`void`
+
+#### load()
 
 > **load**(`skinPath`, `capePath`, `geometryPath`, `geometryIdentifier`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- skinPath (`string`)
-- capePath (`string`)
-- geometryPath (`string`)
-- geometryIdentifier (`string`)
+###### skinPath
 
-**Returns**: `Promise`\<`void`\>
+`string`
 
-### loadCape()
+###### capePath
+
+`string`
+
+###### geometryPath
+
+`string`
+
+###### geometryIdentifier
+
+`string`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### loadCape()
 
 > **loadCape**(`pathToImage`, `capeId?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToImage (`any`)
-- capeId (`any`)
+###### pathToImage
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-### loadGeometry()
+###### capeId?
+
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### loadGeometry()
 
 > **loadGeometry**(`pathToJSON`, `identifier`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToJSON (`any`)
-- identifier (`any`)
+###### pathToJSON
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-### loadSkin()
+###### identifier
+
+`any`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### loadSkin()
 
 > **loadSkin**(`pathToImage`, `skinId?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToImage (`any`)
-- skinId (`any`)
+###### pathToImage
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-### write()
+###### skinId?
+
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### write()
 
 > **write**(`pathToWriteDir`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-### writeCape()
+##### Returns
+
+`Promise`\<`void`\>
+
+#### writeCape()
 
 > **writeCape**(`pathToWriteDir`, `fileName?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
-- fileName (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-### writeGeometry()
+###### fileName?
+
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### writeGeometry()
 
 > **writeGeometry**(`pathToWriteDir`, `fileName?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
-- fileName (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-### writeSkin()
+###### fileName?
+
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### writeSkin()
 
 > **writeSkin**(`pathToWriteDir`, `fileName?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
-- fileName (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-### copyFrom()
+###### fileName?
+
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+#### copyFrom()
 
 > `static` **copyFrom**(`skin`): [`BedrockSkin`](#bedrockskin)
 
-**Parameters**:
+##### Parameters
 
-- skin (`any`)
+###### skin
 
-**Returns**: [`BedrockSkin`](#bedrockskin)
+`any`
+
+##### Returns
+
+[`BedrockSkin`](#bedrockskin)

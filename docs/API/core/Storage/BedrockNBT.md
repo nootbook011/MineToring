@@ -4,101 +4,114 @@
 
 [minetoring](../../README.md) / core/Storage/BedrockNBT
 
-# BedrockNBT
+## BedrockNBT
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockNBT**(): [`BedrockNBT`](#bedrocknbt)
 
-**Returns**: [`BedrockNBT`](#bedrocknbt)
+##### Returns
 
-## Methods
+[`BedrockNBT`](#bedrocknbt)
 
-### equal()
+### Methods
+
+#### equal()
 
 > `static` **equal**(`nbt1`, `nbt2`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- nbt1 (`any`)
-- nbt2 (`any`)
+###### nbt1
 
-**Returns**: `boolean`
+`any`
 
-### toObject()
+###### nbt2
+
+`any`
+
+##### Returns
+
+`boolean`
+
+#### toObject()
 
 > `static` **toObject**(`nbt`): `any`
 
-**Parameters**:
+##### Parameters
 
-- nbt (`any`)
+###### nbt
 
-**Returns**: `any`
+`any`
+
+##### Returns
+
+`any`
 
 ***
 
-# TAG
+## TAG
 
 > `const` **TAG**: `string`[]
 
 ***
 
-# TAG\_NAMES
+## TAG\_NAMES
 
 > `const` **TAG\_NAMES**: \{ `BYTE`: `string`; `BYTEARRAY`: `string`; `COMPOUND`: `string`; `DOUBLE`: `string`; `END`: `string`; `FLOAT`: `string`; `INT`: `string`; `INTARRAY`: `string`; `LIST`: `string`; `LONG`: `string`; `LONGARRAY`: `string`; `SHORT`: `string`; `STRING`: `string`; \}
 
-## Type Declaration
+### Type Declaration
 
-**BYTE**:
+#### BYTE
 
 > **BYTE**: `string` = `'byte'`
 
-**BYTEARRAY**:
+#### BYTEARRAY
 
 > **BYTEARRAY**: `string` = `'byteArray'`
 
-**COMPOUND**:
+#### COMPOUND
 
 > **COMPOUND**: `string` = `'compound'`
 
-**DOUBLE**:
+#### DOUBLE
 
 > **DOUBLE**: `string` = `'double'`
 
-**END**:
+#### END
 
 > **END**: `string` = `'end'`
 
-**FLOAT**:
+#### FLOAT
 
 > **FLOAT**: `string` = `'float'`
 
-**INT**:
+#### INT
 
 > **INT**: `string` = `'int'`
 
-**INTARRAY**:
+#### INTARRAY
 
 > **INTARRAY**: `string` = `'intArray'`
 
-**LIST**:
+#### LIST
 
 > **LIST**: `string` = `'list'`
 
-**LONG**:
+#### LONG
 
 > **LONG**: `string` = `'long'`
 
-**LONGARRAY**:
+#### LONGARRAY
 
 > **LONGARRAY**: `string` = `'longArray'`
 
-**SHORT**:
+#### SHORT
 
 > **SHORT**: `string` = `'short'`
 
-**STRING**:
+#### STRING
 
 > **STRING**: `string` = `'string'`

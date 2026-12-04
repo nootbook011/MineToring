@@ -4,311 +4,450 @@
 
 [minetoring](../../README.md) / core/Modules/BedrockPlayerSkin
 
-# BedrockPlayerSkin
+## BedrockPlayerSkin
 
-## Extends
+### Extends
 
 - [`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockPlayerSkin**(): [`BedrockPlayerSkin`](#bedrockplayerskin)
 
-**Returns**: [`BedrockPlayerSkin`](#bedrockplayerskin)
+##### Returns
 
-**Inherited from**: [`BedrockSkin`](../../lib/Storage/BedrockSkin.md#constructorbedrockskin)
+[`BedrockPlayerSkin`](#bedrockplayerskin)
 
-## Properties
+##### Inherited from
 
-### capeData
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`constructor`](../../lib/Storage/BedrockSkin.md#constructor)
+
+### Properties
+
+#### capeData
 
 > **capeData**: \{ `data`: `Buffer`\<`ArrayBuffer`\>; `height`: `number`; `width`: `number`; \}
 
-**data**:
+##### data
 
 > **data**: `Buffer`\<`ArrayBuffer`\>
 
-**height**:
+##### height
 
 > **height**: `number` = `0`
 
-**width**:
+##### width
 
 > **width**: `number` = `0`
 
-**Inherited from**: [`capeData`](../../lib/Storage/BedrockSkin.md#capedata)
+##### Inherited from
 
-### capeId
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`capeData`](../../lib/Storage/BedrockSkin.md#capedata)
+
+#### capeId
 
 > **capeId**: `string` = `''`
 
-**Inherited from**: [`capeId`](../../lib/Storage/BedrockSkin.md#capeid)
+##### Inherited from
 
-### color
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`capeId`](../../lib/Storage/BedrockSkin.md#capeid)
+
+#### color
 
 > **color**: `string` = `"#0"`
 
-**Inherited from**: [`color`](../../lib/Storage/BedrockSkin.md#color)
+##### Inherited from
 
-### geometryData
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`color`](../../lib/Storage/BedrockSkin.md#color)
+
+#### geometryData
 
 > **geometryData**: `any` = `undefined`
 
-**Inherited from**: [`geometryData`](../../lib/Storage/BedrockSkin.md#geometrydata)
+##### Inherited from
 
-### geometryIdentifier
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`geometryData`](../../lib/Storage/BedrockSkin.md#geometrydata)
+
+#### geometryIdentifier
 
 > **geometryIdentifier**: `string` = `""`
 
-**Inherited from**: [`geometryIdentifier`](../../lib/Storage/BedrockSkin.md#geometryidentifier)
+##### Inherited from
 
-### skinData
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`geometryIdentifier`](../../lib/Storage/BedrockSkin.md#geometryidentifier)
+
+#### skinData
 
 > **skinData**: \{ `data`: `Buffer`\<`ArrayBuffer`\>; `height`: `number`; `width`: `number`; \}
 
-**data**:
+##### data
 
 > **data**: `Buffer`\<`ArrayBuffer`\>
 
-**height**:
+##### height
 
 > **height**: `number` = `0`
 
-**width**:
+##### width
 
 > **width**: `number` = `0`
 
-**Inherited from**: [`skinData`](../../lib/Storage/BedrockSkin.md#skindata)
+##### Inherited from
 
-### skinId
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`skinData`](../../lib/Storage/BedrockSkin.md#skindata)
+
+#### skinId
 
 > **skinId**: `string`
 
-**Inherited from**: [`skinId`](../../lib/Storage/BedrockSkin.md#skinid)
+##### Inherited from
 
-### skinPackId
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`skinId`](../../lib/Storage/BedrockSkin.md#skinid)
+
+#### skinPackId
 
 > **skinPackId**: `string` = `''`
 
-**Inherited from**: [`skinPackId`](../../lib/Storage/BedrockSkin.md#skinpackid)
+##### Inherited from
 
-### verified
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`skinPackId`](../../lib/Storage/BedrockSkin.md#skinpackid)
+
+#### verified
 
 > **verified**: `boolean` = `false`
 
-**Inherited from**: [`verified`](../../lib/Storage/BedrockSkin.md#verified)
+##### Inherited from
 
-### name
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`verified`](../../lib/Storage/BedrockSkin.md#verified)
+
+#### name
 
 > `static` **name**: `string` = `'skin'`
 
 Returns the name of the function. Function names are read-only and can not be changed.
 
-## Accessors
+### Accessors
 
-### fullSkinId
+#### fullSkinId
 
-#### Get Signature
+##### Get Signature
 
 > **get** **fullSkinId**(): `string`
 
-**Returns**: `string`
+###### Returns
 
-#### Set Signature
+`string`
+
+##### Set Signature
 
 > **set** **fullSkinId**(`v`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v (`string`)
+###### v
 
-**Returns**: `void`
+`string`
 
-**Inherited from**: [`fullSkinId`](../../lib/Storage/BedrockSkin.md#fullskinid)
+###### Returns
 
-### hasCapeData
+`void`
 
-#### Get Signature
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`fullSkinId`](../../lib/Storage/BedrockSkin.md#fullskinid)
+
+#### hasCapeData
+
+##### Get Signature
 
 > **get** **hasCapeData**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-**Inherited from**: [`hasCapeData`](../../lib/Storage/BedrockSkin.md#hascapedata)
+`boolean`
 
-### hasSkinData
+##### Inherited from
 
-#### Get Signature
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`hasCapeData`](../../lib/Storage/BedrockSkin.md#hascapedata)
+
+#### hasSkinData
+
+##### Get Signature
 
 > **get** **hasSkinData**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-**Inherited from**: [`hasSkinData`](../../lib/Storage/BedrockSkin.md#hasskindata)
+`boolean`
 
-### skinName
+##### Inherited from
 
-#### Get Signature
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`hasSkinData`](../../lib/Storage/BedrockSkin.md#hasskindata)
+
+#### skinName
+
+##### Get Signature
 
 > **get** **skinName**(): `string`
 
-**Returns**: `string`
+###### Returns
 
-#### Set Signature
+`string`
+
+##### Set Signature
 
 > **set** **skinName**(`v`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v (`string`)
+###### v
 
-**Returns**: `void`
+`string`
 
-**Inherited from**: [`skinName`](../../lib/Storage/BedrockSkin.md#skinname)
+###### Returns
 
-## Methods
+`void`
 
-### generateCapeId()
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`skinName`](../../lib/Storage/BedrockSkin.md#skinname)
+
+### Methods
+
+#### generateCapeId()
 
 > **generateCapeId**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-**Inherited from**: `BedrockSkin.generateCapeId`
+`void`
 
-### generateSkinId()
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`generateCapeId`](../../lib/Storage/BedrockSkin.md#generatecapeid)
+
+#### generateSkinId()
 
 > **generateSkinId**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-**Inherited from**: `BedrockSkin.generateSkinId`
+`void`
 
-### injector()
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`generateSkinId`](../../lib/Storage/BedrockSkin.md#generateskinid)
+
+#### injector()
 
 > **injector**(`player`): `void`
 
-**Parameters**:
+##### Parameters
 
-- player (`any`)
+###### player
 
-**Returns**: `void`
+`any`
 
-### load()
+##### Returns
+
+`void`
+
+#### load()
 
 > **load**(`skinPath`, `capePath`, `geometryPath`, `geometryIdentifier`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- skinPath (`string`)
-- capePath (`string`)
-- geometryPath (`string`)
-- geometryIdentifier (`string`)
+###### skinPath
 
-**Returns**: `Promise`\<`void`\>
+`string`
 
-**Inherited from**: `BedrockSkin.load`
+###### capePath
 
-### loadCape()
+`string`
+
+###### geometryPath
+
+`string`
+
+###### geometryIdentifier
+
+`string`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`load`](../../lib/Storage/BedrockSkin.md#load)
+
+#### loadCape()
 
 > **loadCape**(`pathToImage`, `capeId?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToImage (`any`)
-- capeId (`any`)
+###### pathToImage
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-**Inherited from**: `BedrockSkin.loadCape`
+###### capeId?
 
-### loadGeometry()
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`loadCape`](../../lib/Storage/BedrockSkin.md#loadcape)
+
+#### loadGeometry()
 
 > **loadGeometry**(`pathToJSON`, `identifier`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToJSON (`any`)
-- identifier (`any`)
+###### pathToJSON
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-**Inherited from**: `BedrockSkin.loadGeometry`
+###### identifier
 
-### loadSkin()
+`any`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`loadGeometry`](../../lib/Storage/BedrockSkin.md#loadgeometry)
+
+#### loadSkin()
 
 > **loadSkin**(`pathToImage`, `skinId?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToImage (`any`)
-- skinId (`any`)
+###### pathToImage
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-**Inherited from**: `BedrockSkin.loadSkin`
+###### skinId?
 
-### write()
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`loadSkin`](../../lib/Storage/BedrockSkin.md#loadskin)
+
+#### write()
 
 > **write**(`pathToWriteDir`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-**Inherited from**: `BedrockSkin.write`
+##### Returns
 
-### writeCape()
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`write`](../../lib/Storage/BedrockSkin.md#write)
+
+#### writeCape()
 
 > **writeCape**(`pathToWriteDir`, `fileName?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
-- fileName (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-**Inherited from**: `BedrockSkin.writeCape`
+###### fileName?
 
-### writeGeometry()
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`writeCape`](../../lib/Storage/BedrockSkin.md#writecape)
+
+#### writeGeometry()
 
 > **writeGeometry**(`pathToWriteDir`, `fileName?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
-- fileName (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-**Inherited from**: `BedrockSkin.writeGeometry`
+###### fileName?
 
-### writeSkin()
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`writeGeometry`](../../lib/Storage/BedrockSkin.md#writegeometry)
+
+#### writeSkin()
 
 > **writeSkin**(`pathToWriteDir`, `fileName?`): `Promise`\<`void`\>
 
-**Parameters**:
+##### Parameters
 
-- pathToWriteDir (`any`)
-- fileName (`any`)
+###### pathToWriteDir
 
-**Returns**: `Promise`\<`void`\>
+`any`
 
-**Inherited from**: `BedrockSkin.writeSkin`
+###### fileName?
 
-### copyFrom()
+`any` = `undefined`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`writeSkin`](../../lib/Storage/BedrockSkin.md#writeskin)
+
+#### copyFrom()
 
 > `static` **copyFrom**(`skin`): [`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin)
 
-**Parameters**:
+##### Parameters
 
-- skin (`any`)
+###### skin
 
-**Returns**: [`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin)
+`any`
 
-**Inherited from**: `BedrockSkin.copyFrom`
+##### Returns
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin)
+
+##### Inherited from
+
+[`BedrockSkin`](../../lib/Storage/BedrockSkin.md#bedrockskin).[`copyFrom`](../../lib/Storage/BedrockSkin.md#copyfrom)

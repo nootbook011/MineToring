@@ -4,371 +4,560 @@
 
 [minetoring](../../../README.md) / core/Storage/Binary/PalettedStorage
 
-# PalettedStorage
+## PalettedStorage
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new PalettedStorage**(`storage?`, `palette?`): [`PalettedStorage`](#palettedstorage)
 
-**Parameters**:
+##### Parameters
 
-- storage (`any`)
-- palette (`any`)
+###### storage?
 
-**Returns**: [`PalettedStorage`](#palettedstorage)
+`any` = `undefined`
 
-## Properties
+###### palette?
 
-### bitsPerBlock
+`any` = `undefined`
+
+##### Returns
+
+[`PalettedStorage`](#palettedstorage)
+
+### Properties
+
+#### bitsPerBlock
 
 > **bitsPerBlock**: `any`
 
-### blocksPerWord
+#### blocksPerWord
 
 > **blocksPerWord**: `any`
 
-### byteLength
+#### byteLength
 
 > **byteLength**: `any`
 
-### mask
+#### mask
 
 > **mask**: `any`
 
-### wordsCount
+#### wordsCount
 
 > **wordsCount**: `any`
 
-## Accessors
+### Accessors
 
-### isEmpty
+#### isEmpty
 
-#### Get Signature
+##### Get Signature
 
 > **get** **isEmpty**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-### palette
+`boolean`
 
-#### Get Signature
+#### palette
+
+##### Get Signature
 
 > **get** **palette**(): `any`[]
 
-**Returns**: `any`[]
+###### Returns
 
-#### Set Signature
+`any`[]
+
+##### Set Signature
 
 > **set** **palette**(`array`): `void`
 
-**Parameters**:
+###### Parameters
 
-- array (`any`[])
+###### array
 
-**Returns**: `void`
+`any`[]
 
-### storage
+###### Returns
 
-#### Get Signature
+`void`
+
+#### storage
+
+##### Get Signature
 
 > **get** **storage**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-#### Set Signature
+`any`
+
+##### Set Signature
 
 > **set** **storage**(`array`): `void`
 
-**Parameters**:
+###### Parameters
 
-- array (`any`)
+###### array
 
-**Returns**: `void`
+`any`
 
-## Methods
+###### Returns
 
-### create()
+`void`
+
+### Methods
+
+#### create()
 
 > **create**(`bitsPerBlock?`): [`PalettedStorage`](#palettedstorage)
 
-**Parameters**:
+##### Parameters
 
-- bitsPerBlock (`number`)
+###### bitsPerBlock?
 
-**Returns**: [`PalettedStorage`](#palettedstorage)
+`number` = `2`
 
-### forEach()
+##### Returns
+
+[`PalettedStorage`](#palettedstorage)
+
+#### forEach()
 
 > **forEach**(`callback`): `void`
 
-**Parameters**:
+##### Parameters
 
-- callback (`any`)
+###### callback
 
-**Returns**: `void`
+`any`
 
-### get()
+##### Returns
+
+`void`
+
+#### get()
 
 > **get**(`x`, `y`, `z`): `any`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `any`
+`any`
 
-### getBitIndex()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`any`
+
+#### getBitIndex()
 
 > **getBitIndex**(`x`, `y`, `z`): `number`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `number`
+`any`
 
-### getPaletteIndex()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`number`
+
+#### getPaletteIndex()
 
 > **getPaletteIndex**(`x`, `y`, `z`): `number`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `number`
+`any`
 
-### initBits()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`number`
+
+#### initBits()
 
 > **initBits**(`index`, `offset`, `data`): `void`
 
-**Parameters**:
+##### Parameters
 
-- index (`any`)
-- offset (`any`)
-- data (`any`)
+###### index
 
-**Returns**: `void`
+`any`
 
-### read()
+###### offset
+
+`any`
+
+###### data
+
+`any`
+
+##### Returns
+
+`void`
+
+#### read()
 
 > **read**(`stream`): `void`
 
-**Parameters**:
+##### Parameters
 
-- stream (`any`)
+###### stream
 
-**Returns**: `void`
+`any`
 
-### readBits()
+##### Returns
+
+`void`
+
+#### readBits()
 
 > **readBits**(`index`, `offset`): `number`
 
-**Parameters**:
+##### Parameters
 
-- index (`any`)
-- offset (`any`)
+###### index
 
-**Returns**: `number`
+`any`
 
-### search()
+###### offset
+
+`any`
+
+##### Returns
+
+`number`
+
+#### search()
 
 > **search**(`targetIds`): `false` \| `number`[]
 
-**Parameters**:
+##### Parameters
 
-- targetIds (`any`)
+###### targetIds
 
-**Returns**: `false` \| `number`[]
+`any`
 
-### set()
+##### Returns
+
+`false` \| `number`[]
+
+#### set()
 
 > **set**(`x`, `y`, `z`, `id`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
-- id (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-### setPaletteIndex()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### id
+
+`any`
+
+##### Returns
+
+`void`
+
+#### setPaletteIndex()
 
 > **setPaletteIndex**(`x`, `y`, `z`, `i`): `void`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
-- i (`any`)
+###### x
 
-**Returns**: `void`
+`any`
 
-### write()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### i
+
+`any`
+
+##### Returns
+
+`void`
+
+#### write()
 
 > **write**(`stream`): `void`
 
-**Parameters**:
+##### Parameters
 
-- stream (`any`)
+###### stream
 
-**Returns**: `void`
+`any`
 
-### writeBits()
+##### Returns
+
+`void`
+
+#### writeBits()
 
 > **writeBits**(`index`, `offset`, `data`): `void`
 
-**Parameters**:
+##### Parameters
 
-- index (`any`)
-- offset (`any`)
-- data (`any`)
+###### index
 
-**Returns**: `void`
+`any`
 
-### copyFrom()
+###### offset
+
+`any`
+
+###### data
+
+`any`
+
+##### Returns
+
+`void`
+
+#### copyFrom()
 
 > `static` **copyFrom**(`other`): [`PalettedStorage`](#palettedstorage)
 
-**Parameters**:
+##### Parameters
 
-- other (`any`)
+###### other
 
-**Returns**: [`PalettedStorage`](#palettedstorage)
+`any`
+
+##### Returns
+
+[`PalettedStorage`](#palettedstorage)
 
 ***
 
-# ProxyPalettedStorage
+## ProxyPalettedStorage
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new ProxyPalettedStorage**(`palettedStorage`): [`ProxyPalettedStorage`](#proxypalettedstorage)
 
-**Parameters**:
+##### Parameters
 
-- palettedStorage (`any`)
+###### palettedStorage
 
-**Returns**: [`ProxyPalettedStorage`](#proxypalettedstorage)
+`any`
 
-## Accessors
+##### Returns
 
-### isEmpty
+[`ProxyPalettedStorage`](#proxypalettedstorage)
 
-#### Get Signature
+### Accessors
+
+#### isEmpty
+
+##### Get Signature
 
 > **get** **isEmpty**(): `boolean`
 
-**Returns**: `boolean`
+###### Returns
 
-### palette
+`boolean`
 
-#### Get Signature
+#### palette
+
+##### Get Signature
 
 > **get** **palette**(): `any`[]
 
-**Returns**: `any`[]
+###### Returns
 
-### storage
+`any`[]
 
-#### Get Signature
+#### storage
+
+##### Get Signature
 
 > **get** **storage**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-## Methods
+`any`
 
-### create()
+### Methods
+
+#### create()
 
 > **create**(): [`PalettedStorage`](#palettedstorage)
 
-**Returns**: [`PalettedStorage`](#palettedstorage)
+##### Returns
 
-### forEach()
+[`PalettedStorage`](#palettedstorage)
+
+#### forEach()
 
 > **forEach**(`callback`): `void`
 
-**Parameters**:
+##### Parameters
 
-- callback (`any`)
+###### callback
 
-**Returns**: `void`
+`any`
 
-### get()
+##### Returns
+
+`void`
+
+#### get()
 
 > **get**(`x`, `y`, `z`): `any`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `any`
+`any`
 
-### getBitIndex()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`any`
+
+#### getBitIndex()
 
 > **getBitIndex**(`x`, `y`, `z`): `number`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `number`
+`any`
 
-### getPaletteIndex()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`number`
+
+#### getPaletteIndex()
 
 > **getPaletteIndex**(`x`, `y`, `z`): `number`
 
-**Parameters**:
+##### Parameters
 
-- x (`any`)
-- y (`any`)
-- z (`any`)
+###### x
 
-**Returns**: `number`
+`any`
 
-### readBits()
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+##### Returns
+
+`number`
+
+#### readBits()
 
 > **readBits**(`index`, `offset`): `number`
 
-**Parameters**:
+##### Parameters
 
-- index (`any`)
-- offset (`any`)
+###### index
 
-**Returns**: `number`
+`any`
 
-### search()
+###### offset
+
+`any`
+
+##### Returns
+
+`number`
+
+#### search()
 
 > **search**(`targetIds`): `false` \| `number`[]
 
-**Parameters**:
+##### Parameters
 
-- targetIds (`any`)
+###### targetIds
 
-**Returns**: `false` \| `number`[]
+`any`
 
-### write()
+##### Returns
+
+`false` \| `number`[]
+
+#### write()
 
 > **write**(`stream`): `void`
 
-**Parameters**:
+##### Parameters
 
-- stream (`any`)
+###### stream
 
-**Returns**: `void`
+`any`
+
+##### Returns
+
+`void`

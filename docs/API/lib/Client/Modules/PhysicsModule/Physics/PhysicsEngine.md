@@ -4,66 +4,86 @@
 
 [minetoring](../../../../../README.md) / lib/Client/Modules/PhysicsModule/Physics/PhysicsEngine
 
-# BedrockPhysicsEngine
+## BedrockPhysicsEngine
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockPhysicsEngine**(`bot`, `inputFlagsController`): [`BedrockPhysicsEngine`](#bedrockphysicsengine)
 
-**Parameters**:
+##### Parameters
 
-- bot (`any`)
-- inputFlagsController (`any`)
+###### bot
 
-**Returns**: [`BedrockPhysicsEngine`](#bedrockphysicsengine)
+`any`
 
-## Properties
+###### inputFlagsController
 
-### accel
+`any`
+
+##### Returns
+
+[`BedrockPhysicsEngine`](#bedrockphysicsengine)
+
+### Properties
+
+#### accel
 
 > **accel**: `number` = `0.0`
 
-### bot
+#### bot
 
 > **bot**: [`BedrockBot`](../../../BedrockBot.md#bedrockbot)
 
-### inertia
+#### inertia
 
 > **inertia**: `number` = `0.0`
 
-### inputFlagsController
+#### inputFlagsController
 
 > **inputFlagsController**: [`InputFlagsController`](InputFlags.md#inputflagscontroller)
 
-## Methods
+### Methods
 
-### getPlayerBB()
+#### getPlayerBB()
 
 > **getPlayerBB**(): [`AABB`](aabb.md#aabb)
 
-**Returns**: [`AABB`](aabb.md#aabb)
+##### Returns
 
-### getSurroundingBBs()
+[`AABB`](aabb.md#aabb)
+
+#### getSurroundingBBs()
 
 > **getSurroundingBBs**(`queryBB`, `dimension`): [`AABB`](aabb.md#aabb)[]
 
-**Parameters**:
+##### Parameters
 
-- queryBB (`any`)
-- dimension (`any`)
+###### queryBB
 
-**Returns**: [`AABB`](aabb.md#aabb)[]
+`any`
 
-### resetVelocityData()
+###### dimension
+
+`any`
+
+##### Returns
+
+[`AABB`](aabb.md#aabb)[]
+
+#### resetVelocityData()
 
 > **resetVelocityData**(): `void`
 
-**Returns**: `void`
+##### Returns
 
-### simulatePlayer()
+`void`
+
+#### simulatePlayer()
 
 > **simulatePlayer**(): `void`
 
-**Returns**: `void`
+##### Returns
+
+`void`

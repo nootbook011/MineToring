@@ -4,281 +4,426 @@
 
 [minetoring](../../README.md) / core/World/BedrockBlock
 
-# BedrockBlock
+## BedrockBlock
 
-## Extends
+### Extends
 
 - [`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies)
 
-## Constructors
+### Constructors
 
-### Constructor
+#### Constructor
 
 > **new BedrockBlock**(`registryOrVersion`): [`BedrockBlock`](#bedrockblock)
 
 Accepts a `BedrockRegistry` class or a string containing the game version for which the registry class is being created.
 
-**Parameters**:
+##### Parameters
 
-- registryOrVersion (`string` \| [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry)): A ready-made register or string of the game version.
+###### registryOrVersion
+
+`string` \| [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry)
+
+A ready-made register or string of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockBlock`](#bedrockblock)
+##### Returns
 
-**Inherited from**: [`BedrockDependencies`](BedrockRegistry.md#constructorbedrockdependencies)
+[`BedrockBlock`](#bedrockblock)
 
-## Properties
+##### Inherited from
 
-### id
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`constructor`](BedrockRegistry.md#constructor)
+
+### Properties
+
+#### id
 
 > **id**: `number` = `0`
 
-### nbt
+#### nbt
 
 > **nbt**: \{ \} = `{}`
 
-### plugins
+#### plugins
 
 > **plugins**: \{ \} = `{}`
 
-**Inherited from**: [`plugins`](BedrockRegistry.md#plugins)
+##### Inherited from
 
-### registry
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`plugins`](BedrockRegistry.md#plugins)
+
+#### registry
 
 > **registry**: [`BedrockRegistry`](BedrockRegistry.md#bedrockregistry) & `IndexedData`
 
 Register with game data from `minecraft-data`
 
-**Inherited from**: [`registry`](BedrockRegistry.md#registry)
+##### Inherited from
 
-### secondLayerId
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`registry`](BedrockRegistry.md#registry)
+
+#### secondLayerId
 
 > **secondLayerId**: `number` = `0`
 
-### stateId
+#### stateId
 
 > **stateId**: `any` = `undefined`
 
-## Accessors
+### Accessors
 
-### metadata
+#### metadata
 
-#### Get Signature
+##### Get Signature
 
 > **get** **metadata**(): `IndexedBlock`
 
-**Returns**: `IndexedBlock`
+###### Returns
 
-### name
+`IndexedBlock`
 
-#### Get Signature
+#### name
+
+##### Get Signature
 
 > **get** **name**(): `string`
 
-**Returns**: `string`
+###### Returns
 
-### position
+`string`
 
-#### Get Signature
+#### position
+
+##### Get Signature
 
 > **get** **position**(): \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
 
-**Returns**: \{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+###### Returns
 
-#### Set Signature
+\{ `x`: `any`; `y`: `any`; `z`: `any`; \}
+
+###### x
+
+> **x**: `any`
+
+###### y
+
+> **y**: `any`
+
+###### z
+
+> **z**: `any`
+
+##### Set Signature
 
 > **set** **position**(`v3`): `void`
 
-**Parameters**:
+###### Parameters
 
-- v3 (\{ `x`: `any`; `y`: `any`; `z`: `any`; \})
+###### v3
 
-**Returns**: `void`
+###### x
 
-### runtimeId
+`any`
 
-#### Get Signature
+###### y
+
+`any`
+
+###### z
+
+`any`
+
+###### Returns
+
+`void`
+
+#### runtimeId
+
+##### Get Signature
 
 > **get** **runtimeId**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-### secondLayerMetadata
+`any`
 
-#### Get Signature
+#### secondLayerMetadata
+
+##### Get Signature
 
 > **get** **secondLayerMetadata**(): `IndexedBlock`
 
-**Returns**: `IndexedBlock`
+###### Returns
 
-### secondLayerRuntimeId
+`IndexedBlock`
 
-#### Get Signature
+#### secondLayerRuntimeId
+
+##### Get Signature
 
 > **get** **secondLayerRuntimeId**(): `any`
 
-**Returns**: `any`
+###### Returns
 
-### states
+`any`
 
-#### Get Signature
+#### states
+
+##### Get Signature
 
 > **get** **states**(): `object`
 
-**Returns**: `object`
+###### Returns
 
-### version
+`object`
 
-#### Get Signature
+#### version
+
+##### Get Signature
 
 > **get** **version**(): `string`
 
 provides the current version of `.registry` inside the class.
 
-**Returns**: `string`
+###### Returns
 
-**Inherited from**: [`version`](BedrockRegistry.md#version)
+`string`
 
-## Methods
+##### Inherited from
 
-### create()
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`version`](BedrockRegistry.md#version)
+
+### Methods
+
+#### create()
 
 > **create**(`id`, `secondLayerId`, `nbt`, `isRuntime?`): [`BedrockBlock`](#bedrockblock)
 
-**Parameters**:
+##### Parameters
 
-- id (`any`)
-- secondLayerId (`any`)
-- nbt (`any`)
-- isRuntime (`boolean`)
+###### id
 
-**Returns**: [`BedrockBlock`](#bedrockblock)
+`any`
 
-### getOrLoadPlugin()
+###### secondLayerId
+
+`any`
+
+###### nbt
+
+`any`
+
+###### isRuntime?
+
+`boolean` = `false`
+
+##### Returns
+
+[`BedrockBlock`](#bedrockblock)
+
+#### getOrLoadPlugin()
 
 > **getOrLoadPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
 Returns the plugin if it is loaded, otherwise it loads it.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.getOrLoadPlugin`
+`T`
 
-### getPlugin()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`getOrLoadPlugin`](BedrockRegistry.md#getorloadplugin)
+
+#### getPlugin()
 
 > **getPlugin**\<`T`\>(`plugin`, `name?`): `InstanceType`\<`T`\>
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name? (`string`)
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.getPlugin`
+`T`
 
-### hasPlugin()
+###### name?
+
+`string` = `undefined`
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`getPlugin`](BedrockRegistry.md#getplugin)
+
+#### hasPlugin()
 
 > **hasPlugin**(`plugin`, `name?`): `boolean`
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name (`any`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockDependencies.hasPlugin`
+###### name?
 
-### init()
+`any` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`hasPlugin`](BedrockRegistry.md#hasplugin)
+
+#### init()
 
 > **init**(`version`): [`BedrockBlock`](#bedrockblock)
 
 Initializes the `BedrockRegistry` class in `.registry` for the specified game version.
 
-**Parameters**:
+##### Parameters
 
-- version (`string`): String of the game version.
+###### version
+
+`string`
+
+String of the game version.
 
 **Important:** versions of the game **without their own protocol versions** are **not supported**.
 Please specify the **exact version** in which the corresponding **protocol was added.**
 - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
 
-**Returns**: [`BedrockBlock`](#bedrockblock)
+##### Returns
 
-**Inherited from**: `BedrockDependencies.init`
+[`BedrockBlock`](#bedrockblock)
 
-### loadPlugin()
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`init`](BedrockRegistry.md#init)
+
+#### loadPlugin()
 
 > **loadPlugin**\<`T`\>(`plugin`, `name`, `safeLoad?`): `InstanceType`\<`T`\>
 
 Loads a single plugin into the BedrockPlugins instance.
 
-**Type Parameters**:
+##### Type Parameters
 
-- T extends new (...`args`) => `any`
+###### T
 
-**Parameters**:
+`T` *extends* new (...`args`) => `any`
 
-- plugin (`T`)
-- name (`string`)
-- safeLoad? (`boolean`): If a plugin with that name has already been loaded, returns false and does not overwrite it.
+##### Parameters
 
-**Returns**: `InstanceType`\<`T`\>
+###### plugin
 
-**Inherited from**: `BedrockDependencies.loadPlugin`
+`T`
 
-### loadPlugins()
+###### name
+
+`string`
+
+###### safeLoad?
+
+`boolean` = `false`
+
+If a plugin with that name has already been loaded, returns false and does not overwrite it.
+
+##### Returns
+
+`InstanceType`\<`T`\>
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`loadPlugin`](BedrockRegistry.md#loadplugin)
+
+#### loadPlugins()
 
 > **loadPlugins**(`plugins`): `void`
 
 Loads multiple plugins into the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugins (`any`[] \| `Record`\<`string`, `any`\>): An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
+###### plugins
 
-**Returns**: `void`
+`any`[] \| `Record`\<`string`, `any`\>
 
-**Inherited from**: `BedrockDependencies.loadPlugins`
+An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
 
-### unloadPlugin()
+##### Returns
+
+`void`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`loadPlugins`](BedrockRegistry.md#loadplugins)
+
+#### unloadPlugin()
 
 > **unloadPlugin**(`plugin`, `name?`): `boolean`
 
 Unloads a plugin from the BedrockPlugins instance.
 
-**Parameters**:
+##### Parameters
 
-- plugin (`any`)
-- name? (`string`)
+###### plugin
 
-**Returns**: `boolean`
+`any`
 
-**Inherited from**: `BedrockDependencies.unloadPlugin`
+###### name?
 
-### copyFrom()
+`string` = `undefined`
+
+##### Returns
+
+`boolean`
+
+##### Inherited from
+
+[`BedrockDependencies`](BedrockRegistry.md#bedrockdependencies).[`unloadPlugin`](BedrockRegistry.md#unloadplugin)
+
+#### copyFrom()
 
 > `static` **copyFrom**(`Block`): [`BedrockBlock`](#bedrockblock)
 
-**Parameters**:
+##### Parameters
 
-- Block (`any`)
+###### Block
 
-**Returns**: [`BedrockBlock`](#bedrockblock)
+`any`
+
+##### Returns
+
+[`BedrockBlock`](#bedrockblock)
