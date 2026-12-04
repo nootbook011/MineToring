@@ -1,21 +1,15 @@
-import { PalettedStorage } from "#Core/Storage/Binary/PalettedStorage";
-import { BedrockSubChunk } from "./BedrockSubChunk.js";
-import { BedrockBlock } from "./BedrockBlock.js";
-export declare class BedrockChunk {
-    #private;
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry: import("#Core/World/BedrockRegistry").BedrockRegistryInstance;
+export class BedrockChunk extends BedrockDependencies {
     dimension: number;
     biomes: {};
     subChunks: {};
-    get position(): {
-        x: any;
-        z: any;
-    };
     set position(v2: {
         x: any;
         z: any;
     });
+    get position(): {
+        x: any;
+        z: any;
+    };
     get from(): {
         x: any;
         y: any;
@@ -26,8 +20,6 @@ export declare class BedrockChunk {
         y: any;
         z: any;
     };
-    constructor(registryOrVersion: any);
-    init(version: any): this;
     create(x: any, z: any, dimension: any): this;
     get hasBiomes(): boolean;
     get hasSubChunks(): boolean;
@@ -100,9 +92,14 @@ export declare class BedrockChunk {
     setBlock(x: any, y: any, z: any, block: any): void;
     getBlockId(x: any, y: any, z: any, l: any): any;
     setBlockId(x: any, y: any, z: any, l: any, id: any): void;
-    getBlockEntity(x: any, y: any, z: any): object;
+    getBlockEntity(x: any, y: any, z: any): any;
     hasBlockEntity(x: any, y: any, z: any): boolean;
     deleteBlockEntity(x: any, y: any, z: any): boolean;
     setBlockEntity(x: any, y: any, z: any, rawNBT: any): void;
+    #private;
 }
+import { BedrockDependencies } from "#Core/World/BedrockRegistry";
+import { BedrockSubChunk } from "./BedrockSubChunk.js";
+import { PalettedStorage } from "#Core/Storage/Binary/PalettedStorage";
+import { BedrockBlock } from "./BedrockBlock.js";
 //# sourceMappingURL=BedrockChunk.d.ts.map

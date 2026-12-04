@@ -1,12 +1,8 @@
-import { BedrockPlugins } from '#Core/Storage/BedrockPlugins';
-import { BedrockRegistry } from "#Core/World/BedrockRegistry"
+import { BedrockDependencies } from "#Core/World/BedrockRegistry"
 import { V3, Vector3 } from '#Core/Storage/BedrockVectors';
 import { hasData } from "#extra/extraFunctions";
 
-export class BedrockBlock extends BedrockPlugins {
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry
-    
+export class BedrockBlock extends BedrockDependencies {
     id = 0
     secondLayerId = 0
     stateId = undefined
@@ -41,17 +37,6 @@ export class BedrockBlock extends BedrockPlugins {
         newBlock.nbt = structuredClone(Block.nbt)
 
         return newBlock
-    }
-
-    constructor(registryOrVersion) {
-        super()
-        if (!registryOrVersion) return
-        if (typeof registryOrVersion == "string") this.init(registryOrVersion)
-        else this.registry = registryOrVersion
-    }
-    init(version) {
-        this.registry = new BedrockRegistry(version)
-        return this
     }
 
     create(id, secondLayerId, nbt, isRuntime = false) {

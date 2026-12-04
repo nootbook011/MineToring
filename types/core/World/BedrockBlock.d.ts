@@ -1,8 +1,5 @@
-import { BedrockPlugins } from '#Core/Storage/BedrockPlugins';
-export declare class BedrockBlock extends BedrockPlugins {
-    #private;
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry: import("#Core/World/BedrockRegistry").BedrockRegistryInstance;
+export class BedrockBlock extends BedrockDependencies {
+    static copyFrom(Block: any): BedrockBlock;
     id: number;
     secondLayerId: number;
     stateId: any;
@@ -13,19 +10,18 @@ export declare class BedrockBlock extends BedrockPlugins {
     get name(): string;
     get runtimeId(): any;
     get secondLayerRuntimeId(): any;
-    get position(): {
-        x: any;
-        y: any;
-        z: any;
-    };
     set position(v3: {
         x: any;
         y: any;
         z: any;
     });
-    static copyFrom(Block: any): BedrockBlock;
-    constructor(registryOrVersion: any);
-    init(version: any): this;
+    get position(): {
+        x: any;
+        y: any;
+        z: any;
+    };
     create(id: any, secondLayerId: any, nbt: any, isRuntime?: boolean): this;
+    #private;
 }
+import { BedrockDependencies } from "#Core/World/BedrockRegistry";
 //# sourceMappingURL=BedrockBlock.d.ts.map

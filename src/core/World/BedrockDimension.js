@@ -1,5 +1,4 @@
-import { BedrockPlugins } from "#Core/Storage/BedrockPlugins";
-import { BedrockRegistry } from "#Core/World/BedrockRegistry";
+import { BedrockDependencies } from "#Core/World/BedrockRegistry";
 import { EventEmitter } from 'node:events'
 import { ChunkAccessError } from "#extra/errors";
 import { BedrockChunk } from "./BedrockChunk.js";
@@ -8,31 +7,22 @@ import { Vector2, Vector3, V3 } from "#Core/Storage/BedrockVectors";
 import { showValue } from "#extra/extraFunctions";
 
 /**
- * @typedef {import("#Core/Storage/BedrockVectors").V3type} V3type
+ * @typedef {0|1|2} dimensionIdsType  
+ * - 0 - overworld
+ * - 1 - nether
+ * - 2 - the end
  */
 
-export class BedrockDimension extends BedrockPlugins {
+export class BedrockDimension extends BedrockDependencies {
     #id = 0
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry
 
     events = new EventEmitter()
     /** @type {Map<number, BedrockChunk>} */
     map = new Map()
 
+    /** @type {dimensionIdsType} */
     get id() { return this.#id }
     set id(id) { if (typeof id == 'number') this.#id = id; else throw new TypeError(`Expected number, received: ${typeof id}`) }
-
-    constructor(registryOrVersion) {
-        super()
-        if (!registryOrVersion) return
-        if (typeof registryOrVersion == "string") this.init(registryOrVersion)
-        else this.registry = registryOrVersion
-    }
-    init(version) {
-        this.registry = new BedrockRegistry(version)
-        return this
-    }
 
     create(id) {
         if (!this.registry) throw new TypeError(`Initialize dependencies using .init() method first.`)
@@ -212,6 +202,10 @@ export class BedrockDimension extends BedrockPlugins {
     }
 
     /**
+     * @typedef {import("#Core/Storage/BedrockVectors").Vector3type} V3type
+     */
+
+    /**
      * Returns generator with all the blocks in the area.
      * @param {V3type} from - World coordinates of area angle.
      * @param {V3type} to - World coordinates of area angle.
@@ -276,7 +270,7 @@ export class BedrockDimension extends BedrockPlugins {
         for (let y = minSubChunk.y; y <= maxSubChunk.y; y++) {
             for (let x = minSubChunk.x; x <= maxSubChunk.x; x++) {
                 for (let z = minSubChunk.z; z <= maxSubChunk.z; z++) {
-                    const subChunk = this.getChunk(x, z)?.getSubChunk(y)
+                    const subChunk = this.getChunk(x, z)?.getSubChunk?.(y)
                     if (!subChunk?.hasBlocks) continue
                     const { x: dx, y: dy, z: dz } = subChunk.from
 

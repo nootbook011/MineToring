@@ -1,0 +1,15 @@
+{
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "readme": "none",
+  "out": "./docs/API",
+  "plugin": ["typedoc-plugin-markdown", "./docs/simple-theme.js"],
+  "theme": "simple-markdown",
+  "router": "module",
+  "hidePageTitle": true,
+  "hideGroupHeadings": true,
+  "disableSources": true,
+  "disableGit": true,
+  "expandObjects": true,
+  "sourceLinkTemplate": "/src/{path}#L{line}",
+}

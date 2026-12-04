@@ -1,5 +1,4 @@
-export declare class BedrockAttributes {
-    #private;
+export class BedrockAttributes {
     static name: string;
     /** @type {{string: {min: number, max: number, value: number, modifiers: Array }}} */
     attributes: {
@@ -34,5 +33,6 @@ export declare class BedrockAttributes {
             modifiers: any[];
         };
     };
+    #private;
 }
 //# sourceMappingURL=BedrockAttributes.d.ts.map

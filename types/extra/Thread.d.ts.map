@@ -1,1 +1,1 @@
-{"version":3,"file":"Thread.d.ts","sourceRoot":"","sources":["../../src/extra/Thread.js"],"names":[],"mappings":"AAAA,qBAAa,MAAM;;IAIf,IAAI,MAAM,WAAgD;IAE1D,IAAI,QAUH;IACD,IAAI,CAAC,KAAK,KAAA,QAA8B;IACxC,KAAK,SAGJ;IAEA,CAAC,MAAM,CAAC,QAAQ,CAAC,kCAGjB;CACJ"}
+{"version":3,"file":"Thread.d.ts","sourceRoot":"","sources":["../../src/extra/Thread.js"],"names":[],"mappings":"AAAA;IAII,qBAA0D;IAE1D,YAUC;IACD,uBAAwC;IACxC,cAGC;IAED,mDAGC;;CACJ"}

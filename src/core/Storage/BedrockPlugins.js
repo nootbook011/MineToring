@@ -5,9 +5,10 @@ export class BedrockPlugins {
 
     /**
      * Unloads a plugin from the BedrockPlugins instance.
-     * @param {*} plugin 
+     * @param plugin 
+     * @param {string|undefined} [name] 
      */
-    unloadPlugin(plugin, name) {
+    unloadPlugin(plugin, name = undefined) {
         name ??= plugin?.name ?? plugin?.constructor?.name
         if (!name || !plugin) return false
         if (!this.plugins[name]) return true
@@ -28,7 +29,7 @@ export class BedrockPlugins {
      * 
      * @template {new (...args: any[]) => any} T
      * @param {T} plugin
-     * @param {string} [name]
+     * @param {string|undefined} [name]
      * @returns {InstanceType<T>|undefined}
      */
     getPlugin(plugin, name = undefined) { return this.plugins[name ?? plugin?.name ?? plugin?.constructor?.name] }
@@ -39,7 +40,7 @@ export class BedrockPlugins {
      * Returns the plugin if it is loaded, otherwise it loads it.
      * @template {new (...args: any[]) => any} T
      * @param {T} plugin
-     * @param {string} [name]
+     * @param {string|undefined} [name]
      * @returns {InstanceType<T>}
      */
     getOrLoadPlugin(plugin, name = undefined) {
@@ -50,7 +51,7 @@ export class BedrockPlugins {
      * Loads a single plugin into the BedrockPlugins instance.
      * @template {new (...args: any[]) => any} T
      * @param {T} plugin 
-     * @param {string} name 
+     * @param {string|undefined} name 
      * @param {boolean} [safeLoad=false] If a plugin with that name has already been loaded, returns false and does not overwrite it.
      * @returns {InstanceType<T>}
      */
@@ -75,13 +76,14 @@ export class BedrockPlugins {
             }
         }
 
+        this.unloadPlugin(plugin, name)
         this.plugins[name] = plugin
         return plugin
     }
 
     /**
      * Loads multiple plugins into the BedrockPlugins instance.
-     * @param {object|Array} plugins - An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
+     * @param {Record<string, any>|Array<any>} plugins - An object with plugin names as keys and plugin instances as values, or an array of plugin instances.
      */
     loadPlugins(plugins) {
         if (plugins.constructor === Object) {

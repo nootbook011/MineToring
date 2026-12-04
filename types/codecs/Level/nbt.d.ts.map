@@ -1,1 +1,1 @@
-{"version":3,"file":"nbt.d.ts","sourceRoot":"","sources":["../../../src/codecs/Level/nbt.js"],"names":[],"mappings":"AAMA;;GAEG;AACH,qBAAa,aAAa;;IACtB,MAAM,CAAC,MAAM,CAAC,MAAM,KAAA;;;;MAOnB;IACD,MAAM,CAAC,MAAM,CAAC,MAAM,KAAA,uBAQnB;CA6HJ;AAED,wBAAgB,6BAA6B,CAAC,IAAI,KAAA,EAAE,MAAM,KAAA,UAazD"}
+{"version":3,"file":"nbt.d.ts","sourceRoot":"","sources":["../../../src/codecs/Level/nbt.js"],"names":[],"mappings":"AAyJA,8EAaC;AAhKD;;GAEG;AACH;IACI;;;;MAOC;IACD,gDAQC;IAGD;;;;MAOC;IACD,qCAIC;IACD,mDA8CC;IAGD,6CAOC;IACD,iDAKC;IACD,gEA6CC;CACJ"}

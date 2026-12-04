@@ -1,21 +1,16 @@
-import { BedrockPlugins } from "#Core/Storage/BedrockPlugins";
-import { EventEmitter } from 'node:events';
-import { BedrockChunk } from "./BedrockChunk.js";
-export type V3type = import("#Core/Storage/BedrockVectors").V3type;
 /**
- * @typedef {import("#Core/Storage/BedrockVectors").V3type} V3type
+ * @typedef {0|1|2} dimensionIdsType
+ * - 0 - overworld
+ * - 1 - nether
+ * - 2 - the end
  */
-export declare class BedrockDimension extends BedrockPlugins {
-    #private;
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry: import("#Core/World/BedrockRegistry").BedrockRegistryInstance;
+export class BedrockDimension extends BedrockDependencies {
     events: EventEmitter<any>;
     /** @type {Map<number, BedrockChunk>} */
     map: Map<number, BedrockChunk>;
-    get id(): number;
-    set id(id: number);
-    constructor(registryOrVersion: any);
-    init(version: any): this;
+    set id(id: dimensionIdsType);
+    /** @type {dimensionIdsType} */
+    get id(): dimensionIdsType;
     create(id: any): this;
     isYInDimensionBounds(y: any): boolean;
     getOrCreateChunk(x: any, z: any): BedrockChunk;
@@ -53,7 +48,7 @@ export declare class BedrockDimension extends BedrockPlugins {
      * @param {number} [l=0] - layer of block
      * @returns {import('minecraft-data').IndexedBlock|undefined}
      */
-    getBlockMetadata(x: number, y: number, z: number, l?: number): import('minecraft-data').IndexedBlock | undefined;
+    getBlockMetadata(x: number, y: number, z: number, l?: number): import("minecraft-data").IndexedBlock | undefined;
     /**
      * Returns RuntimeId of the block at the world coordinates
      * @param {number} x
@@ -64,7 +59,7 @@ export declare class BedrockDimension extends BedrockPlugins {
      */
     getBlockId(x: number, y: number, z: number, l?: number): number | undefined;
     setBlockId(x: any, y: any, z: any, l: any, id: any): void;
-    getBlockEntity(x: any, y: any, z: any): object;
+    getBlockEntity(x: any, y: any, z: any): any;
     hasBlockEntity(x: any, y: any, z: any): boolean;
     setBlockEntity(x: any, y: any, z: any, rawNBT: any): void;
     deleteBlockEntity(x: any, y: any, z: any): boolean;
@@ -79,11 +74,14 @@ export declare class BedrockDimension extends BedrockPlugins {
     getBiomeId(x: any, y: any, z: any): any;
     setBiomeId(x: any, y: any, z: any, id: any): void;
     /**
+     * @typedef {import("#Core/Storage/BedrockVectors").Vector3type} V3type
+     */
+    /**
      * Returns generator with all the blocks in the area.
      * @param {V3type} from - World coordinates of area angle.
      * @param {V3type} to - World coordinates of area angle.
      */
-    getBlocks(from: V3type, to: V3type): {
+    getBlocks(from: import("#Core/Storage/BedrockVectors").Vector3type, to: import("#Core/Storage/BedrockVectors").Vector3type): {
         iterator: Generator<{
             x: any;
             y: any;
@@ -97,7 +95,7 @@ export declare class BedrockDimension extends BedrockPlugins {
      * @param {V3type} from - Coordinates of the search angle.
      * @param {V3type} to - Coordinates of the search angle.
      */
-    findBlocks(targetsIds: Set<number>, from: V3type, to: V3type): {
+    findBlocks(targetsIds: Set<number>, from: import("#Core/Storage/BedrockVectors").Vector3type, to: import("#Core/Storage/BedrockVectors").Vector3type): {
         iterator: Generator<{
             x: any;
             y: any;
@@ -105,5 +103,15 @@ export declare class BedrockDimension extends BedrockPlugins {
         }, void, unknown>;
         length: number;
     };
+    #private;
 }
+/**
+ * - 0 - overworld
+ * - 1 - nether
+ * - 2 - the end
+ */
+export type dimensionIdsType = 0 | 1 | 2;
+import { BedrockDependencies } from "#Core/World/BedrockRegistry";
+import { EventEmitter } from 'node:events';
+import { BedrockChunk } from "./BedrockChunk.js";
 //# sourceMappingURL=BedrockDimension.d.ts.map

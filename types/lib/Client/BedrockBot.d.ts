@@ -1,12 +1,4 @@
-import { BedrockWorld } from '#World/BedrockWorld';
-import { PlayerList } from '#lib/Storage/PlayerList';
-import { BaseBedrockBot } from '#Client/BaseBedrockBot';
-import { ActionsModule } from './Modules/ActionsModule.js';
-import { BedrockProtocolIO } from '#lib/BedrockProtocolIO';
-import { SkinManager } from './Modules/SkinManager/SkinManager.js';
-import { ChatModule } from './Modules/ChatModule.js';
-export declare class BedrockBot extends BaseBedrockBot {
-    #private;
+export class BedrockBot extends BaseBedrockBot {
     /** @type {BedrockProtocolIO} */
     protocol: BedrockProtocolIO;
     /** @type {PlayerList} */
@@ -22,5 +14,13 @@ export declare class BedrockBot extends BaseBedrockBot {
     /** @type {ActionsModule} */
     actions: ActionsModule;
     workDir: any;
+    #private;
 }
+import { BaseBedrockBot } from '#Client/BaseBedrockBot';
+import { BedrockProtocolIO } from '#lib/BedrockProtocolIO';
+import { PlayerList } from '#lib/Storage/PlayerList';
+import { BedrockWorld } from '#World/BedrockWorld';
+import { SkinManager } from './Modules/SkinManager/SkinManager.js';
+import { ChatModule } from './Modules/ChatModule.js';
+import { ActionsModule } from './Modules/ActionsModule.js';
 //# sourceMappingURL=BedrockBot.d.ts.map

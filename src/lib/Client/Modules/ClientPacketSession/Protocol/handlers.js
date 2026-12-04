@@ -3,7 +3,7 @@ import { BedrockPlayer } from "#World/Entities/BedrockPlayer"
 import { BedrockItemEntity } from "#World/Entities/BedrockItemEntity"
 import { BedrockAttributes } from "#Core/Modules/BedrockAttributes"
 import { ByteStream } from "#Core/Storage/Binary/ByteStream"
-import { GAMEMODES } from "#Core/Storage/constants"
+import { gameModes, gameModesById } from "#Core/Storage/constants"
 import { ChunkBiomesCodec, ChunkBorderBlocksCodec } from "#codecs/Network/chunk"
 import { SubChunkBlocksEntityCodec, SubChunkCodec } from "#codecs/Network/subchunk"
 import { ChunkAccessError } from "#extra/errors"
@@ -93,7 +93,7 @@ export function loadPacketHandlers(protocol, bot) {
 
             world.create({
                 name: world_name,
-                defaultGamemode: GAMEMODES[world_gamemode],
+                defaultGamemode: gameModes[world_gamemode],
                 difficulty: difficulty,
                 hardcore: hardcore,
                 spawnWithMap: map_enabled,
@@ -136,8 +136,8 @@ export function loadPacketHandlers(protocol, bot) {
             BPlayer.yaw = rotation.z
 
             BPlayer.permission = permission_level
-            BPlayer.gamemode = GAMEMODES.reverse[player_gamemode] == GAMEMODES.fallback
-                ? world.settings.defaultGamemode ?? GAMEMODES.survival
+            BPlayer.gamemode = gameModesById[player_gamemode] == gameModes.fallback
+                ? world.settings.defaultGamemode ?? gameModes.survival
                 : player_gamemode
             BPlayer.enchantmentSeed = enchantment_seed
 
@@ -193,8 +193,8 @@ export function loadPacketHandlers(protocol, bot) {
         BPlayer.updateAbilities(parsePlayerAbilities(abilities))
 
         BPlayer.permission = permission_level
-        BPlayer.gamemode = gamemode == GAMEMODES.fallback
-            ? world.settings.defaultGamemode ?? GAMEMODES.survival
+        BPlayer.gamemode = gamemode == gameModes.fallback
+            ? world.settings.defaultGamemode ?? gameModes.survival
             : gamemode
         BPlayer.device = {
             id: device_id,
@@ -276,7 +276,7 @@ export function loadPacketHandlers(protocol, bot) {
 
     l('update_abilities', (p) => {
         const { permission_level, abilities, entity_unique_id } = p
-        const player = bot?.playerList?.getByUniqueId(entity_unique_id)
+        const player = bot.playerList.getByUniqueId(entity_unique_id)
         if (!player?.isValid) return
 
         player.permission = permission_level
@@ -297,7 +297,7 @@ export function loadPacketHandlers(protocol, bot) {
         // but we don't read it.
         // If they are needed, we still have a codec to read them.
         if (cache_enabled)
-            blobsManager.query(blobs?.hashes[0], (payload) => ChunkBiomesCodec.decode(payload, BChunk))
+            blobsManager.query(blobs?.hashes?.[0], (payload) => ChunkBiomesCodec.decode(payload, BChunk))
         else ChunkBiomesCodec.decode(payload, BChunk)
     })
 
@@ -501,7 +501,7 @@ export function loadPacketHandlers(protocol, bot) {
 
     l('player_skin', (p) => {
         const { uuid, skin } = p
-        const player = playerList?.getByUUID(uuid)
+        const player = playerList?.getByUUID?.(uuid)
         if (!player?.isValid) return
 
         parseNetworkSkin(skin, player.skin)

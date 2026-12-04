@@ -1,45 +1,61 @@
-import { BedrockSession, CustomPClient } from './CustomPClient.js';
-import { EventEmitter } from 'node:events';
-import { BedrockPlugins } from "#Core/Storage/BedrockPlugins";
-import baseOptions from "./Options.js";
-import { PacketController } from './Modules/PacketController.js';
-export declare const statusList: Readonly<{
-    reverse: Readonly<{
-        0: "Disconnected";
-        1: "Connecting";
-        2: "Connect";
-        3: "Spawned";
-    }>;
+/**
+ * All the statuses of the bot, where the names are the keys and the status indexes are the values.
+ */
+export type statusList = number;
+/**
+ * All the statuses of the bot, where the names are the keys and the status indexes are the values.
+ * @enum {number}
+ */
+export const statusList: Readonly<{
     Disconnected: 0;
     Connecting: 1;
     Connect: 2;
     Spawned: 3;
 }>;
-export type DeepPartial<T> = T extends object ? {
-    [P in keyof T]?: DeepPartial<T[P]>;
-} : T;
-export declare class BaseBedrockBot extends BedrockPlugins {
-    #private;
+/**
+ * All the statuses of the bot, where the names are indexes of statuses and the keys are string names.
+ */
+export type statusListById = string;
+/**
+ * All the statuses of the bot, where the names are indexes of statuses and the keys are string names.
+ * @enum {string}
+ */
+export const statusListById: Readonly<{
+    readonly 0: "Disconnected";
+    readonly 1: "Connecting";
+    readonly 2: "Connect";
+    readonly 3: "Spawned";
+}>;
+/**
+ * Main class for bots.
+ *
+ * Implements a headless client that connects to the target Minecraft Bedrock Edition server
+ * and allows you to send and receive game protocol packets to interact with the server.
+ *
+ * - It has a built-in status machine.
+ * - Saves the offline session of the bot for the server.
+ * - Allows you to reconnect to the server without recreating the class.
+ * - Uses a custom low-level `Client` class from the `bedrock-protocol` library
+ */
+export class BaseBedrockBot extends BedrockPlugins {
     static statusList: Readonly<{
-        reverse: Readonly<{
-            0: "Disconnected";
-            1: "Connecting";
-            2: "Connect";
-            3: "Spawned";
-        }>;
         Disconnected: 0;
         Connecting: 1;
         Connect: 2;
         Spawned: 3;
     }>;
     get isInit(): boolean;
-    /** @type {CustomPClient} */
+    /**
+     * Low-level `bedrock-protocol` client, it is not recommended to change anything if you do not know what it does.
+     * @type {CustomPClient}
+     */
     client: CustomPClient;
-    /** @type {import("#World/BedrockRegistry").BedrockRegistryInstance} */
+    /** @type {import("#World/BedrockRegistry").BedrockRegistryInstance}  */
     registry: import("#World/BedrockRegistry").BedrockRegistryInstance;
     /** @type {BedrockSession} */
     session: BedrockSession;
     status: 0;
+    /** Version of the target server, only those versions that have their own protocol version. */
     version: any;
     options: {
         offline: boolean;
@@ -52,7 +68,7 @@ export declare class BaseBedrockBot extends BedrockPlugins {
             officialSkinName: string;
             skinPath: string;
             capePath: string;
-            armSize: 'wide' | 'slim';
+            armSize: "wide" | "slim";
         };
         physics: boolean;
         settings: {
@@ -79,18 +95,53 @@ export declare class BaseBedrockBot extends BedrockPlugins {
     updateOptions(optionsInput: any): void;
     events: EventEmitter<any>;
     packets: PacketController;
+    /** Custom fields of the client's login packet, is not recommended to be changed if you do not know what it does. */
     customLoginPacket: {};
     get username(): string;
     /**
      * @template T
-     * @typedef {T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T} DeepPartial
+     * @typedef {T extends Record<string, any> ? { [P in keyof T]?: DeepPartial<T[P]> } : T} DeepPartial
      */
     /**
      * Initializes the bot with the provided options and plugins. This method sets up the bot's version, initializes plugins, and prepares the client for connection.
      * @param {DeepPartial<typeof baseOptions>} options - Configuration options for the bot.
      * @param {Array} plugins - Array with custom plugins
      */
-    init(options?: DeepPartial<typeof baseOptions>, plugins?: any[]): Promise<void>;
+    init(options?: {
+        offline?: boolean;
+        version?: string;
+        host?: string;
+        port?: number;
+        username?: string;
+        botDir?: string;
+        skin?: {
+            officialSkinName?: string;
+            skinPath?: string;
+            capePath?: string;
+            armSize?: "wide" | "slim";
+        };
+        physics?: boolean;
+        settings?: {
+            viewDistance?: number;
+            cache?: boolean;
+        };
+        chatHistorySize?: number;
+        session?: {
+            uuid?: string;
+            pfid?: string;
+            xuid?: string;
+            ssignid?: string;
+        };
+        pingBeforeConnect?: boolean;
+        clientConnectTimeout?: number;
+        loadingTimeout?: number;
+        fastLoading?: boolean;
+        ignoreProtocolErrors?: boolean;
+        logging?: {
+            level?: number;
+            logToFile?: boolean;
+        };
+    }, plugins?: any[]): Promise<void>;
     createAndInitNewClient(): void;
     /**
      * Logs a message with the specified type and log level. The log is created using the Logger plugin, printed to the console, and written to a file if configured.
@@ -104,6 +155,7 @@ export declare class BaseBedrockBot extends BedrockPlugins {
      */
     log(type: string, message: string, logLevel?: number): void;
     waitUntilDisconnect(): Promise<any>;
+    waitUntilConnecting(): Promise<any>;
     waitUntilConnect(): Promise<any>;
     waitUntilSpawn(): Promise<any>;
     /**
@@ -119,5 +171,11 @@ export declare class BaseBedrockBot extends BedrockPlugins {
      * @returns {Promise<import("bedrock-protocol").ServerAdvertisement>}
      */
     ping(): Promise<import("bedrock-protocol").ServerAdvertisement>;
+    #private;
 }
+import { BedrockPlugins } from "#Core/Storage/BedrockPlugins";
+import { CustomPClient } from './CustomPClient.js';
+import { BedrockSession } from './CustomPClient.js';
+import { EventEmitter } from 'node:events';
+import { PacketController } from './Modules/PacketController.js';
 //# sourceMappingURL=BaseBedrockBot.d.ts.map

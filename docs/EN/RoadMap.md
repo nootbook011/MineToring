@@ -1,41 +1,24 @@
-# MineToring - Roadmap
+# Roadmap
 
-Our goal is to create a stable, extensible, and high-performance Node.js client for **Minecraft Bedrock Edition**.
+We are building a stable **OOP framework** in **Node.js** whose API covers the needs of bot development, test servers, convenient data reading and writing, and working with the **Minecraft Bedrock Edition** architecture. We cover not only the protocol itself, but also the storage, reading, and representation of game data in clean, understandable structures.
 
----
+## Already Implemented
 
-## Next Version Plans (v1.0)
-
-### 1. Advanced World Interaction
-* [x] **Entity Tracking System**: Efficient real-time tracking and metadata storage for mobs and players.
-* [x] **High-Level Actions API**: Expand the Actions module with new actions and add an EventEmitter to listen for high-level events (respawn, chat).
-* [x] **Native Data Decoder**: Built-in, high-performance network data decoder for chunk buffers, sub-chunks, and more, independent of third-party libraries.
-* [ ] **Inventory and Items**: High-level API for working with block, entity, and item inventories. Local and network actions with inventory interfaces.
-* [ ] **New Events**: New high-level events for mob and player actions within the bot's render distance. For example: `EntityHitEntity`, `EntityHit`, and similar.
-
-### 2. Codebase & Support Maintenance
-* [ ] **Multi-Version Refactoring**: Find a working solution to support multiple game versions on the fly.
-* [x] **Full Documentation**: Detailed API reference manual in both English and Russian.
-* [ ] **New Tests**: Write more automated tests.
-* [x] **Examples**: A dedicated directory for code examples.
+* [x] **World Architecture**: Created a codebase for representing the game world inside the API: interacting with blocks and entities, reading and writing, extending via the plugin system, and complete independence from the data source.
+* [x] **Client**: Built a stable client based on a modified `bedrock-protocol` from **PrismarineJS**. Layered a new OOP architecture on top of it with an explicit bot state machine, full control over the bot's session, and its representation on the server. Uses the native world architecture as its foundation for data storage.
+* [x] **Codecs**: Implemented codecs for decoding and encoding game data as buffers. Supports both network format and local storage. All data is written directly into world classes without intermediate objects.
+* [x] **Built-in Plugins**: Implemented numerous built-in client plugins that allow you to start working with a server immediately through a clean API, without needing to know the internal workings of the protocol. Plugins for **world updates**, **chat**, **skins**, and **bot movement** are already implemented.
 
 ---
 
-## Future Goals (Post-v1.0)
+## Upcoming Goals
 
-### Physics & Navigation
-* **Physics Engine**: Develop a native engine to process, calculate, and simulate movement physics for players and entities.
-* **Walking Mechanics**: Create a base API for movement around the world.
-* **Advanced Pathfinding**: Implement the A* algorithm or similar solutions integrated with the physics engine and movement API.
-
-### World Interaction
-* **Basic Interaction**: High-level API for basic player input, using right-click and left-click on blocks and items while mimicking official client output.
-* **Combat & Mining**: Ability to attack mobs and players, mine, place, and interact with blocks.
-
-### Optimization
-* **Protocol Coverage Expansion**: Maintain and promptly update support for new and older Bedrock protocol versions whenever feasible.
-
----
-
-## Contributing
-*We are looking for contributors!* If you have new ideas for the project or simply want to contribute, feel free to open an **Issue** or submit a **Pull Request**.
+* [ ] **New Modules**: Add new interaction modules to replace the monolithic `ActionsModule`. It has already been split into two separate submodules - `ChatManager` and `SkinManager`. Future plans include dedicated modules for **bot movement**, interacting with **inventories** and the **world**, and managing **forms** and **windows**.
+* [ ] **Inventory**: A new module in the world architecture - `BedrockInventory`. In the future, entity, block, and player inventories will inherit from it, and it will also handle core interactions with the bot's inventory.
+* [ ] **Physics Module**: Improve `PhysicsModule`, fix sneaking mechanics, and add handling for liquids, different block types, and many other mechanics.
+* [ ] **NBTReader Module**: A dedicated module for simplified reading of entity and item NBT data across different game versions.
+* [ ] **Improved caching**: Add new data caching features, namely: writing the cache of server subchunks to **leveldb** for later use between program launches, the ability to unload subchunk that have not been used by the bot for a long time and improved hash management.
+* [ ] **More Events**: Add more events from protocol packets covering mob and player actions within the bot's loaded area.
+* [ ] **Multi-Version Support**: Find a working solution that allows the project to support multiple different game versions on the fly.
+* [x] **Documentation Generation**: Generate documentation based on JSDoc from the source code.
+* [ ] **More Tests**: Write additional automated tests.

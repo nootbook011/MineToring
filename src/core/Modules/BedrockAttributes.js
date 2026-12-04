@@ -16,6 +16,8 @@ export class BedrockAttributes {
         this.#entity = entity
         entity.attributes = this
         entity.updateAttributes = this.update.bind(this)
+
+        // TODO: If possible to move the declaration of shortcuts to another class.
         Object.defineProperties(entity, {
             health: {
                 get: () => this.getValue('health'),
@@ -34,6 +36,7 @@ export class BedrockAttributes {
             }
         })
 
+        // TODO: Move the code responsible for logic to another class.
         entity.events.on('healthChange', (value) => {
             if (value <= 0) entity.events.emit('death')
         })

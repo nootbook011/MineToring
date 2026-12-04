@@ -1,13 +1,22 @@
 /**
  * Network NBT Codec! Use only in protocol.
  */
-export declare class NBTCodecNetwork {
-    #private;
+export class NBTCodecNetwork {
     static decode(buffer: any): false | {
         type: string;
         name: any;
         value: any;
     };
     static encode(object: any): Buffer<ArrayBuffer>;
+    static #readTag(stream: any): {
+        type: string;
+        name: any;
+        value: any;
+    };
+    static #readString(stream: any): any;
+    static #readPayload(stream: any, typeId: any): any;
+    static #writeTag(stream: any, tag: any): any;
+    static #writeString(stream: any, str: any): void;
+    static #writePayload(stream: any, typeId: any, value: any): any;
 }
 //# sourceMappingURL=nbt.d.ts.map

@@ -5,6 +5,10 @@ import { v3 as uuidv3 } from 'uuid';
 import baseOptions from "./Options.js"
 
 // TODO: Work with Xbox Live online Sessions
+
+/**
+ * Class that stores the player's local offline session data for the server.
+ */
 export class BedrockSession {
     /** @type {import('crypto').UUID} */
     uuid = ""
@@ -54,7 +58,7 @@ export class CustomPClient extends PClient {
     session
 
     /**
-     * @param {Object} options 
+     * @param {Record<string, any>} options 
      * @param {typeof baseOptions['session']} sessionOrObject
      */
     constructor(options = {}, sessionOrObject = undefined) {

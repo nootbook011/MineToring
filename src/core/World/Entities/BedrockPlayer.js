@@ -1,5 +1,5 @@
 import { Vector3, V3 } from "#Core/Storage/BedrockVectors";
-import { GAMEMODES, PERMISSION_LEVELS } from "#Core/Storage/constants";
+import { gameModes, permissionLevels } from "#Core/Storage/constants";
 import { recurseUpdate } from "#extra/extraFunctions";
 import { BedrockEntity } from "./BedrockEntity.js";
 
@@ -37,7 +37,7 @@ export class BedrockPlayer extends BedrockEntity {
 
     get permission() { return this.#permission }
     set permission(permission) {
-        if (typeof permission === 'string') permission = PERMISSION_LEVELS[permission]
+        if (typeof permission === 'string') permission = permissionLevels[permission]
         if (typeof permission !== 'number') throw new TypeError(`Expected number, received ${typeof permission}`)
 
         const old = this.#gamemode
@@ -47,7 +47,7 @@ export class BedrockPlayer extends BedrockEntity {
 
     get gamemode() { return this.#gamemode }
     set gamemode(gamemode) {
-        if (typeof gamemode === 'string') gamemode = GAMEMODES[gamemode]
+        if (typeof gamemode === 'string') gamemode = gameModes[gamemode]
         if (typeof gamemode !== 'number') throw new TypeError(`Expected number, received ${typeof gamemode}`)
 
         const old = this.#gamemode

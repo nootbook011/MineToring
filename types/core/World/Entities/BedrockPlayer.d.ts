@@ -1,28 +1,26 @@
-import { BedrockEntity } from "./BedrockEntity.js";
-export declare class BedrockPlayer extends BedrockEntity {
-    #private;
-    id: number;
+export class BedrockPlayer extends BedrockEntity {
     username: string;
     uuid: string;
     abilities: {};
     get isLoaded(): boolean;
     create(username: any, uniqueId: any, runtimeId: any): this;
-    despawn(): void;
     leave(): void;
-    get permission(): number;
     set permission(permission: number);
-    get gamemode(): number;
+    get permission(): number;
     set gamemode(gamemode: number);
-    get camera(): {
-        x: any;
-        y: any;
-        z: any;
-    };
+    get gamemode(): number;
     set camera(v3: {
         x: any;
         y: any;
         z: any;
     });
+    get camera(): {
+        x: any;
+        y: any;
+        z: any;
+    };
     updateAbilities(abilitiesInput: any): void;
+    #private;
 }
+import { BedrockEntity } from "./BedrockEntity.js";
 //# sourceMappingURL=BedrockPlayer.d.ts.map

@@ -1,14 +1,13 @@
-export declare class BedrockSkin {
-    #private;
+export class BedrockSkin {
     static copyFrom(skin: any): BedrockSkin;
     verified: boolean;
-    get skinName(): string;
     set skinName(v: string);
+    get skinName(): string;
     skinPackId: string;
-    get fullSkinId(): string;
     set fullSkinId(v: string);
-    color: string;
+    get fullSkinId(): string;
     skinId: string;
+    color: string;
     skinData: {
         width: number;
         height: number;
@@ -41,5 +40,6 @@ export declare class BedrockSkin {
     writeCape(pathToWriteDir: any, fileName?: any): Promise<void>;
     loadGeometry(pathToJSON: any, identifier: any): Promise<void>;
     writeGeometry(pathToWriteDir: any, fileName?: any): Promise<void>;
+    #private;
 }
 //# sourceMappingURL=BedrockSkin.d.ts.map

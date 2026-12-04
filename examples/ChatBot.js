@@ -1,6 +1,6 @@
 import { V3, Vector3 } from "#Core/Storage/BedrockVectors";
 import { Bot, sleep } from "minetoring";
-import { GAMEMODES, PERMISSION_LEVELS } from "minetoring/core/Storage/constants";
+import { permissionLevels, permissionLevelsById, gameModesById } from "minetoring/core/Storage/constants";
 
 const bot = new Bot()
 await bot.init({
@@ -12,7 +12,7 @@ await bot.init({
 await bot.connect()
 await bot.waitUntilSpawn()
 
-const { world, playerList, actions, player } = bot
+const { world, playerList, chat, player } = bot
 
 class Commands {
     list = {
@@ -31,67 +31,67 @@ class Commands {
         const targetName = String(cmdParts[1])
         const target = playerList.getByUsername(targetName)
         if (!target) {
-            actions.chat(`Cannot find player ${targetName}, maybe you spelled it wrong?`)
+            chat.send(`Cannot find player ${targetName}, maybe you spelled it wrong?`)
             return
         }
         else if (!target.skin) {
-            actions.chat(`No skin data for player ${target.username}.`)
+            chat.send(`No skin data for player ${target.username}.`)
             return
         }
 
-        bot.skin.copySkin(target.skin)
+        bot.skin.copySkin(target.skin, true)
     }
 
     radar() {
         const entities = world.entities
         const players = world.players
 
-        actions.chat(`There are ${entities.size - players.size} entities and ${players.size - 1} players next to me`)
+        chat.send(`There are ${entities.size - players.size} entities and ${players.size - 1} players next to me`)
     }
 
     block(data, cmdParts) {
         const v3 = V3(Number(cmdParts[1]), Number(cmdParts[2]), Number(cmdParts[3]))
         if (!Vector3.isValid(v3)) {
-            actions.chat(`Wrong coordinates!`)
+            chat.send(`Wrong coordinates!`)
             return
         }
         const block = world.getDimension(player.dimension).getBlock(v3.x, v3.y, v3.z)
         
         if (!block) {
-            actions.chat(`Too far from me.`)
+            chat.send(`Too far from me.`)
             return
         }
 
-        actions.chat(`Block at ${v3.x} ${v3.y} ${v3.z} is ${block.metadata?.name || block.metadata?.displayName}.`)
+        chat.send(`Block at ${v3.x} ${v3.y} ${v3.z} is ${block.metadata?.name || block.metadata?.displayName}.`)
         //console.log(simplify(block.entityNBT))
     }
 
     clock() {
         const weatherString = world.rain ? world.thunder ? 'Thunder' : 'Rain' : 'Clear weather'
-        actions.chat(`Now ${formatTo12H(world.time)} - ${weatherString}, have a good ${getDayPhase(world.time)}!`)
+        chat.send(`Now ${formatTo12H(world.time)} - ${weatherString}, have a good ${getDayPhase(world.time)}!`)
     }
     locator() {
         const spawnPos = world.settings.spawnpoint
         const { x, y, z } = player.position
         const biome = world.getDimension(player.dimension).getBiome(x, y, z)
-        actions.chat(`Im on ${x} ${y} ${z}, biome: ${biome?.displayName}${!!player.structure ? `, structure: ${player.structure}` : ''}. Spawn in ${spawnPos.x}, ${spawnPos.y}, ${spawnPos.z}.`)
+        chat.send(`Im on ${x} ${y} ${z}, biome: ${biome?.displayName}${!!player.structure ? `, structure: ${player.structure}` : ''}. Spawn in ${spawnPos.x}, ${spawnPos.y}, ${spawnPos.z}.`)
     }
     stats() {
-        actions.chat(`Health: ${player.health}, food: ${player.food}, xp: ${player.xp}.`)
+        chat.send(`Health: ${player.health}, food: ${player.food}, xp: ${player.xp}.`)
     }
     myinfo(data) {
         const target = data.from
         if (!target) return
         const statsText = `${target?.health ? `your health ${target.health.toFixed(0)}, ` : ''}${target?.food ? `food ${target.food}, ` : ''}${target?.xp ? `xp ${target.xp}, ` : ''}`
-        actions.chat(`That's what I know: your device is ${target.device?.os}, you ${PERMISSION_LEVELS.reverse[target.permission]} with ${GAMEMODES.reverse[target.gamemode]}. ${statsText}your ip is 162.34.8.. just kidding.`)
+        chat.send(`That's what I know: your device is ${target.device?.os}, you ${permissionLevelsById[target.permission]} with ${gameModesById[target.gamemode]}. ${statsText}your ip is 162.34.8.. just kidding.`)
     }
     async leave(data) {
         const target = data.from
         if (!target) return
-        if (target.permission !== PERMISSION_LEVELS.operator) {
-            actions.chat('I dont trust you')
+        if (target.permission !== permissionLevels.operator) {
+            chat.send('I dont trust you')
         } else {
-            actions.chat(`Okay, goodbye`)
+            chat.send(`Okay, goodbye`)
             await sleep(500)
             bot.disconnect()
         }
@@ -102,44 +102,47 @@ class Commands {
         const blockName = cmdParts[7]?.toLowerCase()
         const blockInRegistry = world.registry.blocksByName[blockName]
         if (!blockInRegistry) {
-            actions.chat(`I dont know block ${blockName}, maybe you spelled it wrong?`)
+            chat.send(`I dont know block ${blockName}, maybe you spelled it wrong?`)
             return
         }
 
         const from = V3(Number(cmdParts[1]), Number(cmdParts[2]), Number(cmdParts[3]))
         const to = V3(Number(cmdParts[4]), Number(cmdParts[5]), Number(cmdParts[6]))
         if (!Vector3.isValid(from) || !Vector3.isValid(to)) {
-            actions.chat(`Wrong coordinates.`)
+            chat.send(`Wrong coordinates.`)
             return
         }
 
         const targetIds = world.registry.find((v) => v.name == blockName, "blocks").map((v) => v.states[0].runtimeId )
         const blocks = dim.findBlocks(targetIds, from, to)
 
-        actions.chat(`Found ${blocks.length} results around.`)
+        chat.send(`Found ${blocks.length} results around.`)
         await sleep(500)
         if (blocks.length === 0) {
-            actions.chat(`There nothing what you search.`)
+            chat.send(`There nothing what you search.`)
             return
         }
-        actions.chat(`There first 5 results:`)
+        chat.send(`There first ${blocks.length >= 5 ? "5" : blocks.length} results:`)
         for (let i = 0; i < 5; i++) {
-            const { x, y, z } = blocks.iterator.next().value
+            const nextV3 = blocks.iterator.next()
+            if (nextV3.done) break
+
+            const { x, y, z } = nextV3.value
             const block = dim.getBlock(x, y, z)
             if (!block) continue
             await sleep(500)
-            actions.chat(`${block.metadata?.displayName || block.metadata?.name}: ${block.position.x}, ${block.position.y}, ${block.position.z}`)
+            chat.send(`${block.metadata?.displayName || block.metadata?.name}: ${block.position.x}, ${block.position.y}, ${block.position.z}`)
         }
     }
 }
 const commands = new Commands()
 
-actions.chat(`Hello everybody! I - ${bot.username}, a chatbot built on MineToring framework!`)
+chat.send(`Hello everybody! I - ${bot.username}, a chatbot built on MineToring framework!`)
 await sleep(500)
-actions.chat(`Here's what I can do:`)
+chat.send(`Here's what I can do:`)
 for (const cmd in commands.list) {
     await sleep(500)
-    actions.chat(`${cmd}: ${commands.list[cmd][1]}`)
+    chat.send(`${cmd}: ${commands.list[cmd][1]}`)
 }
 
 bot.player.events.on('death', () => {

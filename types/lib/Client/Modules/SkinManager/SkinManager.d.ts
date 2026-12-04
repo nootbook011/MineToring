@@ -1,8 +1,4 @@
-import { BedrockSkin } from "#lib/Storage/BedrockSkin";
-import { BasePlugin } from "../BaseModule.js";
-export declare class SkinManager extends BasePlugin {
-    #private;
-    static name: string;
+export class SkinManager extends BasePlugin {
     skin: BedrockSkin;
     injector(bot: any): void;
     loadSkinInGame(skin?: BedrockSkin): void;
@@ -29,7 +25,11 @@ export declare class SkinManager extends BasePlugin {
     /**
      * Applies other skin class to the bot.
      * @param {BedrockSkin} skin
+     * @param {boolean} [regenerateIds=true] Regenerates the skinId and capeId of the skin before applying it in the game.
      */
-    copySkin(skin: BedrockSkin): boolean;
+    copySkin(skin: BedrockSkin, regenerateIds?: boolean): boolean;
+    #private;
 }
+import { BasePlugin } from "../BaseModule.js";
+import { BedrockSkin } from "#lib/Storage/BedrockSkin";
 //# sourceMappingURL=SkinManager.d.ts.map

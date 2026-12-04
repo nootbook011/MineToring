@@ -1,6 +1,4 @@
-import { BedrockPlayer } from "#World/Entities/BedrockPlayer";
-export declare class PlayerList {
-    #private;
+export class PlayerList {
     values(): MapIterator<BedrockPlayer>;
     entires(): MapIterator<[string, BedrockPlayer]>;
     forEach(callBack: any): void;
@@ -17,5 +15,7 @@ export declare class PlayerList {
     hasByUUID(uuid: any): boolean;
     delete(player: any): boolean;
     clear(): void;
+    #private;
 }
+import { BedrockPlayer } from "#World/Entities/BedrockPlayer";
 //# sourceMappingURL=PlayerList.d.ts.map

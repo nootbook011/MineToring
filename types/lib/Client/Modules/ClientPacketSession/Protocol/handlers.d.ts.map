@@ -1,1 +1,1 @@
-{"version":3,"file":"handlers.d.ts","sourceRoot":"","sources":["../../../../../../src/lib/Client/Modules/ClientPacketSession/Protocol/handlers.js"],"names":[],"mappings":"AAeA;;;;GAIG;AACH,wBAAgB,kBAAkB,CAAC,QAAQ,EAHhC,OAAO,wBAAwB,EAAE,iBAGD,EAAE,GAAG,EAFrC,OAAO,wBAAwB,EAAE,UAEI,QAijB/C"}
+{"version":3,"file":"handlers.d.ts","sourceRoot":"","sources":["../../../../../../src/lib/Client/Modules/ClientPacketSession/Protocol/handlers.js"],"names":[],"mappings":"AAeA;;;;GAIG;AACH,6CAHW,OAAO,wBAAwB,EAAE,iBAAiB,OAClD,OAAO,wBAAwB,EAAE,UAAU,QAmjBrD"}

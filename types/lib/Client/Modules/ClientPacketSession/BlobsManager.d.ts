@@ -1,5 +1,4 @@
-import { EventEmitter } from 'node:events';
-export declare class BlobsManager {
+export class BlobsManager {
     /** @type {Map<BigInt, Buffer>} */
     hashMap: Map<bigint, Buffer>;
     events: EventEmitter<any>;
@@ -11,4 +10,5 @@ export declare class BlobsManager {
     query(hash: any, callback: any): void;
     clear(): void;
 }
+import { EventEmitter } from 'node:events';
 //# sourceMappingURL=BlobsManager.d.ts.map

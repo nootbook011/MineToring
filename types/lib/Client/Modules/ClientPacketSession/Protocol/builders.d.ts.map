@@ -1,1 +1,1 @@
-{"version":3,"file":"builders.d.ts","sourceRoot":"","sources":["../../../../../../src/lib/Client/Modules/ClientPacketSession/Protocol/builders.js"],"names":[],"mappings":"AAEA;;;;GAIG;AACH,wBAAgB,kBAAkB,CAAC,QAAQ,EAHhC,OAAO,wBAAwB,EAAE,iBAGD,EAAE,GAAG,EAFrC,OAAO,wBAAwB,EAAE,UAEI,QAyE/C"}
+{"version":3,"file":"builders.d.ts","sourceRoot":"","sources":["../../../../../../src/lib/Client/Modules/ClientPacketSession/Protocol/builders.js"],"names":[],"mappings":"AAEA;;;;GAIG;AACH,6CAHW,OAAO,wBAAwB,EAAE,iBAAiB,OAClD,OAAO,wBAAwB,EAAE,UAAU,QA2ErD"}

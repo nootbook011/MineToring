@@ -26,7 +26,7 @@ export class BedrockProtocolIO {
     /**
      * 
      * @param {string} name 
-     * @param {object} packet 
+     * @param {Record<string, any>} packet 
      */
     handle(name, packet) {
         const handler = this.getHandler(name)

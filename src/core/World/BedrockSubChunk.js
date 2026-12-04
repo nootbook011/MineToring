@@ -1,13 +1,10 @@
 import { PalettedStorage, ProxyPalettedStorage } from "#Core/Storage/Binary/PalettedStorage";
 import { BedrockBlock } from "./BedrockBlock.js";
-import { BedrockRegistry } from "#Core/World/BedrockRegistry"
+import { BedrockDependencies } from "#Core/World/BedrockRegistry"
 import { hasData } from "#extra/extraFunctions";
 import { Vector3, V3 } from "#Core/Storage/BedrockVectors";
 
-export class BedrockSubChunk {
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry
-
+export class BedrockSubChunk extends BedrockDependencies {
     #position = V3(0, 0, 0)
     dimension = 0
 
@@ -34,16 +31,6 @@ export class BedrockSubChunk {
             to.y + 15,
             to.z + 15
         )
-    }
-
-    constructor(registryOrVersion) {
-        if (!registryOrVersion) return
-        if (typeof registryOrVersion == "string") this.init(registryOrVersion)
-        else this.registry = registryOrVersion
-    }
-    init(version) {
-        this.registry = new BedrockRegistry(version)
-        return this
     }
 
     create(x, y, z, dimension) {
@@ -123,6 +110,6 @@ export class BedrockSubChunk {
     setBlockEntity(x, y, z, rawNBT) { this.blockEntities.set(Vector3.packChunk(x, y, z), rawNBT) }
     deleteBlockEntity(x, y, z) { return this.blockEntities.delete(Vector3.packChunk(x, y, z)) }
 
-    getBlockId(x, y, z, l) { return this.getLayer(l, true)?.get(x, y, z) ?? 0 }
+    getBlockId(x, y, z, l) { return this.getLayer(l, true)?.get?.(x, y, z) ?? 0 }
     setBlockId(x, y, z, l, id) { this.getOrCreateLayer(l).set(x, y, z, id) }
 }

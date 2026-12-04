@@ -58,8 +58,8 @@ export class ChatModule extends BaseModule {
 
     /**
      * Processes the client's json rawtext.
-     * - See: https://wiki.bedrock.dev/text/rawtext
-     * @param {object} rawObject 
+     * @see https://wiki.bedrock.dev/text/rawtext
+     * @param {Record<string, any>} rawObject 
      * @returns {string|false}
      */
     parseRaw(rawObject) {
@@ -128,7 +128,7 @@ export class ChatModule extends BaseModule {
         bindAction('command_output', (p) => {
             const { origin, output } = p
 
-            const result = output?.map((value) => ({
+            const result = output?.map?.((value) => ({
                 success: value.success,
                 message: this.translateText(value.message_id, value.parameters ?? []),
                 rawMessage: value.message_id,

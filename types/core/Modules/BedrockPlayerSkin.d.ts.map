@@ -1,1 +1,1 @@
-{"version":3,"file":"BedrockPlayerSkin.d.ts","sourceRoot":"","sources":["../../../src/core/Modules/BedrockPlayerSkin.js"],"names":[],"mappings":"AAAA,OAAO,EAAE,WAAW,EAAE,MAAM,0BAA0B,CAAC;AAEvD,qBAAa,iBAAkB,SAAQ,WAAW;IAC9C,MAAM,CAAC,IAAI,SAAS;IAEpB,QAAQ,CAAC,MAAM,KAAA,QAEd;CACJ"}
+{"version":3,"file":"BedrockPlayerSkin.d.ts","sourceRoot":"","sources":["../../../src/core/Modules/BedrockPlayerSkin.js"],"names":[],"mappings":"AAEA;IACI,oBAAoB;IAEpB,4BAEC;CACJ;4BAR2B,0BAA0B"}

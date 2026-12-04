@@ -13,7 +13,7 @@ const MASK22 = (1n << 22n) - 1n
 // v3
 
 /**
- * @typedef {{ x: Number, y: Number, z: Number }} V3type
+ * @typedef {{ x: number, y: number, z: number }} Vector3type
  */
 
 export function V3(x, y, z) { return { x, y, z } }
@@ -67,7 +67,7 @@ export class Vector3 {
 // v2
 
 /**
- * @typedef {{ x: Number, z: Number }} V2type
+ * @typedef {{ x: number, z: number }} Vector2type
  */
 
 export function V2(x, z) { return { x, z } }

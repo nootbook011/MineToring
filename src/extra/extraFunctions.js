@@ -11,6 +11,15 @@ class NullEmitter extends EventEmitter {
 
 export const nullEmitter = Object.freeze(new NullEmitter())
 
+/**
+ * @template {Record<PropertyKey, PropertyKey>} T
+ * @param {T} obj
+ * @returns {{ [K in keyof T as T[K]]: K }}
+ */
+export function reverseObject(obj) {
+    return Object.fromEntries(Object.entries(obj).map((v) => [v[1], v[0]]))
+}
+
 export function hasData(obj) {
     if (obj === undefined) return false
     for (const _ in obj) { return true }

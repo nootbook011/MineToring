@@ -1,11 +1,7 @@
-import { BedrockPlugins } from "#Core/Storage/BedrockPlugins"
 import { hasData } from "#extra/extraFunctions"
-import { BedrockRegistry } from "#Core/World/BedrockRegistry"
+import { BedrockDependencies } from "#Core/World/BedrockRegistry"
 
-export class BedrockItemStack extends BedrockPlugins {
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry
-
+export class BedrockItemStack extends BedrockDependencies {
     id = undefined
     count = 0
     nbt = {}
@@ -22,17 +18,6 @@ export class BedrockItemStack extends BedrockPlugins {
         newItemStack.nbt = structuredClone(itemStack.nbt)
         
         return newItemStack
-    }
-
-    constructor(registryOrVersion) {
-        super()
-        if (!registryOrVersion) return
-        if (typeof registryOrVersion == "string") this.init(registryOrVersion)
-        else this.registry = registryOrVersion
-    }
-    init(version) {
-        this.registry = new BedrockRegistry(version)
-        return this
     }
 
     create(id, count, nbt, isRuntime = false) {

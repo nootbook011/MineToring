@@ -1,10 +1,5 @@
-import { EventEmitter } from 'node:events';
-import { BedrockPlugins } from "#Core/Storage/BedrockPlugins";
-export declare class BedrockEntity extends BedrockPlugins {
-    #private;
+export class BedrockEntity extends BedrockDependencies {
     events: EventEmitter<any>;
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry: import("#Core/World/BedrockRegistry").BedrockRegistryInstance;
     states: {};
     id: number;
     uniqueId: bigint;
@@ -13,31 +8,24 @@ export declare class BedrockEntity extends BedrockPlugins {
     get type(): string;
     get metadata(): import("minecraft-data").Entity;
     get isValid(): boolean;
-    get pitch(): any;
     set pitch(val: any);
-    get yaw(): any;
+    get pitch(): any;
     set yaw(val: any);
-    get roll(): any;
+    get yaw(): any;
     set roll(val: any);
-    get dimension(): number;
+    get roll(): any;
     set dimension(dimension: number);
-    constructor(registryOrVersion: any);
-    init(version: any): this;
+    get dimension(): number;
     create(idOrType: any, uniqueId: any, runtimeId: any): this;
     despawn(): void;
     updatePosition(x: any, y: any, z: any): void;
     updateRotation(x: any, y: any, z: any): void;
-    get position(): {
-        x: any;
-        y: any;
-        z: any;
-    };
     set position(v3: {
         x: any;
         y: any;
         z: any;
     });
-    get rotation(): {
+    get position(): {
         x: any;
         y: any;
         z: any;
@@ -47,7 +35,7 @@ export declare class BedrockEntity extends BedrockPlugins {
         y: any;
         z: any;
     });
-    get velocity(): {
+    get rotation(): {
         x: any;
         y: any;
         z: any;
@@ -57,6 +45,14 @@ export declare class BedrockEntity extends BedrockPlugins {
         y: any;
         z: any;
     });
+    get velocity(): {
+        x: any;
+        y: any;
+        z: any;
+    };
     updateStates(statesInput: any): void;
+    #private;
 }
+import { BedrockDependencies } from "#Core/World/BedrockRegistry";
+import { EventEmitter } from 'node:events';
 //# sourceMappingURL=BedrockEntity.d.ts.map

@@ -4,6 +4,7 @@
 export default {
 //  -- Server --
     offline: true,
+    /** The version of the target server, if the bot cannot detect it automatically, it is recommended to fill in this field yourself. */
     version: "",
     host: "127.0.0.1",
     port: 19132,
@@ -51,10 +52,11 @@ export default {
         xuid: "",
         ssignid: "",
     },
+    /** Pings the server before connecting, if you or the server have problems with network, it is recommended to switch to false. */
     pingBeforeConnect: true,
     /** time in ms, how long will the bot wait for a response from the server to connect */
     clientConnectTimeout: 9000,
-    /** time in ms after how long from the start of loading phase, the bot will exit automatically if the loading is still not completed */
+    /** time in ms after how long from the start of loading phase, the bot will exit automatically if the loading is still not completed. */
     loadingTimeout: 180000,
     /** delay between requesting data from server is reduced, which speeds up loading, but can cause problems if the server uses anti-bots plugins or proxy. */
     fastLoading: false,

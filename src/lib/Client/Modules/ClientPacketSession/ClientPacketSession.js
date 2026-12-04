@@ -44,7 +44,7 @@ export class ClientPacketSession extends BasePlugin {
 
             const kickMessage = hide_disconnect_reason ? 
             undefined : 
-            this.bot.chat?.translateText(message) || message || 'No message'
+            this.bot.chat?.translateText?.(message) || message || 'No message'
             this.bot.log(`server`, 
     `Server requested ${hide_disconnect_reason ? 'silent disconnect' : `disconnect by reason ${reason}`}: ${kickMessage}`
             , 1)
@@ -91,10 +91,11 @@ export class ClientPacketSession extends BasePlugin {
         const client = bot.client
         const settings = bot.options.settings
         const subchunks = bot.loadPlugin(SubChunkHandler, undefined, true)
-        const blobs = settings.cache ? bot.loadPlugin(BlobsHandler, undefined, true) : bot.unloadPlugin(BlobsHandler)
+        if (!settings.cache) bot.unloadPlugin(BlobsHandler)
+        const blobs = settings.cache ? bot.loadPlugin(BlobsHandler, undefined, true) : false
 
         subchunks.startCollectChunks()
-        blobs?.startCollectChunks()
+        blobs?.startCollectChunks?.()
 
         // The bedrock client waits for some time after the first connection phase.
         await sleep(getClampedRandom(700, 500, 1500, 0.3))
@@ -125,7 +126,7 @@ export class ClientPacketSession extends BasePlugin {
         this.bot.log('client', `First initializing complete. Starting loading phase..`, 1)
 
         subchunks.startRequestSubChunks()
-        blobs?.startRequestBlobs()
+        blobs?.startRequestBlobs?.()
 
         await this.#loadFirstChunks()
 
@@ -142,12 +143,12 @@ export class ClientPacketSession extends BasePlugin {
         await new Promise((res, rej) => {
             const startLoading = new Date()
             let lastPercent = 0
-            let lastChunkTimeStamp = new Date() + 3800
+            let lastChunkTimeStamp = new Date().getTime() + 3800
             let isInitialized = false
 
             const isPlayerInit = () => {
                 const { x, y, z } = this.bot.player.position
-                return !!botDimension.getChunk(x >> 4, z >> 4)?.getSubChunk(y >> 4)
+                return !!botDimension.getChunk(x >> 4, z >> 4)?.getSubChunk?.(y >> 4)
             }
 
             const finish = (resolve = true, payload = undefined) => {
@@ -159,7 +160,7 @@ export class ClientPacketSession extends BasePlugin {
             }
             const counter = () => {
                 loadedChunks++
-                lastChunkTimeStamp = new Date()
+                lastChunkTimeStamp = new Date().getTime()
             }
             botDimension.events.on('chunkLoaded', counter)
 
@@ -176,11 +177,11 @@ export class ClientPacketSession extends BasePlugin {
                         runtime_entity_id: this.bot.player.runtimeId
                     })
                     isInitialized = true
-                    this.bot.log("debug", `Local Player Initialized in ${new Date() - startLoading}ms after loading start.`)
+                    this.bot.log("debug", `Local Player Initialized in ${new Date().getTime() - startLoading}ms after loading start.`)
                 }
 
                 if (
-                    loadPercent >= 99 || new Date() - lastChunkTimeStamp >= 1200
+                    isInitialized && loadPercent >= 99 || new Date().getTime() - lastChunkTimeStamp >= 1200
                 ) return finish(true, loadedChunks)
             }
 

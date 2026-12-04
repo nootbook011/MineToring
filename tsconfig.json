@@ -1,5 +1,9 @@
 {
   "compilerOptions": {
+    "lib": ["ES2022"],
+    "target": "ES2022",
+    "types": ["node"],
+
     "module": "nodenext",
     "moduleResolution": "nodenext",
 
@@ -17,6 +21,7 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": false,
+    "noImplicitAny": false,
     "noEmitOnError": false
   },
   "include": ["src/**/*"],

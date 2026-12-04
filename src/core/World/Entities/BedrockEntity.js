@@ -1,14 +1,11 @@
 import { nullEmitter, recurseUpdate } from "#extra/extraFunctions"
 import { EventEmitter } from 'node:events'
-import { BedrockPlugins } from "#Core/Storage/BedrockPlugins"
-import { BedrockRegistry } from "#Core/World/BedrockRegistry"
-import { DIMENSIONS } from "#Core/Storage/constants"
+import { BedrockDependencies } from "#Core/World/BedrockRegistry"
+import { dimensions } from "#Core/Storage/constants"
 import { Vector3, V3 } from "#Core/Storage/BedrockVectors"
 
-export class BedrockEntity extends BedrockPlugins {
+export class BedrockEntity extends BedrockDependencies {
     events = new EventEmitter()
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry
 
     states = {}
 
@@ -39,23 +36,12 @@ export class BedrockEntity extends BedrockPlugins {
 
     get dimension() { return this.#dimension }
     set dimension(dimension) {
-        if (typeof dimension === 'string') dimension = DIMENSIONS[dimension]
+        if (typeof dimension === 'string') dimension = dimensions[dimension]
         if (typeof dimension !== 'number') throw new TypeError(`Expected number, received ${typeof dimension}`)
 
         const old = this.#dimension
         this.#dimension = dimension
         this.events.emit("dimension", dimension, old)
-    }
-
-    constructor(registryOrVersion) {
-        super()
-        if (!registryOrVersion) return
-        if (typeof registryOrVersion == "string") this.init(registryOrVersion)
-        else this.registry = registryOrVersion
-    }
-    init(version) {
-        this.registry = new BedrockRegistry(version)
-        return this
     }
 
     create(idOrType, uniqueId, runtimeId) {

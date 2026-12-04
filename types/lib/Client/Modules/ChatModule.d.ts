@@ -1,12 +1,9 @@
-import { BaseModule } from '#lib/Client/Modules/BaseModule';
-export declare class ChatModule extends BaseModule {
-    #private;
-    static name: string;
+export class ChatModule extends BaseModule {
     get protocol(): import("../../BedrockProtocolIO.js").BedrockProtocolIO;
-    get historySize(): number;
     set historySize(v: number);
+    get historySize(): number;
     /**
-     * The server's chat history, configured in `bot.options.chatHistorySize`
+     * Server chat history from new to old messages, configured in `bot.options.chatHistorySize`
      * @type {{type: string, from: string|undefined, text: string}[]|undefined}
      */
     history: {
@@ -24,11 +21,11 @@ export declare class ChatModule extends BaseModule {
     translateText(text: string, params?: string[]): string;
     /**
      * Processes the client's json rawtext.
-     * - See: https://wiki.bedrock.dev/text/rawtext
-     * @param {object} rawObject
+     * @see https://wiki.bedrock.dev/text/rawtext
+     * @param {Record<string, any>} rawObject
      * @returns {string|false}
      */
-    parseRaw(rawObject: object): string | false;
+    parseRaw(rawObject: Record<string, any>): string | false;
     injector(bot: any): void;
     /**
      * Sends a message or command from bot. Operator rights may be required to use commands.
@@ -41,5 +38,12 @@ export declare class ChatModule extends BaseModule {
      * @param {import("#World/Entities/BedrockPlayer").BedrockPlayer} target
      */
     whisper(text: string, target: import("#World/Entities/BedrockPlayer").BedrockPlayer): void;
+    /**
+     * Sends a message or command from bot. Operator rights may be required to use commands.
+     * @param {string} text
+     */
+    chat(text: string): void;
+    #private;
 }
+import { BaseModule } from '#lib/Client/Modules/BaseModule';
 //# sourceMappingURL=ChatModule.d.ts.map

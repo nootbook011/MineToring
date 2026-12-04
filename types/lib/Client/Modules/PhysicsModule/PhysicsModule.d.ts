@@ -1,7 +1,4 @@
-import { BaseModule } from "#lib/Client/Modules/BaseModule";
-import { InputFlagsController } from "./Physics/InputFlags.js";
-import { BedrockPhysicsEngine } from "./Physics/PhysicsEngine.js";
-export declare class MovementController {
+export class MovementController {
     forward: boolean;
     back: boolean;
     left: boolean;
@@ -10,9 +7,7 @@ export declare class MovementController {
     sprint: boolean;
     sneak: boolean;
 }
-export declare class PhysicsModule extends BaseModule {
-    #private;
-    static name: string;
+export class PhysicsModule extends BaseModule {
     ticks: bigint;
     inputFlagsController: InputFlagsController;
     moveController: MovementController;
@@ -21,5 +16,9 @@ export declare class PhysicsModule extends BaseModule {
     injector(bot: any): void;
     isPlayerLoaded(): boolean;
     startPhysics(): void;
+    #private;
 }
+import { BaseModule } from "#lib/Client/Modules/BaseModule";
+import { InputFlagsController } from "./Physics/InputFlags.js";
+import { BedrockPhysicsEngine } from "./Physics/PhysicsEngine.js";
 //# sourceMappingURL=PhysicsModule.d.ts.map

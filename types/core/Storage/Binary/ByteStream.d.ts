@@ -1,8 +1,4 @@
-export declare class ByteStream {
-    buffer: Buffer<ArrayBuffer>;
-    size: number;
-    readOffset: number;
-    writeOffset: number;
+export class ByteStream {
     /**
      *
      * @param {Array|Buffer|ByteStream} payload
@@ -10,6 +6,10 @@ export declare class ByteStream {
      */
     static from(payload: any[] | Buffer | ByteStream): ByteStream | false;
     constructor(buffer: any);
+    buffer: Buffer<ArrayBuffer>;
+    size: number;
+    readOffset: number;
+    writeOffset: number;
     resizeForWriteIfNeeded(bytes: any): void;
     readByte(): number;
     writeUInt8(value: any): void;

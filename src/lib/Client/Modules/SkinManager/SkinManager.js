@@ -103,11 +103,16 @@ export class SkinManager extends BasePlugin {
     /**
      * Applies other skin class to the bot.
      * @param {BedrockSkin} skin 
+     * @param {boolean} [regenerateIds=true] Regenerates the skinId and capeId of the skin before applying it in the game.
      */
-    copySkin(skin) {
+    copySkin(skin, regenerateIds = true) {
         if (!skin.hasSkinData || !skin.geometryData || !skin.geometryIdentifier) return false        
 
         this.skin = BedrockSkin.copyFrom(skin)
+        if (regenerateIds) {
+            this.skin.generateSkinId()
+            if (this.skin.hasCapeData) this.skin.generateCapeId() 
+        }
         this.loadSkinInGame()
         return true
     }

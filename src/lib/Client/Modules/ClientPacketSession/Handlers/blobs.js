@@ -27,7 +27,7 @@ export class BlobsHandler extends BaseModule {
     startCollectChunks() {
         const bot = this.bot
         bot.client.on('level_chunk', (p) => {
-            const blob_hashes = p?.blobs?.hashes
+            const blob_hashes = p.blobs?.hashes
             if (!blob_hashes) return
 
             for (const hash of blob_hashes) {

@@ -1,4 +1,4 @@
-import { BedrockRegistry } from "#Core/World/BedrockRegistry"
+import { BedrockDependencies } from "#Core/World/BedrockRegistry"
 import { PalettedStorage, ProxyPalettedStorage } from "#Core/Storage/Binary/PalettedStorage";
 import { BedrockSubChunk } from "./BedrockSubChunk.js";
 import { BedrockBlock } from "./BedrockBlock.js";
@@ -6,10 +6,7 @@ import { DIMENSIONS_DATA as dimData } from "#Core/Storage/constants";
 import { hasData } from "#extra/extraFunctions";
 import { Vector2, Vector3, V2, V3 } from "#Core/Storage/BedrockVectors";
 
-export class BedrockChunk {
-    /** @type {import("#Core/World/BedrockRegistry").BedrockRegistryInstance} */
-    registry
-
+export class BedrockChunk extends BedrockDependencies {
     #position = V2(0, 0)
     dimension = 0
 
@@ -37,16 +34,6 @@ export class BedrockChunk {
             to.y + 15,
             to.z + 15
         )
-    }
-
-    constructor(registryOrVersion) {
-        if (!registryOrVersion) return
-        if (typeof registryOrVersion == "string") this.init(registryOrVersion)
-        else this.registry = registryOrVersion
-    }
-    init(version) {
-        this.registry = new BedrockRegistry(version)
-        return this
     }
 
     create(x, z, dimension) {
@@ -178,7 +165,7 @@ export class BedrockChunk {
      */
     getBiome(x, y, z) { return this.registry.biomes[this.getBiomeId(x, y, z)] }
 
-    getBiomeId(x, y, z) { return this.getBiomeSection(y >> 4, true)?.get(x, y & 0xF, z) }
+    getBiomeId(x, y, z) { return this.getBiomeSection(y >> 4, true)?.get?.(x, y & 0xF, z) }
     setBiomeId(x, y, z, id) { return this.getOrCreateBiomeSection(y >> 4).set(x, y & 0xF, z, id) }
 
     getBlock(x, y, z) {
@@ -194,11 +181,11 @@ export class BedrockChunk {
     }
     setBlock(x, y, z, block) { return this.getOrCreateSubChunk(y >> 4).setBlock(x, y & 0xF, z, block) }
 
-    getBlockId(x, y, z, l) { return this.getSubChunk(y >> 4)?.getBlockId(x, y & 0xF, z, l) ?? 0 }
+    getBlockId(x, y, z, l) { return this.getSubChunk(y >> 4)?.getBlockId?.(x, y & 0xF, z, l) ?? 0 }
     setBlockId(x, y, z, l, id) { this.getOrCreateSubChunk(y >> 4).setBlockId(x, y & 0xF, z, l, id) }
 
-    getBlockEntity(x, y, z) { return this.getSubChunk(y >> 4)?.getBlockEntity(x, y & 0xF, z) }
-    hasBlockEntity(x, y, z) { return this.getSubChunk(y >> 4)?.hasBlockEntity(x, y & 0xF, z) }
-    deleteBlockEntity(x, y, z) { return this.getSubChunk(y >> 4)?.deleteBlockEntity(x, y & 0xF, z) }
+    getBlockEntity(x, y, z) { return this.getSubChunk(y >> 4)?.getBlockEntity?.(x, y & 0xF, z) }
+    hasBlockEntity(x, y, z) { return this.getSubChunk(y >> 4)?.hasBlockEntity?.(x, y & 0xF, z) }
+    deleteBlockEntity(x, y, z) { return this.getSubChunk(y >> 4)?.deleteBlockEntity?.(x, y & 0xF, z) }
     setBlockEntity(x, y, z, rawNBT) { this.getOrCreateSubChunk(y >> 4).setBlockEntity(x, y & 0xF, z, rawNBT) }
 }

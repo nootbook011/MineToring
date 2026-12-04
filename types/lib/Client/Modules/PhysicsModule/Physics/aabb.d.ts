@@ -1,12 +1,12 @@
-export declare class AABB {
+export class AABB {
+    static fromBedrock(cx: any, cy: any, cz: any, sx: any, sy: any, sz: any): AABB;
+    constructor(x0: any, y0: any, z0: any, x1: any, y1: any, z1: any);
     minX: any;
     minY: any;
     minZ: any;
     maxX: any;
     maxY: any;
     maxZ: any;
-    constructor(x0: any, y0: any, z0: any, x1: any, y1: any, z1: any);
-    static fromBedrock(cx: any, cy: any, cz: any, sx: any, sy: any, sz: any): AABB;
     clone(): AABB;
     floor(): this;
     extend(dx: any, dy: any, dz: any): this;

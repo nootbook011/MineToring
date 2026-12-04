@@ -1,0 +1,872 @@
+[**minetoring**](../../README.md)
+
+***
+
+[minetoring](../../README.md) / lib/Client/CustomPClient
+
+# BedrockSession
+
+Class that stores the player's local offline session data for the server.
+
+## Constructors
+
+### Constructor
+
+> **new BedrockSession**(`sessionObject?`): [`BedrockSession`](#bedrocksession)
+
+**Parameters**:
+
+- sessionObject (`any`)
+
+**Returns**: [`BedrockSession`](#bedrocksession)
+
+## Properties
+
+### pfid
+
+> **pfid**: `` `${string}-${string}-${string}-${string}-${string}` `` = `""`
+
+### ssignid
+
+> **ssignid**: `` `${string}-${string}-${string}-${string}-${string}` `` = `""`
+
+### uuid
+
+> **uuid**: `` `${string}-${string}-${string}-${string}-${string}` `` = `""`
+
+### xuid
+
+> **xuid**: `number` = `0`
+
+## Accessors
+
+### sessionObject
+
+#### Get Signature
+
+> **get** **sessionObject**(): \{ `pfid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `ssignid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `uuid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `xuid`: `number`; \}
+
+**Returns**: \{ `pfid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `ssignid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `uuid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `xuid`: `number`; \}
+
+#### Set Signature
+
+> **set** **sessionObject**(`session`): `void`
+
+**Parameters**:
+
+- session (\{ `pfid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `ssignid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `uuid`: `` `${string}-${string}-${string}-${string}-${string}` ``; `xuid`: `number`; \})
+
+**Returns**: `void`
+
+## Methods
+
+### generatePfid()
+
+> **generatePfid**(): `void`
+
+**Returns**: `void`
+
+### generateSession()
+
+> **generateSession**(`name`): `void`
+
+**Parameters**:
+
+- name (`any`)
+
+**Returns**: `void`
+
+### generateSsignid()
+
+> **generateSsignid**(): `void`
+
+**Returns**: `void`
+
+### generateUuid()
+
+> **generateUuid**(`name`): `void`
+
+**Parameters**:
+
+- name (`any`)
+
+**Returns**: `void`
+
+### validate()
+
+> **validate**(`name`): `void`
+
+**Parameters**:
+
+- name (`any`)
+
+**Returns**: `void`
+
+***
+
+# CustomPClient
+
+## Extends
+
+- `Client`
+
+## Constructors
+
+### Constructor
+
+> **new CustomPClient**(`options?`, `sessionOrObject?`): [`CustomPClient`](#custompclient)
+
+**Parameters**:
+
+- options (`Record`\<`string`, `any`\>)
+- sessionOrObject (\{ `pfid`: `string`; `ssignid`: `string`; `uuid`: `string`; `xuid`: `string`; \})
+
+**Returns**: [`CustomPClient`](#custompclient)
+
+## Properties
+
+### \_connect
+
+> **\_connect**: (`sessionData`) => `Promise`\<`any`\>
+
+**!**:**Parameters**:
+
+- sessionData (`any`)
+
+**Returns**: `Promise`\<`any`\>
+
+### Clog
+
+> **Clog**: () => `void`
+
+**Returns**: `void`
+
+### conLog
+
+> **conLog**: (`m`) => `void`
+
+**!**:**Parameters**:
+
+- m (`any`)
+
+**Returns**: `void`
+
+### entityId
+
+> `readonly` **entityId**: `BigInt`
+
+**Inherited from**: `PClient.entityId`
+
+### isInit
+
+> **isInit**: `boolean`
+
+### session
+
+> **session**: [`BedrockSession`](#bedrocksession)
+
+### status
+
+> `readonly` **status**: `ClientStatus`
+
+**Inherited from**: `PClient.status`
+
+## Methods
+
+### \_tick()
+
+> **\_tick**(): `void`
+
+**Returns**: `void`
+
+### \[captureRejectionSymbol\]()?
+
+> `optional` **\[captureRejectionSymbol\]**(`error`, `event`, ...`args`): `void`
+
+The `Symbol.for('nodejs.rejection')` method is called in case a
+promise rejection happens when emitting an event and
+`captureRejections` is enabled on the emitter.
+It is possible to use `events.captureRejectionSymbol` in
+place of `Symbol.for('nodejs.rejection')`.
+
+```js
+import { EventEmitter, captureRejectionSymbol } from 'node:events';
+
+class MyClass extends EventEmitter {
+  constructor() {
+    super({ captureRejections: true });
+  }
+
+  [captureRejectionSymbol](err, event, ...args) {
+    console.log('rejection happened for', event, 'with', err, ...args);
+    this.destroy(err);
+  }
+
+  destroy(err) {
+    // Tear the resource down here.
+  }
+}
+```
+
+**Parameters**:
+
+- error (`Error`)
+- event (`string` \| `symbol`)
+- args (`any`[])
+
+**Returns**: `void`
+
+**Since**: v13.4.0, v12.16.0
+
+**Inherited from**: `PClient.[captureRejectionSymbol]`
+
+### addListener()
+
+> **addListener**\<`E`\>(`eventName`, `listener`): `this`
+
+Alias for `emitter.on(eventName, listener)`.
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`)
+- listener ((...`args`) => `void`)
+
+**Returns**: `this`
+
+**Since**: v0.1.26
+
+**Inherited from**: `PClient.addListener`
+
+### close()
+
+> **close**(`reason?`): `void`
+
+Close the connection, leave the server.
+
+**Parameters**:
+
+- reason? (`string`)
+
+**Returns**: `void`
+
+**Inherited from**: `PClient.close`
+
+### disconnect()
+
+> **disconnect**(): `void`
+
+Send a disconnect packet and close the connection
+
+**Returns**: `void`
+
+**Inherited from**: `PClient.disconnect`
+
+### emit()
+
+> **emit**\<`E`\>(`eventName`, ...`args`): `boolean`
+
+Synchronously calls each of the listeners registered for the event named
+`eventName`, in the order they were registered, passing the supplied arguments
+to each.
+
+Returns `true` if the event had listeners, `false` otherwise.
+
+```js
+import { EventEmitter } from 'node:events';
+const myEmitter = new EventEmitter();
+
+// First listener
+myEmitter.on('event', function firstListener() {
+  console.log('Helloooo! first listener');
+});
+// Second listener
+myEmitter.on('event', function secondListener(arg1, arg2) {
+  console.log(`event with parameters ${arg1}, ${arg2} in second listener`);
+});
+// Third listener
+myEmitter.on('event', function thirdListener(...args) {
+  const parameters = args.join(', ');
+  console.log(`event with parameters ${parameters} in third listener`);
+});
+
+console.log(myEmitter.listeners('event'));
+
+myEmitter.emit('event', 1, 2, 3, 4, 5);
+
+// Prints:
+// [
+//   [Function: firstListener],
+//   [Function: secondListener],
+//   [Function: thirdListener]
+// ]
+// Helloooo! first listener
+// event with parameters 1, 2 in second listener
+// event with parameters 1, 2, 3, 4, 5 in third listener
+```
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`)
+- args (`any`[])
+
+**Returns**: `boolean`
+
+**Since**: v0.1.26
+
+**Inherited from**: `PClient.emit`
+
+### eventNames()
+
+> **eventNames**(): (`string` \| `symbol`)[]
+
+Returns an array listing the events for which the emitter has registered
+listeners.
+
+```js
+import { EventEmitter } from 'node:events';
+
+const myEE = new EventEmitter();
+myEE.on('foo', () => {});
+myEE.on('bar', () => {});
+
+const sym = Symbol('symbol');
+myEE.on(sym, () => {});
+
+console.log(myEE.eventNames());
+// Prints: [ 'foo', 'bar', Symbol(symbol) ]
+```
+
+**Returns**: (`string` \| `symbol`)[]
+
+**Since**: v6.0.0
+
+**Inherited from**: `PClient.eventNames`
+
+### getMaxListeners()
+
+> **getMaxListeners**(): `number`
+
+Returns the current max listener value for the `EventEmitter` which is either
+set by `emitter.setMaxListeners(n)` or defaults to
+`events.defaultMaxListeners`.
+
+**Returns**: `number`
+
+**Since**: v1.0.0
+
+**Inherited from**: `PClient.getMaxListeners`
+
+### init()
+
+> **init**(): `void`
+
+**Returns**: `void`
+
+### listenerCount()
+
+> **listenerCount**\<`E`\>(`eventName`, `listener?`): `number`
+
+Returns the number of listeners listening for the event named `eventName`.
+If `listener` is provided, it will return how many times the listener is found
+in the list of the listeners of the event.
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`): The name of the event being listened for
+- listener? ((...`args`) => `void`): The event handler function
+
+**Returns**: `number`
+
+**Since**: v3.2.0
+
+**Inherited from**: `PClient.listenerCount`
+
+### listeners()
+
+> **listeners**\<`E`\>(`eventName`): ((...`args`) => `void`)[]
+
+Returns a copy of the array of listeners for the event named `eventName`.
+
+```js
+server.on('connection', (stream) => {
+  console.log('someone connected!');
+});
+console.log(util.inspect(server.listeners('connection')));
+// Prints: [ [Function] ]
+```
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`)
+
+**Returns**: ((...`args`) => `void`)[]
+
+**Since**: v0.1.26
+
+**Inherited from**: `PClient.listeners`
+
+### off()
+
+> **off**\<`E`\>(`eventName`, `listener`): `this`
+
+Alias for `emitter.removeListener()`.
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`)
+- listener ((...`args`) => `void`)
+
+**Returns**: `this`
+
+**Since**: v10.0.0
+
+**Inherited from**: `PClient.off`
+
+### on()
+
+> **on**\<`E`\>(`eventName`, `listener`): `this`
+
+Adds the `listener` function to the end of the listeners array for the
+event named `eventName`. No checks are made to see if the `listener` has
+already been added. Multiple calls passing the same combination of `eventName`
+and `listener` will result in the `listener` being added, and called, multiple
+times.
+
+```js
+server.on('connection', (stream) => {
+  console.log('someone connected!');
+});
+```
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+By default, event listeners are invoked in the order they are added. The
+`emitter.prependListener()` method can be used as an alternative to add the
+event listener to the beginning of the listeners array.
+
+```js
+import { EventEmitter } from 'node:events';
+const myEE = new EventEmitter();
+myEE.on('foo', () => console.log('a'));
+myEE.prependListener('foo', () => console.log('b'));
+myEE.emit('foo');
+// Prints:
+//   b
+//   a
+```
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`): The name of the event.
+- listener ((...`args`) => `void`): The callback function
+
+**Returns**: `this`
+
+**Since**: v0.1.101
+
+**Inherited from**: `PClient.on`
+
+### once()
+
+> **once**\<`E`\>(`eventName`, `listener`): `this`
+
+Adds a **one-time** `listener` function for the event named `eventName`. The
+next time `eventName` is triggered, this listener is removed and then invoked.
+
+```js
+server.once('connection', (stream) => {
+  console.log('Ah, we have our first user!');
+});
+```
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+By default, event listeners are invoked in the order they are added. The
+`emitter.prependOnceListener()` method can be used as an alternative to add the
+event listener to the beginning of the listeners array.
+
+```js
+import { EventEmitter } from 'node:events';
+const myEE = new EventEmitter();
+myEE.once('foo', () => console.log('a'));
+myEE.prependOnceListener('foo', () => console.log('b'));
+myEE.emit('foo');
+// Prints:
+//   b
+//   a
+```
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`): The name of the event.
+- listener ((...`args`) => `void`): The callback function
+
+**Returns**: `this`
+
+**Since**: v0.3.0
+
+**Inherited from**: `PClient.once`
+
+### prependListener()
+
+> **prependListener**\<`E`\>(`eventName`, `listener`): `this`
+
+Adds the `listener` function to the _beginning_ of the listeners array for the
+event named `eventName`. No checks are made to see if the `listener` has
+already been added. Multiple calls passing the same combination of `eventName`
+and `listener` will result in the `listener` being added, and called, multiple
+times.
+
+```js
+server.prependListener('connection', (stream) => {
+  console.log('someone connected!');
+});
+```
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`): The name of the event.
+- listener ((...`args`) => `void`): The callback function
+
+**Returns**: `this`
+
+**Since**: v6.0.0
+
+**Inherited from**: `PClient.prependListener`
+
+### prependOnceListener()
+
+> **prependOnceListener**\<`E`\>(`eventName`, `listener`): `this`
+
+Adds a **one-time** `listener` function for the event named `eventName` to the
+_beginning_ of the listeners array. The next time `eventName` is triggered, this
+listener is removed, and then invoked.
+
+```js
+server.prependOnceListener('connection', (stream) => {
+  console.log('Ah, we have our first user!');
+});
+```
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`): The name of the event.
+- listener ((...`args`) => `void`): The callback function
+
+**Returns**: `this`
+
+**Since**: v6.0.0
+
+**Inherited from**: `PClient.prependOnceListener`
+
+### queue()
+
+> **queue**(`name`, `params`): `void`
+
+**Parameters**:
+
+- name (`string`)
+- params (`object`)
+
+**Returns**: `void`
+
+**Inherited from**: `PClient.queue`
+
+### rawListeners()
+
+> **rawListeners**\<`E`\>(`eventName`): ((...`args`) => `void`)[]
+
+Returns a copy of the array of listeners for the event named `eventName`,
+including any wrappers (such as those created by `.once()`).
+
+```js
+import { EventEmitter } from 'node:events';
+const emitter = new EventEmitter();
+emitter.once('log', () => console.log('log once'));
+
+// Returns a new Array with a function `onceWrapper` which has a property
+// `listener` which contains the original listener bound above
+const listeners = emitter.rawListeners('log');
+const logFnWrapper = listeners[0];
+
+// Logs "log once" to the console and does not unbind the `once` event
+logFnWrapper.listener();
+
+// Logs "log once" to the console and removes the listener
+logFnWrapper();
+
+emitter.on('log', () => console.log('log persistently'));
+// Will return a new Array with a single function bound by `.on()` above
+const newListeners = emitter.rawListeners('log');
+
+// Logs "log persistently" twice
+newListeners[0]();
+emitter.emit('log');
+```
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`)
+
+**Returns**: ((...`args`) => `void`)[]
+
+**Since**: v9.4.0
+
+**Inherited from**: `PClient.rawListeners`
+
+### removeAllListeners()
+
+> **removeAllListeners**\<`E`\>(`eventName?`): `this`
+
+Removes all listeners, or those of the specified `eventName`.
+
+It is bad practice to remove listeners added elsewhere in the code,
+particularly when the `EventEmitter` instance was created by some other
+component or module (e.g. sockets or file streams).
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName? (`string` \| `symbol`)
+
+**Returns**: `this`
+
+**Since**: v0.1.26
+
+**Inherited from**: `PClient.removeAllListeners`
+
+### removeListener()
+
+> **removeListener**\<`E`\>(`eventName`, `listener`): `this`
+
+Removes the specified `listener` from the listener array for the event named
+`eventName`.
+
+```js
+const callback = (stream) => {
+  console.log('someone connected!');
+};
+server.on('connection', callback);
+// ...
+server.removeListener('connection', callback);
+```
+
+`removeListener()` will remove, at most, one instance of a listener from the
+listener array. If any single listener has been added multiple times to the
+listener array for the specified `eventName`, then `removeListener()` must be
+called multiple times to remove each instance.
+
+Once an event is emitted, all listeners attached to it at the
+time of emitting are called in order. This implies that any
+`removeListener()` or `removeAllListeners()` calls _after_ emitting and
+_before_ the last listener finishes execution will not remove them from
+`emit()` in progress. Subsequent events behave as expected.
+
+```js
+import { EventEmitter } from 'node:events';
+class MyEmitter extends EventEmitter {}
+const myEmitter = new MyEmitter();
+
+const callbackA = () => {
+  console.log('A');
+  myEmitter.removeListener('event', callbackB);
+};
+
+const callbackB = () => {
+  console.log('B');
+};
+
+myEmitter.on('event', callbackA);
+
+myEmitter.on('event', callbackB);
+
+// callbackA removes listener callbackB but it will still be called.
+// Internal listener array at time of emit [callbackA, callbackB]
+myEmitter.emit('event');
+// Prints:
+//   A
+//   B
+
+// callbackB is now removed.
+// Internal listener array [callbackA]
+myEmitter.emit('event');
+// Prints:
+//   A
+```
+
+Because listeners are managed using an internal array, calling this will
+change the position indexes of any listener registered _after_ the listener
+being removed. This will not impact the order in which listeners are called,
+but it means that any copies of the listener array as returned by
+the `emitter.listeners()` method will need to be recreated.
+
+When a single function has been added as a handler multiple times for a single
+event (as in the example below), `removeListener()` will remove the most
+recently added instance. In the example the `once('ping')`
+listener is removed:
+
+```js
+import { EventEmitter } from 'node:events';
+const ee = new EventEmitter();
+
+function pong() {
+  console.log('pong');
+}
+
+ee.on('ping', pong);
+ee.once('ping', pong);
+ee.removeListener('ping', pong);
+
+ee.emit('ping');
+ee.emit('ping');
+```
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+**Type Parameters**:
+
+- E extends `string` \| `symbol`
+
+**Parameters**:
+
+- eventName (`string` \| `symbol`)
+- listener ((...`args`) => `void`)
+
+**Returns**: `this`
+
+**Since**: v0.1.26
+
+**Inherited from**: `PClient.removeListener`
+
+### sendBuffer()
+
+> **sendBuffer**(`buffer`, `immediate?`): `void`
+
+**Parameters**:
+
+- buffer (`Buffer`)
+- immediate? (`boolean`)
+
+**Returns**: `void`
+
+**Inherited from**: `PClient.sendBuffer`
+
+### setMaxListeners()
+
+> **setMaxListeners**(`n`): `this`
+
+By default `EventEmitter`s will print a warning if more than `10` listeners are
+added for a particular event. This is a useful default that helps finding
+memory leaks. The `emitter.setMaxListeners()` method allows the limit to be
+modified for this specific `EventEmitter` instance. The value can be set to
+`Infinity` (or `0`) to indicate an unlimited number of listeners.
+
+Returns a reference to the `EventEmitter`, so that calls can be chained.
+
+**Parameters**:
+
+- n (`number`)
+
+**Returns**: `this`
+
+**Since**: v0.3.5
+
+**Inherited from**: `PClient.setMaxListeners`
+
+### versionGreaterThan()
+
+> **versionGreaterThan**(`version`): `boolean`
+
+**Parameters**:
+
+- version (`string` \| `number`)
+
+**Returns**: `boolean`
+
+**Inherited from**: `PClient.versionGreaterThan`
+
+### versionGreaterThanOrEqualTo()
+
+> **versionGreaterThanOrEqualTo**(`version`): `boolean`
+
+**Parameters**:
+
+- version (`string` \| `number`)
+
+**Returns**: `boolean`
+
+**Inherited from**: `PClient.versionGreaterThanOrEqualTo`
+
+### versionLessThan()
+
+> **versionLessThan**(`version`): `boolean`
+
+**Parameters**:
+
+- version (`string` \| `number`)
+
+**Returns**: `boolean`
+
+**Inherited from**: `PClient.versionLessThan`
+
+### write()
+
+> **write**(`name`, `params`): `void`
+
+**Parameters**:
+
+- name (`string`)
+- params (`object`)
+
+**Returns**: `void`
+
+**Inherited from**: `PClient.write`

@@ -24,8 +24,9 @@ export class BedrockEntities {
     get size() { return this.#byRuntime.size }
 
     /**
-     * 
+     * Adds an entity class to the map based on its `runtimeId`, `uniqueID`, and `username` if it is a player.
      * @param {EntitiesType} entity 
+     * @throws TypeError - If `entity` parameter does not inherit `BedrockEntity`.
      */
     add(entity) {
         if (!(entity instanceof BedrockEntity)) throw new TypeError(`Expected BedrockEntity class, received: ${typeof entity}`)
@@ -45,8 +46,9 @@ export class BedrockEntities {
     hasByUniqueId(uniqueId) { return this.#byUnique.has(BigInt(uniqueId)) }
 
     /**
-     * 
+     * Removes an entity class from the map based on its `runtimeId`, `uniqueID`, and `username` if it is a player.
      * @param {EntitiesType} entity 
+     * @throws TypeError - If `entity` parameter does not inherit `BedrockEntity`.
      */
     delete(entity) {
         if (!(entity instanceof BedrockEntity)) throw new TypeError(`Expected BedrockEntity class, received: ${typeof entity}`)

@@ -1,17 +1,19 @@
-export type V3type = {
-    x: number;
-    y: number;
-    z: number;
-};
 /**
- * @typedef {{ x: Number, y: Number, z: Number }} V3type
+ * @typedef {{ x: number, y: number, z: number }} Vector3type
  */
-export declare function V3(x: any, y: any, z: any): {
+export function V3(x: any, y: any, z: any): {
     x: any;
     y: any;
     z: any;
 };
-export declare class Vector3 {
+/**
+ * @typedef {{ x: number, z: number }} Vector2type
+ */
+export function V2(x: any, z: any): {
+    x: any;
+    z: any;
+};
+export class Vector3 {
     static update(target: any, x: any, y: any, z: any): boolean;
     static isValid(v3: any): boolean;
     static fromChunk(x: any, y: any, z: any): {
@@ -43,18 +45,7 @@ export declare class Vector3 {
         z: any;
     };
 }
-export type V2type = {
-    x: number;
-    z: number;
-};
-/**
- * @typedef {{ x: Number, z: Number }} V2type
- */
-export declare function V2(x: any, z: any): {
-    x: any;
-    z: any;
-};
-export declare class Vector2 {
+export class Vector2 {
     static update(target: any, x: any, z: any): boolean;
     static isValid(v2: any): boolean;
     static fromChunk(x: any, z: any): {
@@ -81,4 +72,13 @@ export declare class Vector2 {
         z: any;
     };
 }
+export type Vector3type = {
+    x: number;
+    y: number;
+    z: number;
+};
+export type Vector2type = {
+    x: number;
+    z: number;
+};
 //# sourceMappingURL=BedrockVectors.d.ts.map

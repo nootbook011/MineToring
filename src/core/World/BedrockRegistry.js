@@ -1,5 +1,6 @@
 import mcData from 'minecraft-data'
-import { hasData } from '#extra/extraFunctions'
+import { hasData, showValue } from '#extra/extraFunctions'
+import { BedrockPlugins } from '#Core/Storage/BedrockPlugins'
 
 /*
  * thanks prismarine-registry library for code reference 
@@ -13,23 +14,26 @@ function buildIndexFromArray(array, fieldToIndex) {
     }, {})
 }
 
-/**
- * @typedef {import('minecraft-data').IndexedData} IndexedData
- */
-
-/**
- * @typedef {BedrockRegistry & IndexedData} BedrockRegistryInstance
- */
-
 export class BedrockRegistry {
     blockStateIdsByRuntimeId = {}
     blockRuntimeIdsByStateIds = []
 
     blocksByRuntimeId = {}
 
+    /**
+     * Initializes the game data from `minecraft-data` and merges it into a class.
+     * @param {string} bedrockVersion 
+     * String of the game version.
+     * 
+     * **Important:** versions of the game **without their own protocol versions** are **not supported**.
+     * Please specify the **exact version** in which the corresponding **protocol was added.**
+     * - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
+     */
     constructor(bedrockVersion) {
+        if (typeof bedrockVersion !== "string") throw new TypeError(`Expected string, received: ${showValue(bedrockVersion)}`)
         const staticData = mcData(`bedrock_${bedrockVersion}`)
-        if (!staticData) throw new Error('Do not have data for ' + bedrockVersion)
+        if (!staticData) throw new Error(`Do not have data for ${bedrockVersion}`)
+        
         Object.assign(this, staticData)
     }
 
@@ -128,4 +132,45 @@ export class BedrockRegistry {
         return itemstates
     }
 
+}
+
+export class BedrockDependencies extends BedrockPlugins {
+    /**
+     * Register with game data from `minecraft-data`
+     * @type {BedrockRegistry & import('minecraft-data').IndexedData}
+     */
+    registry
+
+    /**
+     * Accepts a `BedrockRegistry` class or a string containing the game version for which the registry class is being created.
+     * @param {BedrockRegistry|string} registryOrVersion 
+     * A ready-made register or string of the game version.
+     * 
+     * **Important:** versions of the game **without their own protocol versions** are **not supported**.
+     * Please specify the **exact version** in which the corresponding **protocol was added.**
+     * - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
+     */
+    constructor(registryOrVersion) {
+        super()
+        if (typeof registryOrVersion == "string") this.init(registryOrVersion)
+        else if (registryOrVersion instanceof BedrockRegistry) this.registry = registryOrVersion
+        else throw new TypeError(`Expected BedrockRegistry or string, received: ${showValue(registryOrVersion)}`)
+    }
+
+    /**
+     * Initializes the `BedrockRegistry` class in `.registry` for the specified game version.
+     * @param {string} version 
+     * String of the game version.
+     * 
+     * **Important:** versions of the game **without their own protocol versions** are **not supported**.
+     * Please specify the **exact version** in which the corresponding **protocol was added.**
+     * - **Example:** `1.21.51` > `1.21.50` (Protocol **766**)
+     */
+    init(version) {
+        this.registry = new BedrockRegistry(version)
+        return this
+    }
+
+    /** provides the current version of `.registry` inside the class. */
+    get version() { return this.registry.version.minecraftVersion }
 }

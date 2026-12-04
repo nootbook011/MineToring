@@ -9,15 +9,30 @@ export class ActionsModule extends BaseModule {
         bot.actions = this
     }
 
+    /**
+     * Sends packets to respawn the bots player to the server.
+     */
     respawn() {
         this.protocol.send("respawn")
         this.protocol.send("player_action", { action: "respawn" })
     }
 
-    async look(yaw, pitch, speed = 10) {
+    /**
+     * Smoothly changes the `yaw` and `pitch` parameters in `bot.player`, which will eventually become the requested values.
+     * 
+     * - Method only works with `physics` enabled in the bot options or the loaded `PhysicsModule` plugin.
+     * @param {number} yaw Requested yaw for bots player.
+     * @param {number} pitch Requested pitch for bots player.
+     * @param speed Determines how fast the parameters will change, if 0, then the values will be set immediately.
+     */
+    async look(yaw, pitch, speed = 0) {
         if (!this.bot.hasPlugin(PhysicsModule)) return this.bot.log('warn', `PhysicsModule is turned off, the methods associated with it do not work!`)
         return new Promise((res) => {
             const bot = this.bot
+            if (!speed) {
+                bot.player.yaw = yaw
+                bot.player.pitch = pitch
+            }
             const step = Math.abs(speed) || 1
 
             const angleDelta = (from, to) => {
@@ -47,7 +62,14 @@ export class ActionsModule extends BaseModule {
         })
     }
 
-    async lookAt(targetV3, speed = 10) {
+    /**
+     * Directs the bot's rotation to the requested Vector3 with the specified rotation speed
+     * 
+     * - Method only works with `physics` enabled in the bot options or the loaded `PhysicsModule` plugin.
+     * @param {import('#Core/Storage/BedrockVectors').Vector3type} targetV3 
+     * @param speed if 0, then the values will be set immediately.
+     */
+    async lookAt(targetV3, speed = 0) {
         const { x, y, z } = targetV3
         const pos = this.bot.player.position
         const dx = x - pos.x
@@ -62,8 +84,10 @@ export class ActionsModule extends BaseModule {
     }
 
     /**
+     * Keeps the fields of the bot's `MovementController` object requested in the array for a set number of ticks enabled, then turns them off.
      * 
-     * @param {number} ticks 
+     * - Method only works with `physics` enabled in the bot options or the loaded `PhysicsModule` plugin.
+     * @param {number} ticks The number of ticks in which the specified parameters will be enabled.
      * @param {array} controllerKeys 
      */
     async move(ticks, controllerKeys) {

@@ -1,17 +1,16 @@
-export declare class PalettedStorage {
-    #private;
+export class PalettedStorage {
+    static copyFrom(other: any): PalettedStorage;
+    constructor(storage?: any, palette?: any);
     bitsPerBlock: any;
     blocksPerWord: any;
     wordsCount: any;
     mask: any;
     byteLength: any;
-    get palette(): any[];
     set palette(array: any[]);
-    get storage(): any;
+    get palette(): any[];
     set storage(array: any);
+    get storage(): any;
     get isEmpty(): boolean;
-    static copyFrom(other: any): PalettedStorage;
-    constructor(storage?: any, palette?: any);
     create(bitsPerBlock?: number): this;
     readBits(index: any, offset: any): number;
     writeBits(index: any, offset: any, data: any): void;
@@ -22,23 +21,24 @@ export declare class PalettedStorage {
     get(x: any, y: any, z: any): any;
     set(x: any, y: any, z: any, id: any): void;
     forEach(callback: any): void;
-    search(targetIds: any): false | any[];
+    search(targetIds: any): false | number[];
     read(stream: any): void;
     write(stream: any): void;
-}
-export declare class ProxyPalettedStorage {
     #private;
+}
+export class ProxyPalettedStorage {
     constructor(palettedStorage: any);
-    getBitIndex(x: any, y: any, z: any): any;
-    getPaletteIndex(x: any, y: any, z: any): any;
-    readBits(index: any, offset: any): any;
+    getBitIndex(x: any, y: any, z: any): number;
+    getPaletteIndex(x: any, y: any, z: any): number;
+    readBits(index: any, offset: any): number;
     get(x: any, y: any, z: any): any;
-    write(stream: any): any;
-    get isEmpty(): any;
+    write(stream: any): void;
+    get isEmpty(): boolean;
     get storage(): any;
     get palette(): any[];
-    forEach(callback: any): any;
-    search(targetIds: any): any;
+    forEach(callback: any): void;
+    search(targetIds: any): false | number[];
     create(): PalettedStorage;
+    #private;
 }
 //# sourceMappingURL=PalettedStorage.d.ts.map

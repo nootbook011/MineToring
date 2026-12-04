@@ -2,111 +2,112 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![NPM version](https://img.shields.io/npm/v/minetoring.svg?color=success&label=npm%20package&logo=npm)](https://www.npmjs.com/package/minetoring)
-[![Framework](https://img.shields.io/badge/Base-PrismarineJS--Bedrock--Protocol-green)](https://github.com/PrismarineJS/bedrock-protocol)
 
 | <sub>RU</sub> [русский](./docs/RU/README.md)
 |-------------------------|
 
-**Advanced Framework** built on top of **Bedrock-Protocol** lib, provides high-level API for creating bots on Minecraft Bedrock.
+**MineToring** - provides a high-level API for building bots and working with world in **Minecraft Bedrock**, using **bedrock-protocol** lib at its network layer.
+
+## What is this?
+This is an independent **OOP framework** written in modern **JavaScript** using **ES-Modules**. It has its own architecture, written natively for **Minecraft Bedrock Edition**, with a focus on its specifics, and does not support **Java Edition**.
 
 ## Key Features
 
-**MineToring** is the first project that provides a **high-level API** for working with bots on **Minecraft Bedrock Edition**
-
----
-
-- **Entity Support**: The bot sees all entities, players, and items within render distance and possesses all available information about them: from attributes and states to the device used by another player.
-- **Block Support**: Implements the world data storage architecture of the original game. Provides full access to block data, including NBT, the second block layer, and 3D biomes. Features highly efficient built-in methods for block searching and iteration.
-- **Client Emulation**: Network interaction and packet management fully replicate official client behavior. The server authentication process, including lossless world and data loading phases, is identical to connecting via an official game client.
-- **High-Level Actions**: Ready-to-use bot actions allowing automatic respawning after death or sending chat commands.
+- **Physics Engine [BETA]**: The bot can navigate the world using a movement controller. Basic movement, sprinting, and jumping are implemented; sneaking, flying, movement speed modifiers, and reactions to liquids and entities are not yet implemented. The plugin is under active development, so bugs may occur.
+- **Entity Support**: The bot sees all entities, players, and items within render distance and knows all available information about them: including attributes, states, and even the device os.
+- **Block Support**: Implements a world data storage architecture similar to the vanilla game. Provides full access to block data, including NBT, the second block layer, and 3D biomes, along with efficient built-in methods for searching and iterating over blocks.
+- **High-Level API**: Provides clear methods and events for accessing data and reacting to world events, as well as a custom advanced plugin system that lets you plug in your own logic.
+- **Client Emulation**: Network communication and packet handling fully replicate the behavior of the vanilla client. The server authentication process, including world and data loading stages, is identical to connecting through the standard game client and occurs without data loss.
 
 ---
 
 * **Supported Minecraft Bedrock versions:** `1.21.0, 1.21.2, 1.21.21, 1.21.30, 1.21.42, 1.21.50, 1.21.60, 1.21.70, 1.21.80, 1.21.90, 1.21.93, 1.21.100`.
-* **Tested on:** `1.21.0, 1.21.50, 1.21.100`.
-
----
-
-## API Feature
-Available high-level API interfaces for interacting with **Minecraft Bedrock** data and mechanics ([see API documentation](#api-documentation)).
-
-### Custom Client
-A modified client based on **Bedrock-Protocol** with numerous enhancements to ensure convenient, high-level interaction.
-
-- **Options Manager**: A convenient class for managing client configuration, providing IDE autocompletion.
-- **Base Client**: Provides fundamental network interaction with remote servers via the Bedrock protocol. Features session data generation and saving for re-authentication. Allows multiple server reconnects without losing session state. Provides low-level network control methods (sending/awaiting packets), high-level methods to await bot connection states, and more.
-- **High-Level Bot**: Built on top of the client, it automatically manages network traffic through high-level API methods while emulating the official game client. Provides access to the rest of the framework API based on target server data.
-
-### Data Processing
-Custom, highly efficient architecture for handling game data.
-
-- **Server**: Technical server information and a full list of connected players.
-- **World**: World time, dimensions, game rules (gamerules), experiments, and general world information.
-- **Entities**: Data for entities, players, and items. Methods for retrieving entity states, player device and skin info, and dropped item details.
-- **Dimensions**: Methods for retrieving and searching blocks and biomes within a dimension using the local chunk map.
-- **Chunks**: Storage and processing for biome and sub-chunk data.
-    - **Sub-chunks**: Palette and block information within sub-chunks.
-    - **Blocks**: Complete information on specific blocks in the world.
-    - **Biomes**: 2D/3D biome map within chunk boundaries.
-
----
-
-## API Documentation
-Docs in different languages can be found in [docs directory](./docs/)
-
-- [API](./docs/EN/API.md)
-- [Plugins](./docs/EN/Plugins.md)
-- [Sessions](./docs/EN/ClientSessions.md)
-
-## Roadmap
-See [RoadMap](./docs/EN/RoadMap.md) to see our current goals for the project
+* **Tested on versions:** `1.21.0, 1.21.50, 1.21.100`.
 
 ---
 
 ## Installation
-Install the current version of Node.js, then run the following in your terminal:
+
+**Node.js >= 18**, **(latest | 22 recommended)**
+
+Install the latest version of **Node.js**. If it is already installed, make sure your version meets the minimum requirement.
+
+Create a new directory, open it in your terminal, and run:
+```bash
+npm init -y && npm pkg set type="module"
+```
+
+Install the framework:
 ```bash
 npm install minetoring
 ```
 
-To update MineToring and its dependencies, run:
+To update the MineToring package and its dependencies, run:
 ```bash
 npm update
 ```
 
 ## Getting Started
 
-More examples can be found in [examples](./examples/)
+Create an `index.js` file in the directory where the package is installed and paste the code below into it.
 
 ```javascript
-import { Bot, BotOptions, sleep } from "minetoring"
-
-// For help and easy setup in IDE
-const opt = new BotOptions()
-opt.configServer({
-    host: '127.0.0.1',
-    port: 19132
-})
-opt.configClient({
-    username: 'Steve',
-})
+import { Bot, sleep } from "minetoring"
 
 const bot = new Bot()
-await bot.init(opt)
+await bot.init({
+    host: '127.0.0.1', // Replace it with the target server host.
+    port: 19132,  // Replace it with the target server port.
+    offline: true, // If authentication via Xbox Live is required.
+    username: 'Steve', // Bot username on the server.
+    // if you or the server have connection problems, it is recommended to switch to `false`.
+    pingBeforeConnect: true, 
+    // Sometimes the bot cannot automatically determine the version, if there are problems, then fill in this field yourself.
+    version: undefined, 
+})
 await bot.connect()
 
 // Necessary to ensure that client is loaded at the time of sending packets
 await bot.waitUntilSpawn()
 
-bot.actions.sendMessage('Hello World!')
-await sleep(500)
+bot.chat.send('Hello World!')
+await sleep(500) // Waiting for the server to process the packet.
 
 bot.disconnect()
 ```
+
+* More examples can be found in [examples](/examples/).
+
+In this code, you can adjust the bot configuration to match your target server. Once configured, join the target server using the official game client and run the code in your terminal:
+
+```bash
+node .
+```
+or
+```bash
+node index.js
+```
+
+If everything is configured properly, a player with the username from your configuration will join the server, send `Hello World!`, and immediately disconnect.
+
+You can use the entire available API of the bot modules. If you are using an IDE (VS Code, etc.), available module methods should appear in autocomplete on the bot class.
+
 ---
 
-## Contact
-Author: @nootbook011
+## Documentation
+
+- [Guides and Quick Start](/docs/EN/guides/README.md)
+- [API Documentation](/docs/API/README.md) (generated by **TypeDoc**)
+- [Documentation for events in classes](/docs/EN/events_api.md)
+- [Project Architecture](/docs/EN/ARCHITECTURE.md)
+- [RoadMap](/docs/EN/RoadMap.md)
+
+---
+
+## Contributing
+
+*We are looking for contributors!* If you have new ideas for the project or would like to contribute, feel free to submit a **Pull Request**.
 
 ## License
-Project licensed under MIT (see [LICENSE](./LICENSE))
+
+Project licensed under MIT ([see LICENSE](/LICENSE)).

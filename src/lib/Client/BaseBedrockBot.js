@@ -8,30 +8,48 @@ import { BedrockRegistry } from '#World/BedrockRegistry';
 import { Logger } from '#extra/Logger'
 import baseOptions from "./Options.js";
 import { ClosedError, PluginError } from '#extra/errors';
-import { recurseUpdate } from '#extra/extraFunctions';
+import { recurseUpdate, reverseObject } from '#extra/extraFunctions';
 import { PacketController } from './Modules/PacketController.js';
 
+/**
+ * All the statuses of the bot, where the names are the keys and the status indexes are the values.
+ * @enum {number}
+ */
 export const statusList = Object.freeze({
-    reverse: Object.freeze({
-        0: 'Disconnected',
-        1: 'Connecting',
-        2: 'Connect',
-        3: 'Spawned',
-    }),
     Disconnected: 0,
     Connecting: 1,
     Connect: 2,
     Spawned: 3,
 })
 
+/**
+ * All the statuses of the bot, where the names are indexes of statuses and the keys are string names.
+ * @enum {string}
+ */
+export const statusListById = Object.freeze(reverseObject(statusList))
+
+/**
+ * Main class for bots.
+ * 
+ * Implements a headless client that connects to the target Minecraft Bedrock Edition server
+ * and allows you to send and receive game protocol packets to interact with the server.
+ * 
+ * - It has a built-in status machine.
+ * - Saves the offline session of the bot for the server.
+ * - Allows you to reconnect to the server without recreating the class.
+ * - Uses a custom low-level `Client` class from the `bedrock-protocol` library
+ */
 export class BaseBedrockBot extends BedrockPlugins {
     static statusList = statusList
     #inited = false
     get isInit() { return this.#inited }
 
-    /** @type {CustomPClient} */
+    /**
+     * Low-level `bedrock-protocol` client, it is not recommended to change anything if you do not know what it does.
+     * @type {CustomPClient} 
+     */
     client
-    /** @type {import("#World/BedrockRegistry").BedrockRegistryInstance} */
+    /** @type {import("#World/BedrockRegistry").BedrockRegistryInstance}  */
     registry
 
     /** @type {BedrockSession} */
@@ -41,12 +59,14 @@ export class BaseBedrockBot extends BedrockPlugins {
     #resolves = [[], [], [], []]
     #rejects = [[], [], [], []]
 
+    /** Version of the target server, only those versions that have their own protocol version. */
     version
     options = structuredClone(baseOptions)
     updateOptions(optionsInput) { recurseUpdate(this.options, optionsInput) }
     events = new EventEmitter()
     packets = new PacketController(this)
 
+    /** Custom fields of the client's login packet, is not recommended to be changed if you do not know what it does. */
     customLoginPacket = {}
 
     get username() { return this.options.username }
@@ -54,7 +74,7 @@ export class BaseBedrockBot extends BedrockPlugins {
     // ----- Init Bot -----
     /**
      * @template T
-     * @typedef {T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T} DeepPartial
+     * @typedef {T extends Record<string, any> ? { [P in keyof T]?: DeepPartial<T[P]> } : T} DeepPartial
      */
     /**
      * Initializes the bot with the provided options and plugins. This method sets up the bot's version, initializes plugins, and prepares the client for connection.
@@ -173,7 +193,7 @@ export class BaseBedrockBot extends BedrockPlugins {
         if (this.status == s) return
         this.status = s
         this.#statusPromiseAction(s)
-        this.log("client", `Status changed: ${statusList.reverse[s]}(${s})`, 0)
+        this.log("client", `Status changed: ${statusListById[s]}(${s})`, 0)
         this.events.emit(`status`, this.status)
     }
     #statusWorker() {
@@ -224,6 +244,10 @@ export class BaseBedrockBot extends BedrockPlugins {
     async waitUntilDisconnect() {
         if (this.status == statusList.Disconnected) return Promise.resolve()
         return this.#waitUntilBuilder(statusList.Disconnected)
+    }
+    async waitUntilConnecting() {
+        if (this.status >= statusList.Connecting) return Promise.resolve()
+        return this.#waitUntilBuilder(statusList.Connecting)
     }
     async waitUntilConnect() {
         if (this.status >= statusList.Connect) return Promise.resolve()
