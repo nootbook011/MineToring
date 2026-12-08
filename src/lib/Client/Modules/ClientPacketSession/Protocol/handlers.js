@@ -68,6 +68,10 @@ export function loadPacketHandlers(protocol, bot) {
     }
 
 
+    l('item_registry', (p) => {
+        bot.registry.loadItemStates(p.itemstates)
+    })
+
     l('start_game', (p) => {
         initRegistry()
         initWorld()

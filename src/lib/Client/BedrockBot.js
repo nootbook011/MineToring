@@ -10,6 +10,7 @@ import { BedrockProtocolIO } from '#lib/BedrockProtocolIO'
 import { LoginPacketManager } from './Modules/LoginPacketManager.js'
 import { SkinManager } from './Modules/SkinManager/SkinManager.js'
 import { ChatModule } from './Modules/ChatModule.js'
+import { InventoryModule } from './Modules/InventoryModule/InventoryModule.js'
 
 export class BedrockBot extends BaseBedrockBot {
     /** @type {BedrockProtocolIO} */
@@ -69,6 +70,7 @@ export class BedrockBot extends BaseBedrockBot {
             LoginPacketManager,
             SkinManager,
             ChatModule,
+            InventoryModule,
             ActionsModule,
         ]
 

@@ -14,7 +14,7 @@ We are building a stable **OOP framework** in **Node.js** whose API covers the n
 ## Upcoming Goals
 
 * [ ] **New Modules**: Add new interaction modules to replace the monolithic `ActionsModule`. It has already been split into two separate submodules - `ChatManager` and `SkinManager`. Future plans include dedicated modules for **bot movement**, interacting with **inventories** and the **world**, and managing **forms** and **windows**.
-* [ ] **Inventory**: A new module in the world architecture - `BedrockInventory`. In the future, entity, block, and player inventories will inherit from it, and it will also handle core interactions with the bot's inventory.
+* [x] **Inventory**: A new module in the world architecture - `BedrockInventory`. In the future, entity, block, and player inventories will inherit from it, and it will also handle core interactions with the bot's inventory.
 * [ ] **Physics Module**: Improve `PhysicsModule`, fix sneaking mechanics, and add handling for liquids, different block types, and many other mechanics.
 * [ ] **NBTReader Module**: A dedicated module for simplified reading of entity and item NBT data across different game versions.
 * [ ] **Improved caching**: Add new data caching features, namely: writing the cache of server subchunks to **leveldb** for later use between program launches, the ability to unload subchunk that have not been used by the bot for a long time and improved hash management.
