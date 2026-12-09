@@ -227,7 +227,7 @@ export class BaseBedrockBot extends BedrockPlugins {
      * - 3 - error.
      */
     log(type, message, logLevel = -1) {
-        const logger = this.getOrLoadPlugin(Logger)
+        const logger = this.getOrLoadPlugin(new Logger(this.options.logging.level))
 
         logger.createLog(type, message, logLevel)
         logger.print()

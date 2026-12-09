@@ -1,12 +1,11 @@
-import { BaseModule } from '#lib/Client/Modules/BaseModule'
-import { PhysicsModule } from './PhysicsModule/PhysicsModule.js'
+import { BaseModule } from './BaseModule.js'
 
-export class ActionsModule extends BaseModule {
-    static name = 'actions'
+export class MotionModule extends BaseModule {
+    static name = 'motion'
     get protocol() { return this.bot.protocol }
 
     injector(bot) {
-        bot.actions = this
+        bot.motion = this
     }
 
     /**
@@ -115,4 +114,5 @@ export class ActionsModule extends BaseModule {
             bot.client.on("physicsTick", handler)
         })
     }
+
 }

@@ -5,12 +5,13 @@ await bot.init({
     host: '127.0.0.1',
     port: 19132,
     username: 'WalkingBot',
+    physics: true,
 })
 await bot.connect()
 await bot.waitUntilSpawn()
 
 bot.player.events.on('death', () => {
-    bot.actions.respawn()
+    bot.motion.respawn()
 })
 
 findNewPlayer()
@@ -44,5 +45,5 @@ async function playerTrack(target) {
 }
 
 async function tracking(target) {
-    while (target.isLoaded) { await bot.actions.lookAt(target.position, 20) }
+    while (target.isLoaded) { await bot.motion.lookAt(target.position, 20) }
 }

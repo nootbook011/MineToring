@@ -74,7 +74,7 @@ class Commands {
         const spawnPos = world.settings.spawnpoint
         const { x, y, z } = player.position
         const biome = world.getDimension(player.dimension).getBiome(x, y, z)
-        chat.send(`Im on ${x} ${y} ${z}, biome: ${biome?.displayName}${!!player.structure ? `, structure: ${player.structure}` : ''}. Spawn in ${spawnPos.x}, ${spawnPos.y}, ${spawnPos.z}.`)
+        chat.send(`Im on ${Math.floor(x)} ${Math.floor(y)} ${Math.floor(z)}, biome: ${biome?.displayName}${!!player.structure ? `, structure: ${player.structure}` : ''}. Spawn in ${spawnPos.x}, ${spawnPos.y}, ${spawnPos.z}.`)
     }
     stats() {
         chat.send(`Health: ${player.health}, food: ${player.food}, xp: ${player.xp}.`)
@@ -146,7 +146,7 @@ for (const cmd in commands.list) {
 }
 
 bot.player.events.on('death', () => {
-    bot.actions.respawn()
+    bot.motion.respawn()
 })
 
 bot.events.on('chat', async (data) => {

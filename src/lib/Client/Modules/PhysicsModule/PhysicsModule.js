@@ -41,7 +41,7 @@ export class PhysicsModule extends BaseModule {
         const y = Math.floor(pos.y) >> 4
         const z = Math.floor(pos.z) >> 4
 
-        return !dimension.isYInDimensionBounds(y) || !!dimension.getSubChunk(x, y, z)
+        return !dimension.isYInDimensionBounds(y) || !!dimension.getChunk(x, z)?.getSubChunk?.(y)
     }
 
     #tickCounter() {

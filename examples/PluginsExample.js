@@ -4,7 +4,7 @@ import { BasePlugin } from "minetoring";
 class MyPlugin extends BasePlugin {
     getNearEntity() {
         const playerPos = this.bot.player.position
-        const entities = this.bot.world.entities.values
+        const entities = this.bot.world.entities.values()
 
         let lastEntityDistance = Infinity
         let lastEntity = null
@@ -44,13 +44,13 @@ await bot.waitUntilSpawn()
 
 function getNearbyEntity() {
     const nearEntity = bot.plugins.MyPlugin.getNearEntity()
-    if (!nearEntity) bot.actions.sendMessage('There are no nearby entities.')
+    if (!nearEntity) bot.chat.send('There are no nearby entities.')
     const { x, y, z } = nearEntity.position
 
-    bot.actions.sendMessage(`Nearby entity found! Is ${nearEntity.type === 'player' ? nearEntity.username : nearEntity.type}, position ${Math.round(x)} ${Math.round(y)} ${Math.round(z)}`)
+    bot.chat.send(`Nearby entity found! Is ${nearEntity.type === 'player' ? nearEntity.username : nearEntity.type}, position ${Math.floor(x)} ${Math.floor(y)} ${Math.floor(z)}`)
 }
 
-bot.actions.on('chat', (data) => {
+bot.events.on('chat', (data) => {
     if (data.text === '!nearEntity') getNearbyEntity()
     if (data.text === '!exit') bot.disconnect() 
 })

@@ -9,6 +9,7 @@ await bot.init({
 
 bot.events.on('chat', async (data) => {
     const { type, from, text } = data
+    if (from?.username == bot.username) return
     const message = `${type}:${from ? ` <${from.username}>` : ""} ${text}`
     bot.chat.send(message)
     bot.log('chat', message, 1)

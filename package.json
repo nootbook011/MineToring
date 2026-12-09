@@ -5,7 +5,7 @@
   "main": "./src/index.js",
   "types": "./types/index.d.ts",
   "scripts": {
-    "build": "npx tsc && npx typedoc"
+    "build": "rimraf types && tsc && typedoc"
   },
   "keywords": [
     "minecraft",
@@ -71,6 +71,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "rimraf": "^6.1.4",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "6.0.3"

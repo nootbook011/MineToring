@@ -1,9 +1,28 @@
-# 0.7.6
+# 0.8.0
+
+## Major changes
+
+* **Physics engine [BETA]**: The first working prototype of the physics engine has been added. Its core logic was taken from **prismarine-physics** and adapted for Bedrock specifics. At the moment, basic movement around the world works: walking, running, jumping. Everything else is not implemented, including: sneaking, fluid handling, collision with entities, flight both with elytra and in creative mode.
+    * Physics can be enabled in the bot settings `options.config.physics = true` or by loading the `PhysicsModule` plugin directly. To control it, use the input controller on the bot class `bot.moveController`. [See example/WalkBot.js](/examples/WalkBot.js)
+* **Items**: A new class `BedrockItemStack` has been added, similar in functionality to `BedrockBlock`; it defines a separate item stack. Along with it, support for dropped items as entities `BedrockItemEntity` has been added. [API documentation for BedrockItemStack](/docs/API/core/World/BedrockItemStack.md)
+* **BedrockServer removed**: The `BedrockServer` class has been removed as useless; the list of all players on the server is now stored directly in the bot class, use `bot.playerList`.
+* **Many API changes**: Many API methods have been changed/added; you should familiarize yourself with the new [API documentation](/docs/API/README.md) and check the logic of your projects.
+* **ActionsModule removed**: The monolithic `ActionsModule` plugin has been split into several independent plugins: `chat` and `motion`. In the future, it is planned to expand the list of built-in plugins for interacting with the server.
+
+## Technical changes
+
+* **Architecture refactoring**: This is probably the last serious change to the project architecture; MineToring is now explicitly divided into different architecture layers: core and client.
+    * **Core** - the main architecture for storing Minecraft Bedrock Edition data, independent of the bot or protocol and working locally.
+    * **Client** - connects the server to the protocol, and that in turn to the core architecture; this is most similar to what the real game client does.
+* **Codecs**: Codec classes have been added that have static methods for decoding and encoding network data buffers sent by the server. To the previous two already implemented codecs for biome and block data, a proprietary native NBT codec has been added; the project abandoned the `prismarine-nbt` library for higher performance and independence from `protodef` decoding.
+* **Code changes**: Many API and protocol bugs have been fixed, and the logic of many code sections has been changed to improve performance and improve the API.
+
+---
+
+## 0.7.6
 
 * **SubChunk BugFix**: Fixed the bug of losing subchunk data in the flat world.
 * **ChatBot example fix**
-
----
 
 ## 0.7.5
 
@@ -36,8 +55,6 @@
     * It will be updated and expanded in accordance with the source code.
     * It provides up-to-date and detailed information about methods, EventEmitter events, and the contents of all dynamic methods and variables within the core classes.
     * [**View the API Documentation**](./docs/EN/API.md)
-
----
 
 ### Technical Changes
 

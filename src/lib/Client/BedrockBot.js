@@ -1,7 +1,6 @@
 import { BedrockWorld } from '#World/BedrockWorld'
 import { PlayerList } from '#lib/Storage/PlayerList'
 import { BaseBedrockBot } from '#Client/BaseBedrockBot'
-import { ActionsModule } from './Modules/ActionsModule.js'
 import { PhysicsModule } from "./Modules/PhysicsModule/PhysicsModule.js"
 import { ClientPacketSession } from "./Modules/ClientPacketSession/ClientPacketSession.js"
 import { Logger } from '#extra/Logger'
@@ -11,6 +10,7 @@ import { LoginPacketManager } from './Modules/LoginPacketManager.js'
 import { SkinManager } from './Modules/SkinManager/SkinManager.js'
 import { ChatModule } from './Modules/ChatModule.js'
 import { InventoryModule } from './Modules/InventoryModule/InventoryModule.js'
+import { MotionModule } from './Modules/MotionModule.js'
 
 export class BedrockBot extends BaseBedrockBot {
     /** @type {BedrockProtocolIO} */
@@ -31,8 +31,8 @@ export class BedrockBot extends BaseBedrockBot {
     /** @type {ChatModule} */
     chat
 
-    /** @type {ActionsModule} */
-    actions
+    /** @type {MotionModule} */
+    motion
 
     workDir
 
@@ -71,11 +71,11 @@ export class BedrockBot extends BaseBedrockBot {
             SkinManager,
             ChatModule,
             InventoryModule,
-            ActionsModule,
+            MotionModule,
+            this.options.physics ? this.loadPlugin(PhysicsModule) : undefined
         ]
 
         this.loadPlugins(plugins)
-        if (this.options.physics) this.loadPlugin(PhysicsModule)
     }
 
     #initPlugins(plugins) {
